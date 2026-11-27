@@ -106,7 +106,9 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
         }
 
         The 'connected_vehicle' parameter is not listed: it is derived from the '37507' (the session status), as the
-        schema says with 'derived_from', and this adapter builds it. It is in the schema (`environment_specs`).
+        schema says with "derived_from": ["37507"] (a list, even with one id), and this adapter builds it. It is in the
+        schema (`environment_specs`). The Telemetry System that provides the parameters of a 'derived_from' is the one
+        that receives the derived parameter, but who builds its value depends: here it is this adapter.
 
         The 'source_measurement_unit' is mandatory for a parameter that has a 'measurement_unit' in the schema. It is the
         unit in which the source gives the readings. They are converted to the 'measurement_unit' of the schema (e.g.,
@@ -184,6 +186,8 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
         # }
         self._tag_to_param: Dict[str, Tuple[str, str]] = {}
         for param_id, rule in source_mapping_rules.items():
+            if not isinstance(rule, dict) or not rule.get("match_key"):
+                raise ValueError(f"CW Telemetry Adapter | Parameter '{param_id}' has no 'match_key' (tag id).")
             str_tag = str(rule["match_key"])
             # Find which entity this parameter belongs to
             for ent_id, ent_info in self._entities.items():
@@ -273,7 +277,7 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
         else:
             # No specific strategy: just normalize this parameter's readings
             parameters = {
-                param_id: self._build_parameter(entity_id, param_id, parameter_type_id, raw_values)
+                param_id: self._build_parameter(entity_id, param_id, parameter_type_id, raw_values, now_dt)
             }
 
         # Nothing to report
@@ -372,11 +376,14 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
             "values": values
         }
 
-    def _build_values_list(self, parameter_values_list: list, entity_id: str = "?", param_id: str = "?") -> list:
+    def _build_values_list(
+            self, parameter_values_list: list, entity_id: str = "?", param_id: str = "?",
+            now_dt: Optional[datetime.datetime] = None
+    ) -> list:
         """Converts raw timeseries readings into standardized timestamp-value records.
 
-        Readings that cannot be used are discarded with a warning: readings with an
-        invalid or missing date, and readings with no value or a null value.
+        Readings that cannot be used are discarded with a warning: readings with no value or a null value. A reading
+        with a missing or invalid date is kept, and gets the time of arrival ('now_dt') as its date.
 
         Expected Input Data Format (`parameter_values_list`):
         -----------------------------------------------------
@@ -408,12 +415,17 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
             parameter_values_list (list): Raw readings to convert.
             entity_id (str, optional): Id of the entity, only to say where a discarded reading comes from.
             param_id (str, optional): Id of the parameter, only to say where a discarded reading comes from.
+            now_dt (datetime.datetime, optional): Time of arrival of the message, timezone-aware. It is the date of
+                the readings that have none (or an invalid one). If it is not given, the current time is used.
 
         Returns:
             list: Normalized 'timestamp'/'value' records.
         """
         if not parameter_values_list:
             return []
+
+        if now_dt is None:
+            now_dt = datetime.datetime.now(self._tz)
 
         result = []
         for item in parameter_values_list:
@@ -428,22 +440,20 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
                 self._logger.warning(f"{self._LOG_PREFIX} Parameter '{param_id}' of entity '{entity_id}' (parameter type: {self._parameter_type(entity_id, param_id)}): skipping reading, it has no value: {item}")
                 continue
 
-            # 2. Parse and localize the timestamp
+            # 2. Parse and localize the timestamp. A reading with no date, or an invalid one, is dated with the time
+            # of arrival of the message (the same time that the rest of the message has).
             raw_date = item.get("Date")
             if raw_date is None:
                 raw_date = item.get("DateUTC")
-            if raw_date is None:
-                self._logger.warning(f"{self._LOG_PREFIX} Parameter '{param_id}' of entity '{entity_id}' (parameter type: {self._parameter_type(entity_id, param_id)}): skipping reading, it has no date: {item}")
-                continue
 
-            dt = self._parse_date(raw_date)
+            dt = self._parse_date(raw_date) if raw_date is not None else None
             if dt is None:
-                # Skip readings with an invalid date, as they cannot be placed in time
-                self._logger.warning(
-                    f"{self._LOG_PREFIX} Parameter '{param_id}' of entity '{entity_id}' (parameter type: {self._parameter_type(entity_id, param_id)}): "
-                    f"skipping reading, invalid date '{raw_date}'."
-                )
-                continue
+                if raw_date is not None:
+                    self._logger.warning(
+                        f"{self._LOG_PREFIX} Parameter '{param_id}' of entity '{entity_id}' (parameter type: {self._parameter_type(entity_id, param_id)}): "
+                        f"invalid date '{raw_date}', using the time of arrival."
+                    )
+                dt = now_dt
 
             formatted_ts = dt.astimezone(self._tz).strftime("%Y-%m-%d %H:%M:%S %z")
 
@@ -459,7 +469,8 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
             entity_id: str,
             param_id: str,
             parameter_type_id: str,
-            raw_values: Any
+            raw_values: Any,
+            now_dt: Optional[datetime.datetime] = None
     ) -> Any:
         """Builds the canonical entry for a single parameter from its raw readings.
 
@@ -468,7 +479,7 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
         was received but it cannot be used, the parameter is flagged here as malformed
         (and also dropped, so only correct data is sent).
         That covers a payload that is not a list of readings, and readings that are
-        all discarded (for example, all have invalid dates). Readings that are
+        all discarded (for example, all have no value). Readings that are
         individually invalid are discarded, and the valid ones are kept.
 
         Args:
@@ -476,6 +487,8 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
             param_id (str): Id of the parameter.
             parameter_type_id (str): Type id of the parameter.
             raw_values (Any): The raw readings received for this parameter.
+            now_dt (datetime.datetime, optional): Time of arrival of the message. It dates the readings that have no
+                date (see `_build_values_list`).
 
         Returns:
             Dict[str, Any]: The parameter entry, with its readings or flagged as malformed.
@@ -500,7 +513,7 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
                 "metadata": "Parameter readings malformed"
             }
 
-        values = self._build_values_list(raw_values, entity_id, param_id)
+        values = self._build_values_list(raw_values, entity_id, param_id, now_dt)
         if not values:
             self._logger.warning(
                 f"{self._LOG_PREFIX} Parameter '{param_id}' of entity '{entity_id}' (parameter type: {self._parameter_type(entity_id, param_id)}): all its readings are malformed."
@@ -586,7 +599,7 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
         if parameter_type_id != ParamLabel.SESSION_STATUS.value:
             # Not a session_status reading: just normalize it like any other parameter
             return {
-                param_id: self._build_parameter(entity_id, param_id, parameter_type_id, raw_values)
+                param_id: self._build_parameter(entity_id, param_id, parameter_type_id, raw_values, now_dt)
             }
 
         # Nothing was received: no readings for this parameter

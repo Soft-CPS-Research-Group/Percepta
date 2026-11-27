@@ -1,5 +1,6 @@
 # --- Standard Library Imports ---
 import copy
+import logging
 from typing import Any, Dict, Iterable, List, Optional
 
 
@@ -40,7 +41,7 @@ class EnvironmentsConfiguration:
     ---------------------------------------
     {
         "R-H-01": {
-            "group": "living lab",                                  # (optional) Text
+            "group": "living lab",                                  # (optional) Text. Default: the id of the environment
             "entities": {                                           # (mandatory)
                 "EVC01": {
                     "entity_type_id": "ev_charger",                 # (mandatory) Text
@@ -54,13 +55,13 @@ class EnvironmentsConfiguration:
                         },
                         "connected_vehicle": {
                             "parameter_type_id": "connected_vehicle",
-                            "derived_from": "37507"                 # (optional) Id of the parameter it is built from
+                            "derived_from": ["37507"]               # (optional) Ids of the parameters it is built from (a list)
                         }
                     },
                     "actuators": {                                  # (optional)
                         "act_power_1": {
                             "actuator_type_id": "power",            # (mandatory) Text
-                            "measurement_unit": "kW"                # (optional) Text
+                            "measurement_unit": "kW"                # (optional) Text. The unit of its value
                         }
                     }
                 }
@@ -139,6 +140,12 @@ class EnvironmentsConfiguration:
         # A copy, so that a change made by whoever receives an environment does not change the others
         self._environments = copy.deepcopy(environments)
 
+        # An environment without a 'group' gets its own name as group, so the containers can always rely on it
+        # (e.g., the Runtime Data Storage uses it as the name of the data base).
+        # Example: environment "R-H-03" with no 'group' -> its 'group' is "R-H-03".
+        for name, environment in self._environments.items():
+            environment.setdefault("group", name)
+
     @property
     def environments(self) -> Dict[str, Dict[str, Any]]:
         """Dict[str, Dict[str, Any]]: The validated environments, by id."""
@@ -167,14 +174,14 @@ class EnvironmentsConfiguration:
         if not isinstance(environment, dict):
             raise ValueError(f"{self._LOG_PREFIX} Environment '{name}' must be a dictionary.")
 
-        # --- Guard Clause: the group is optional (only needed when the instance has a Runtime Data Storage, which
-        # keeps the data of an environment under its group), but if it is there it must be a text. ---
+        # --- Guard Clause: the group is optional (the name of the environment is used if it is missing), but if it
+        # is there it must be a text. ---
         if "group" in environment and not self._is_text(environment["group"]):
             raise ValueError(f"{self._LOG_PREFIX} The 'group' of environment '{name}' must be a non-empty string.")
 
         # The parameters and the actuators of the environment, which the other parts refer to
         # Example: entities_by_parameter = {"37507": ["EVC01"], "37506": ["EVC01", "EVC02"]}
-        #          derived_from_by_parameter = {"connected_vehicle": "37507"}
+        #          derived_from_by_parameter = {"connected_vehicle": ["37507"]}
         #          actuator_ids = {"act_power_1", "act_power_2"}
         entities_by_parameter, derived_from_by_parameter, actuator_ids = self._validate_entities(
             name, environment.get("entities")
@@ -322,7 +329,10 @@ class EnvironmentsConfiguration:
 
         The source mapping of a Telemetry System says which parameters of the schema it provides and how to get and
         recognise the data of each one:
-        - "match_key": how the data is recognised in the message that arrives. It is mandatory.
+        - "match_key": how the data is recognised in the message that arrives. It is not mandatory here, because some
+          messages need none (e.g., a Shelly EM3 message is one number, and its topic says what it is), but most
+          Telemetry Systems need it, so a rule without it is accepted with a warning. If it is there, it must be a
+          text that is not empty.
         - "fetch_key": where to get the data from (for example, a tag, an exchange or an environment). It is optional,
           as some Telemetry Systems do not need it (for example, PulseCharge, whose exchange comes from the topology).
         - "source_measurement_unit": the unit in which the source gives its readings. It is mandatory when the
@@ -377,20 +387,29 @@ class EnvironmentsConfiguration:
             for parameter_id, rule in source_mapping.items():
                 where = f"parameter '{parameter_id}' of the {where_system}"
 
-                # --- Guard Clause: the keys of the rule. 'match_key' is mandatory and must be a text that is not
-                # empty (not even spaces). 'fetch_key' is optional but, if it is there, it must be a text that is not
-                # empty either. A rule that is not a dictionary (e.g., None or a text) fails here too. A parameter
-                # that is built from another is not in the source mapping, so a rule of None is not accepted. ---
+                # --- Guard Clause: the keys of the rule. 'match_key' and 'fetch_key' are optional but, if they are
+                # there, they must be a text that is not empty (not even spaces). A rule that is not a dictionary
+                # (e.g., None or a text) fails here too. A parameter that is built from another is not in the source
+                # mapping, so a rule of None is not accepted. ---
                 keys_are_valid = (
                     isinstance(rule, dict)
-                    and self._is_text(rule.get("match_key"))
+                    and ("match_key" not in rule or self._is_text(rule["match_key"]))
                     and ("fetch_key" not in rule or self._is_text(rule["fetch_key"]))
                 )
                 if not keys_are_valid:
                     raise ValueError(
-                        f"{self._LOG_PREFIX} Invalid rule for {where}. It must have a non-empty 'match_key' and, "
-                        f"optionally, a non-empty 'fetch_key'. A parameter that is built from another is not listed "
-                        f"in the source mapping: its 'derived_from' says so in the schema."
+                        f"{self._LOG_PREFIX} Invalid rule for {where}. 'match_key' and 'fetch_key' are optional but, "
+                        f"if they are there, they must be a non-empty text. A parameter that is built from another is "
+                        f"not listed in the source mapping: its 'derived_from' says so in the schema."
+                    )
+
+                # --- A rule without 'match_key' is accepted, but most Telemetry Systems cannot recognise the data
+                # without it, so it is warned about. ---
+                if "match_key" not in rule:
+                    logging.getLogger(__name__).warning(
+                        f"{self._LOG_PREFIX} The {where} has no 'match_key'. This is fine if its Telemetry System "
+                        f"recognises the data without it, as Cleanwatts 2 does with a Shelly EM3, where the topic is "
+                        f"enough. Otherwise, the Telemetry System will not find the data of this parameter."
                     )
 
                 # --- Guard Clause: the parameter must exist in the schema, and in exactly one entity. If it does
@@ -452,9 +471,11 @@ class EnvironmentsConfiguration:
     ) -> None:
         """Validates the parameters that are built from other parameters.
 
-        A derived parameter belongs to the Telemetry System that provides the parameter it is derived from, as it is
-        the Adapter of that system that builds it. So, for each one, the parameter it derives from must exist, must
-        not be derived itself, and must be provided by some Telemetry System.
+        A derived parameter says, in 'derived_from', the list of the parameters it is built from (a list, even if it has
+        only one). It is handed to the Telemetry Systems that provide those parameters, which are the ones responsible
+        for it. Who builds its value is not decided here: it can be the Adapter of one of those systems or a
+        Data-Issue Handling Approach. So, for each one, every parameter it derives from must exist, must not be
+        derived itself, and must be provided by some Telemetry System.
 
         Args:
             name (str): Id of the environment, for the error messages.
@@ -463,17 +484,24 @@ class EnvironmentsConfiguration:
             owner_by_parameter (Dict[str, str]): For each parameter that a Telemetry System provides, the system.
 
         Raises:
-            ValueError: If a 'derived_from' is not the id of a parameter that a Telemetry System provides, or the
+            ValueError: If a 'derived_from' is not a list of ids of parameters that a Telemetry System provides, or the
                 derived parameter is in more than one entity.
         """
-        for parameter_id, source_id in derived_from_by_parameter.items():
+        for parameter_id, source_ids in derived_from_by_parameter.items():
             where = f"derived parameter '{parameter_id}' of environment '{name}'"
 
-            # --- Guard Clause: 'derived_from' must be the id of a parameter, so a text that is not empty. ---
-            if not self._is_text(source_id):
+            # --- Guard Clause: 'derived_from' must be a list (even with only one id) that is not empty, of ids of
+            # parameters (texts that are not empty), with no id repeated and not the id of the parameter itself. ---
+            if (
+                not isinstance(source_ids, list) or not source_ids
+                or not all(self._is_text(source_id) for source_id in source_ids)
+                or len(set(source_ids)) != len(source_ids)
+                or parameter_id in source_ids
+            ):
                 raise ValueError(
-                    f"{self._LOG_PREFIX} The {where} has an invalid 'derived_from'. It must be the id of a parameter "
-                    f"of the environment."
+                    f"{self._LOG_PREFIX} The {where} has an invalid 'derived_from'. It must be a list (even if it has "
+                    f"only one) of ids of other parameters of the environment, with no repeated id, got "
+                    f"{source_ids!r}."
                 )
 
             # --- Guard Clause: the derived parameter must be in exactly one entity, like the others, so that it is
@@ -484,27 +512,28 @@ class EnvironmentsConfiguration:
                     f"{entities_by_parameter[parameter_id]}."
                 )
 
-            # --- Guard Clause: the parameter that it derives from must exist in the schema (e.g., not a typo). ---
-            if source_id not in entities_by_parameter:
-                raise ValueError(
-                    f"{self._LOG_PREFIX} The {where} derives from '{source_id}', which is not in the schema."
-                )
+            for source_id in source_ids:
+                # --- Guard Clause: each parameter that it derives from must exist in the schema (e.g., not a typo). ---
+                if source_id not in entities_by_parameter:
+                    raise ValueError(
+                        f"{self._LOG_PREFIX} The {where} derives from '{source_id}', which is not in the schema."
+                    )
 
-            # --- Guard Clause: it cannot derive from another derived parameter. Which Telemetry System handles it is
-            # found through the parameter it derives from, and a chain would need to be followed. ---
-            if source_id in derived_from_by_parameter:
-                raise ValueError(
-                    f"{self._LOG_PREFIX} The {where} derives from '{source_id}', which is also derived. It must "
-                    f"derive from a parameter that a Telemetry System provides."
-                )
+                # --- Guard Clause: it cannot derive from another derived parameter. Which Telemetry Systems handle it
+                # is found through the parameters it derives from, and a chain would need to be followed. ---
+                if source_id in derived_from_by_parameter:
+                    raise ValueError(
+                        f"{self._LOG_PREFIX} The {where} derives from '{source_id}', which is also derived. It must "
+                        f"derive from parameters that a Telemetry System provides."
+                    )
 
-            # --- Guard Clause: some Telemetry System must provide the parameter that it derives from. Otherwise, no
-            # system would handle it, and it would never be built. ---
-            if source_id not in owner_by_parameter:
-                raise ValueError(
-                    f"{self._LOG_PREFIX} The {where} derives from '{source_id}', which no telemetry system of the "
-                    f"environment provides."
-                )
+                # --- Guard Clause: some Telemetry System must provide each parameter that it derives from.
+                # Otherwise, no system would handle it, and it would never be built. ---
+                if source_id not in owner_by_parameter:
+                    raise ValueError(
+                        f"{self._LOG_PREFIX} The {where} derives from '{source_id}', which no telemetry system of the "
+                        f"environment provides."
+                    )
 
     # ------------------------------------------------------------------------------------------------------------
     # Target Systems

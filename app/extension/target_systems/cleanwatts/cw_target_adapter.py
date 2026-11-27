@@ -2,24 +2,26 @@
 from typing import Any, Dict, List
 
 # --- Internal Framework Imports ---
-from app.core.decision_dispatching.target_system_adapter_base import MappedDecision, TargetSystemAdapterBase
+from app.core.decision_dispatching.target_system_adapter_base import MappedDecision
 from app.core.output_handlers.async_http_output_handler import HttpPublishMode
 from app.core.utils.logger import LoggingUtils
 from app.core.utils.unit_utils import build_converter, unit_family
+from app.extension.target_systems.energaize_target_adapter_base import EnergAIzeTargetAdapterBase
 from app.extension.telemetry_systems.cleanwatts.cw_session import CWSession
 
 
-class CWTargetAdapter(TargetSystemAdapterBase):
+class CWTargetAdapter(EnergAIzeTargetAdapterBase):
     """Adapter of the Cleanwatts Target System.
 
-    Cleanwatts receives one actuation request for each actuator. The decisions have powers in kW, and the request needs
-    the value in the unit that the real device is controlled in, which is the mandatory 'destination_measurement_unit'
-    of the 'actuator_mapping' of the environment:
-    - a unit of power ("W", "kW" or "MW"): the power is converted from kW to that unit (e.g., a battery in "kW":
-      positive charges, negative discharges);
+    Cleanwatts receives one actuation request for each actuator. The decisions have the power in the unit that the
+    schema gives to the actuator, kW if it gives none (see `EnergAIzeTargetAdapterBase`), and the request needs the
+    value in the unit that the real device is controlled in, which is the mandatory 'destination_measurement_unit' of
+    the 'actuator_mapping' of the environment:
+    - a unit of power ("W", "kW" or "MW"): the power is converted from the unit of the actuator to that unit (e.g., a
+      battery in "kW": positive charges, negative discharges);
     - "A": the current in amperes, calculated from the power with the 'voltage' of the actuator,
       `kW * 1000 / voltage` (e.g., an EV charger, which Cleanwatts controls in amperes). Amperes are not a unit of
-      power, so they cannot be converted with `app.core.utils.unit_utils`.
+      power, so they cannot be converted with `app.core.utils.unit_utils`: the power is first converted to kW.
     The tag that receives the actuation is the 'destination' of the actuator.
 
     The requests need the token of the session of the Cleanwatts launcher, which changes every time it is renewed, so it
@@ -92,7 +94,10 @@ class CWTargetAdapter(TargetSystemAdapterBase):
                 "id": "B01",
                 "entity_type_id": "battery",
                 "actuators": {
-                    "act_power_1": {"actuator_type_id": "power", "value": -2.5, "destination": "35447"}
+                    "act_power_1": {
+                        "actuator_type_id": "power", "value": -2.5, "destination": "35447",
+                        "destination_measurement_unit": "kW"
+                    }
                 },
                 "timestamp": "2026-08-19 11:15:00 +0000"
             },
@@ -146,7 +151,8 @@ class CWTargetAdapter(TargetSystemAdapterBase):
             for actuator_id, actuator in decision.get("actuators", {}).items():
                 try:
                     value = self._convert_value(
-                        actuator["value"], actuator.get("destination_measurement_unit"), actuator.get("voltage")
+                        actuator["value"], self._actuator_unit(actuator_id),
+                        actuator.get("destination_measurement_unit"), actuator.get("voltage")
                     )
                     tag_id = int(actuator["destination"])
                 except (KeyError, TypeError, ValueError) as err:
@@ -192,11 +198,14 @@ class CWTargetAdapter(TargetSystemAdapterBase):
                 isinstance(voltage, bool) or not isinstance(voltage, (int, float)) or voltage <= 0):
             raise ValueError(f"a device in {cls.UNIT_AMPERE!r} needs a positive 'voltage', got {voltage!r}")
 
-    def _convert_value(self, power_kw: Any, destination_measurement_unit: Any, voltage: Any) -> float:
+    def _convert_value(
+            self, power: Any, measurement_unit: Any, destination_measurement_unit: Any, voltage: Any
+    ) -> float:
         """Converts the power of a decision into the value that Cleanwatts expects for the device.
 
         Args:
-            power_kw (Any): The power of the decision, in kW.
+            power (Any): The power of the decision, in `measurement_unit`.
+            measurement_unit (Any): The unit of the power, which is the unit of the actuator (see `_actuator_unit`).
             destination_measurement_unit (Any): The unit of the device, from the 'actuator_mapping'.
             voltage (Any): The voltage of the device, from the 'actuator_mapping'.
 
@@ -205,15 +214,17 @@ class CWTargetAdapter(TargetSystemAdapterBase):
                 is in amperes.
 
         Raises:
-            ValueError: If the power is not a number, or the device is not supported (see `check_device`).
+            ValueError: If the power is not a number, the device is not supported (see `check_device`), or the unit of
+                the power cannot be converted into the unit of the device (or into kW, for amperes).
         """
         # Guard Clause 1: Checks that the power is a number (a boolean is not).
-        if isinstance(power_kw, bool) or not isinstance(power_kw, (int, float)):
-            raise ValueError(f"the value must be a number, got {power_kw!r}")
+        if isinstance(power, bool) or not isinstance(power, (int, float)):
+            raise ValueError(f"the value must be a number, got {power!r}")
 
         self.check_device(destination_measurement_unit, voltage)
 
+        # The formula of the current needs the power in kW, so the power is converted to kW first
         if destination_measurement_unit == self.UNIT_AMPERE:
-            return power_kw * 1000 / voltage
+            return build_converter(measurement_unit, "kW")(power) * 1000 / voltage
 
-        return float(build_converter(self.DECISIONS_UNIT, destination_measurement_unit)(power_kw))
+        return float(build_converter(measurement_unit, destination_measurement_unit)(power))

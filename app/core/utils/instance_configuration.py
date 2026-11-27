@@ -59,7 +59,7 @@ class InstanceConfiguration:
         "frequency": {"value": 15, "unit": "seconds"},              # Unit: "seconds", "minutes" or "hours"
         "grace_period": {"value": 2, "unit": "seconds"},            # (dict, optional) Zero or less means no grace
         "data_issue_handling_approaches": [                         # (list, optional) Applied in this order
-            "missing_data", "duplicated_data", "out_of_order_data", "frequency_harmonisation"
+            "missing_data", "duplicated_data", "out_of_order_data", "frequency_harmonisation", "derived_sum"
         ],
         "integrated_logic": {                                       # (dict, optional) Each value is the path of a class
             "combination_logic": "app.extension.logic.combination.CombinationLogic1",
@@ -68,7 +68,7 @@ class InstanceConfiguration:
         "schema_storage": {
             "connection_configuration": {
                 "schema_storage_type_id": "json",                   # Id of a Schema Storage type known to Percepta
-                "connection_info": {"file_path": "environment_files/environments.json"}
+                "connection_info": {"file_path": "environment_files/environments_v2.json"}
             }
         },
         "runtime_data_storage": {                                   # (dict, optional) Used by the Inference container
@@ -549,7 +549,7 @@ class InstanceConfiguration:
 
         Expected Output Structure:
         --------------------------
-        {"schema_storage_type_id": "json", "connection_info": {"file_path": "environment_files/environments.json"}}
+        {"schema_storage_type_id": "json", "connection_info": {"file_path": "environment_files/environments_v2.json"}}
         """
         return self._schema_storage
 

@@ -99,7 +99,7 @@
                     "connected_vehicle": {
                         "parameter_type_id": "electric_vehicle",
                         "vehicle_id": "EV01",
-                        "derived_from": "37507",
+                        "derived_from": ["37507"],
                         "necessary": true
                     }
                 },
@@ -270,7 +270,6 @@
                     },
                     "flexibility": {
                         "parameter_type_id": "flexibility",
-                        "measurement_unit": "",
                         "necessary": true
                     }
                 }

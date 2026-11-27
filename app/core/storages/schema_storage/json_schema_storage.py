@@ -71,7 +71,7 @@ class JSONSchemaStorage(SchemaStorageBase):
         Expected `connection_info` Data Structure:
         ------------------------------------------
         {
-            "file_path": "environment_files/environments.json"     # Path of the JSON file
+            "file_path": "environment_files/environments_v2.json"     # Path of the JSON file
         }
 
         Args:

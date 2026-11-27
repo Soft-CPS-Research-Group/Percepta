@@ -1,0 +1,39 @@
+2026-11-27 10:18:29,829 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:18:29,835 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:18:29,868 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: [Errno 111] Connect call failed ('127.0.0.1', 5672). Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-11-27 10:18:29,870 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 10:23:14,703 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:23:14,710 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:23:14,782 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: Inference Launcher | Launch error: environment 'R-H-03' needs an 'ml_model_id', one of the ML Models of the instance ['energaize_r_h_01'].. Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-11-27 10:23:14,793 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 10:24:57,536 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:24:57,543 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:24:57,595 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: Inference Launcher | Launch error: environment 'R-H-03' needs a 'group' to store its data in the Runtime Data Storage.. Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-11-27 10:24:57,604 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 10:25:36,639 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:25:36,643 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:25:41,954 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
+2026-11-27 10:25:41,955 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-11-27 10:25:42,017 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 10:25:50,459 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:25:50,465 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:25:51,203 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
+2026-11-27 10:25:51,205 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-11-27 10:27:28,963 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 10:48:30,012 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:48:30,018 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:48:30,022 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-11-27 10:48:33,757 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
+2026-11-27 10:48:33,759 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-11-27 10:51:54,279 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 10:59:35,729 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 10:59:35,735 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 10:59:35,740 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-11-27 10:59:39,359 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
+2026-11-27 10:59:39,361 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-11-27 11:14:22,317 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-11-27 11:14:33,405 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-11-27 11:14:33,410 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-11-27 11:14:33,414 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-11-27 11:14:35,231 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
+2026-11-27 11:14:35,233 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.

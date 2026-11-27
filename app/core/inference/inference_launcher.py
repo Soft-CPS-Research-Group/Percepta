@@ -172,7 +172,7 @@ class InferenceLauncher:
         Expected `environment` Data Structure (as returned by the Schema Storage):
         --------------------------------------------------------------------------
         {
-            "group": "living lab",                  # Only needed if the instance has a Runtime Data Storage
+            "group": "living lab",                  # Optional. The data base of the Runtime Data Storage (default: the environment name)
             "entities": {"EVC01": {"entity_type_id": "ev_charger", "actuators": {}}},
             "ml_model_id": "energaize_r_h_01",      # The ML Model of the environment
             ...                                     # The rest is given as it is to the components of the ML Model
@@ -203,9 +203,8 @@ class InferenceLauncher:
             Example: `input_handler, inference_receiver = await launcher.launch_environment(...)`
 
         Raises:
-            ValueError: If the environment has no ML Model, the Runtime Data Storage needs a 'group' that the
-                environment does not have, the link to Decision Dispatching is "AsyncLocal" and there is no
-                'next_container_receiver', or a component rejects the environment.
+            ValueError: If the environment has no ML Model, the link to Decision Dispatching is "AsyncLocal" and there
+                is no 'next_container_receiver', or a component rejects the environment.
         """
         if not isinstance(environment_name, str) or not environment_name.strip():
             raise ValueError(f"{self._LOG_PREFIX} Launch error: the environment name must be a non-empty string.")
@@ -221,16 +220,11 @@ class InferenceLauncher:
                 f"the ML Models of the instance {sorted(self._ml_models)}."
             )
 
-        # --- Guard Clause 2: a Runtime Data Storage keeps the data of an environment under its group. That the group
-        # is a text, if it is given, was already checked when the application started. ---
+        # The group of the environment (the data base of the Runtime Data Storage). The Environments Configuration
+        # gives every environment one (the name of the environment if there is none).
         group = environment.get("group")
-        if self._runtime_data_storage_config is not None and group is None:
-            raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: environment '{environment_name}' needs a 'group' to store its "
-                f"data in the Runtime Data Storage."
-            )
 
-        # --- Guard Clause 3: a local link to Decision Dispatching needs the method to call ---
+        # --- Guard Clause 2: a local link to Decision Dispatching needs the method to call ---
         # It cannot be in the configuration, so the launcher that starts the containers has to give it.
         if self._is_local(self._output_config) and (
                 next_container_receiver is None or not callable(next_container_receiver)):

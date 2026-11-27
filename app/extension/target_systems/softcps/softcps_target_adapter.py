@@ -2,20 +2,22 @@
 from typing import Any, Dict, List
 
 # --- Internal Framework Imports ---
-from app.core.decision_dispatching.target_system_adapter_base import MappedDecision, TargetSystemAdapterBase
+from app.core.decision_dispatching.target_system_adapter_base import MappedDecision
 from app.core.output_handlers.async_http_output_handler import HttpPublishMode
 from app.core.utils.logger import LoggingUtils
 from app.core.utils.unit_utils import build_converter
+from app.extension.target_systems.energaize_target_adapter_base import EnergAIzeTargetAdapterBase
 from app.extension.utils.labels import Label
 
 
-class SoftCPSTargetAdapter(TargetSystemAdapterBase):
+class SoftCPSTargetAdapter(EnergAIzeTargetAdapterBase):
     """Adapter of the SoftCPS Target System.
 
-    SoftCPS receives one request for each asset, with the power in kW. The decision of a battery is sent to the asset
-    that is the 'destination' of its actuator (the 'actuator_mapping' of the environment gives it), so the address of the
-    request depends on the actuator: the placeholder '{asset_id}' of the path of the endpoint is replaced by the
-    destination.
+    SoftCPS receives one request for each asset, with the power in kW (the power of the actuator is converted from its
+    unit, kW if the schema gives none, see `EnergAIzeTargetAdapterBase`). The decision of a battery is sent to the
+    asset that is the 'destination' of its actuator (the 'actuator_mapping' of the environment gives it), so the
+    address of the request depends on the actuator: the placeholder '{asset_id}' of the path of the endpoint is
+    replaced by the destination.
 
     Only batteries are supported.
     """
@@ -121,9 +123,14 @@ class SoftCPSTargetAdapter(TargetSystemAdapterBase):
                         raise ValueError(f"SoftCPS only accepts 'destination_measurement_unit' kW, and it is {unit!r}")
 
                     # Guard Clause 3: Checks that the power is a number (a boolean is not).
-                    power_kw = actuator["value"]
-                    if isinstance(power_kw, bool) or not isinstance(power_kw, (int, float)):
-                        raise ValueError(f"the value must be a number, got {power_kw!r}")
+                    power = actuator["value"]
+                    if isinstance(power, bool) or not isinstance(power, (int, float)):
+                        raise ValueError(f"the value must be a number, got {power!r}")
+
+                    # Converts the power from the unit of the actuator to kW ('build_converter' raises a ValueError if
+                    # the units cannot be converted into each other)
+                    actuator_unit = self._actuator_unit(actuator_id)
+                    power_kw = float(build_converter(actuator_unit, unit)(power))
 
                     # Guard Clause 4: Checks that the actuator has a destination.
                     destination = actuator["destination"]
@@ -139,7 +146,7 @@ class SoftCPSTargetAdapter(TargetSystemAdapterBase):
 
                 endpoint = {**self._endpoint, "path": self._endpoint["path"].replace(self._ASSET_PLACEHOLDER, asset_id)}
                 mapped_decisions.append(MappedDecision(
-                    message={"power_kw": float(build_converter(self.DECISIONS_UNIT, unit)(power_kw))},
+                    message={"power_kw": power_kw},
                     send_arguments={"dynamic_endpoints": [endpoint], "mode": HttpPublishMode.OVERRIDE}
                 ))
 

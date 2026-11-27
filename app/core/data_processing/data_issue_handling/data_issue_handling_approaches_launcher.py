@@ -3,6 +3,7 @@ from typing import Any, Callable, Dict, List, Optional  # Standard PEP 484 stati
 
 # --- Internal Framework Imports ---
 from app.core.data_processing.data_issue_handling.data_issue_handling_approach_base import DataIssueHandlingApproachBase
+from app.core.data_processing.data_issue_handling.derived_sum_approach import DerivedSumApproach
 from app.core.data_processing.data_issue_handling.duplicated_data_approach import DuplicatedDataApproach
 from app.core.data_processing.data_issue_handling.frequency_harmonisation_approach import FrequencyHarmonisationApproach
 from app.core.data_processing.data_issue_handling.missing_data_approach import MissingDataApproach
@@ -217,3 +218,21 @@ class DataIssueHandlingApproachesLauncher:
             FrequencyHarmonisationApproach: The approach, ready to be used.
         """
         return FrequencyHarmonisationApproach(environment, frequency_seconds, logger)
+
+    @register_data_issue_handling_approach(DataIssueHandlingApproachLabel.DERIVED_SUM.value)
+    def _build_derived_sum_approach(
+            self, environment: Dict[str, Any], frequency_seconds: float, logger: LoggingUtils
+    ) -> DerivedSumApproach:
+        """
+        Factory of the Derived Sum approach, which builds the readings of a parameter that is the sum of other
+        parameters (see 'derived_from' in the schema). It must be the last approach of the list.
+
+        Args:
+            environment (Dict[str, Any]): The environment, which must have its 'entities'.
+            frequency_seconds (float): How often the data is processed, in seconds.
+            logger (LoggingUtils): Logger given to the approach.
+
+        Returns:
+            DerivedSumApproach: The approach, ready to be used.
+        """
+        return DerivedSumApproach(environment, frequency_seconds, logger)

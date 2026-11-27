@@ -83,7 +83,8 @@ class CWEndpointBuilder(EndpointBuilderBase):
         }
 
         The 'connected_vehicle' parameter is in the schema but not in the source mapping: it is derived from another
-        parameter (see 'derived_from'), so the Adapter builds it and there is nothing to request.
+        parameter (its 'derived_from' is the list ["37507"]), and the Adapter builds it, so there is nothing to
+        request.
 
         The 'fetch_key' is the Cleanwatts tag requested in the endpoint. Each tag is requested
         only once, even if several parameters use it.

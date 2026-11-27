@@ -56,7 +56,7 @@ class SchemaStorageLauncher:
         Expected Input:
         ---------------
         schema_storage_type_id = "json"
-        connection_info = {"file_path": "environment_files/environments.json"}
+        connection_info = {"file_path": "environment_files/environments_v2.json"}
 
         Args:
             schema_storage_type_id (str): Id of the storage type (e.g., "json").

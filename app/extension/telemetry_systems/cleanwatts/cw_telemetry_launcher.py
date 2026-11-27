@@ -109,7 +109,8 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
         }
 
         The 'connected_vehicle' parameter is not listed: it is derived from the '37507' (the session status), as the
-        schema says with 'derived_from', and it is built by the Adapter. It is in 'environment_specs'.
+        schema says with "derived_from": ["37507"] (a list, even with one id), and it is built by the Adapter. It is
+        in 'environment_specs'.
 
         Args:
             telemetry_system_id (str): Id of the Telemetry System.

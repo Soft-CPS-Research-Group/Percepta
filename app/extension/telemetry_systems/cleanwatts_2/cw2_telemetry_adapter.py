@@ -15,6 +15,9 @@ TIMESTAMP_FORMAT = "%Y-%m-%d %H:%M:%S %z"
 # compute a meaningful delta against.
 MAX_LIFETIME_READING_AGE_SECONDS = 120
 
+# How far from a whole minute a reading that is reported once per minute can arrive, and still be dated with it
+MINUTE_READING_TOLERANCE_SECONDS = 5
+
 _LABEL_STRATEGIES = {}
 
 
@@ -42,6 +45,12 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
     running lifetime total instead of a per-interval reading, it computes the
     per-period delta.
 
+    Besides the messages that are a JSON object (e.g., Shelly Pro 3EM, "status/emdata:0"), it also handles the
+    first-generation Shelly messages (e.g., Shelly EM3), where each message is one single number. The topic of such a
+    message already says what the number is (e.g., ".../emeter/0/energy"), and the parameters are chosen by topic, so
+    the number is the value of the parameter whose topic matched, and its 'match_key' is not needed (it is optional
+    for these parameters, and ignored).
+
     Two different units are involved, and they are kept apart:
     - the 'measurement_unit' of the parameter in the schema is the unit of the data that Percepta carries
       (the one that the adapter delivers): "kWh";
@@ -53,6 +62,8 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
 
     _entities: dict
     _LOG_PREFIX: str = "CW2 Telemetry Adapter |"
+    # Key under which the number of a message that is only a number (Shelly Gen1) is kept
+    _SCALAR_KEY: str = "__value__"
 
     def __init__(
         self,
@@ -104,14 +115,14 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
                 "fetch_key": "Shelly-shellyproem50-08f9e0e6a5a4",   # AMQP exchange the entity's messages come from
                 "match_key": "a_total_act_energy",                  # Key of the value in the Shelly message
                 "topic": "/status/emdata:0",                        # Topic the Shelly message is published on
-                "shelly_accumulation": "lifetime",                  # "lifetime" (running total) or "interval"
+                "shelly_accumulation": "lifetime",                  # "lifetime" (running total) or "minute" (energy of the last minute)
                 "source_measurement_unit": "kWh"                    # Unit in which the device reports (mandatory)
             },
             "67fgh": {
                 "fetch_key": "Shelly-shellyproem50-08f9e0e6a5a4",
                 "match_key": "total_act_energy",
                 "topic": "/status/emdata:0",
-                "shelly_accumulation": "interval",
+                "shelly_accumulation": "minute",
                 "source_measurement_unit": "Wh"
             }
         }
@@ -161,6 +172,7 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
         self._source_mapping_rules = source_mapping_rules
         # Checks the units of the parameters and prepares the conversion of the readings to the units of the schema
         self._prepare_unit_conversion(entities_dict, source_mapping_rules)
+        self._warn_about_accumulation(source_mapping_rules)
 
         # For each parameter, the last raw lifetime value reported by the
         # Shelly device (in the unit it reports in) and when it was recorded.
@@ -402,7 +414,11 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
                 return None
 
         if not isinstance(raw_payload, dict):
-            return None
+            # First-generation Shelly (e.g., 3EM): one number per message, and the topic says what it is. The number is
+            # kept under a fixed key, and it is the value of every parameter that matched the topic.
+            if isinstance(raw_payload, bool) or not isinstance(raw_payload, (int, float)):
+                return None
+            raw_payload = {self._SCALAR_KEY: raw_payload}
 
         return {
             "id": entity_id,
@@ -410,6 +426,49 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
             "parameters_ids": parameters_ids,
             "raw_payload": raw_payload
         }
+
+    def _warn_about_accumulation(self, source_mapping_rules: Dict[str, Dict[str, Any]]) -> None:
+        """Warns about the parameters whose 'shelly_accumulation' is not "lifetime" or "minute".
+
+        Those parameters are read as plain readings (like "minute"), so the warning only makes a typo visible
+        (e.g., the old value "interval").
+
+        Args:
+            source_mapping_rules (Dict[str, Dict[str, Any]]): The source mapping rules of the parameters.
+        """
+        for param_id, rule in source_mapping_rules.items():
+            accumulation = rule.get("shelly_accumulation") if isinstance(rule, dict) else None
+            if accumulation is not None and accumulation not in ("lifetime", "minute"):
+                self._logger.warning(
+                    f"{self._LOG_PREFIX} Parameter '{param_id}' has an unknown 'shelly_accumulation' "
+                    f"('{accumulation}'): it is read as a plain reading. Use \"lifetime\" or \"minute\"."
+                )
+
+    @staticmethod
+    def _nearest_minute(now_dt: datetime.datetime) -> datetime.datetime:
+        """Gives the whole minute that is closest to a time, if the time is close enough to it.
+
+        A reading that the device reports once per minute arrives a little before or after the end of the minute.
+        If the arrival is up to MINUTE_READING_TOLERANCE_SECONDS away from the closest whole minute, that minute is
+        the time of the reading. Otherwise the time of arrival is kept.
+
+        Examples (tolerance of 5 seconds):
+            10:59:58.8 -> 11:00:00
+            11:00:03.0 -> 11:00:00
+            10:59:40.0 -> 10:59:40 (too far from both 10:59:00 and 11:00:00)
+
+        Args:
+            now_dt (datetime.datetime): Time of arrival, timezone-aware.
+
+        Returns:
+            datetime.datetime: The closest whole minute, or the time of arrival.
+        """
+        whole_minute = now_dt.replace(second=0, microsecond=0)
+        if now_dt.second >= 30:
+            whole_minute += datetime.timedelta(minutes=1)
+        if abs((now_dt - whole_minute).total_seconds()) <= MINUTE_READING_TOLERANCE_SECONDS:
+            return whole_minute
+        return now_dt
 
     @register_label_strategy(Label.GRID_METER.value)
     def _grid_meter(
@@ -425,6 +484,14 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
 
         The readings stay in the unit of the device (the conversion to the unit of the schema is done afterwards).
         Readings that are not numbers are skipped.
+
+        For parameters whose 'shelly_accumulation' is "minute", the device already reports the energy of the last
+        minute (e.g., Shelly EM3 "energy"), so the value is a plain reading, with no delta.
+
+        The devices send no time, but they report once per minute (in both cases), so the reading is dated with the
+        whole minute that is closest to the time of arrival, if the arrival is up to MINUTE_READING_TOLERANCE_SECONDS
+        away from it (see `_nearest_minute`).
+        Example: arrival at 10:59:58.8 -> the reading is dated 11:00:00. Arrival at 10:59:40 -> dated 10:59:40.
 
         For parameters whose 'shelly_accumulation' (in the source mapping) is "lifetime", the Shelly device
         reports a running total since its own reset, not a per-interval value. In
@@ -483,7 +550,17 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
 
             # The value stays in the unit of the device. The conversion to the unit of the schema is done afterwards
             # for all the adapters, with the 'source_measurement_unit' of the source mapping (see `adapt`).
-            raw_value = raw_payload.get(rule["match_key"])
+            # A message that is only a number is the value of the parameter, whatever its 'match_key' is.
+            if self._SCALAR_KEY in raw_payload:
+                raw_value = raw_payload[self._SCALAR_KEY]
+            elif rule.get("match_key"):
+                raw_value = raw_payload.get(rule["match_key"])
+            else:
+                self._logger.warning(
+                    f"{self._LOG_PREFIX} Parameter '{param_id}' of entity '{entity_id}' has no 'match_key' and the "
+                    f"message is not a single number: skipping."
+                )
+                continue
 
             if raw_value is None:
                 continue
@@ -533,10 +610,14 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
             else:
                 value = raw_value
 
+            # Every Shelly device publishes its energy once per minute, so the arrival time is moved to the whole
+            # minute when it is close to it, for both "minute" and "lifetime" parameters.
+            reading_timestamp = self._nearest_minute(now_dt).strftime(TIMESTAMP_FORMAT)
+
             adapted_parameters[param_id] = {
                 "parameter_type_id": parameter_type_id,
                 "values": [{
-                    "timestamp": timestamp,
+                    "timestamp": reading_timestamp,
                     "value": value
                 }]
             }

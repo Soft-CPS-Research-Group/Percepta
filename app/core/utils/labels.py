@@ -49,3 +49,4 @@ class DataIssueHandlingApproachLabel(Enum):
     DUPLICATED_DATA = "duplicated_data"
     OUT_OF_ORDER_DATA = "out_of_order_data"
     FREQUENCY_HARMONISATION = "frequency_harmonisation"
+    DERIVED_SUM = "derived_sum"

@@ -89,7 +89,7 @@ class SingleProcessApplicationLauncher:
             "schema_storage": {
                 "connection_configuration": {
                     "schema_storage_type_id": "json",           # Id of a Schema Storage type known to Percepta
-                    "connection_info": {"file_path": "environment_files/environments.json"}
+                    "connection_info": {"file_path": "environment_files/environments_v2.json"}
                 }
             },
             "inter_container_communication": {                  # Every link must use a network protocol
@@ -177,6 +177,26 @@ class SingleProcessApplicationLauncher:
         """
         return self._LAUNCH_ORDER_WITH_REC_BRIDGE if self._instance_configuration.rec_bridge else self._LAUNCH_ORDER
 
+    def _environment_launch_order(self, environment_name: str) -> Tuple[str, ...]:
+        """Chooses the containers of one environment, from the last to the first of the pipeline.
+
+        - Without an 'ml_model_id' there is nothing to make decisions, so Inference is not launched.
+        - Without 'target_systems' there is nowhere to send decisions, so Decision Dispatching is not launched.
+
+        Args:
+            environment_name (str): Name of the environment.
+
+        Returns:
+            Tuple[str, ...]: The names of the containers of the environment, in the launch order.
+        """
+        environment = self._environments[environment_name]
+        skipped = set()
+        if not environment.get("ml_model_id"):
+            skipped.add("inference")
+        if not environment.get("target_systems"):
+            skipped.add("decision_dispatching")
+        return tuple(name for name in self._launch_order if name not in skipped)
+
     def _create_containers(self, environment_name: str) -> Dict[str, _Container]:
         """Creates the launchers of the containers of an environment (four, or five with the REC Bridge) and the thread of each one.
 
@@ -222,7 +242,10 @@ class SingleProcessApplicationLauncher:
                 logger=self._container_loggers["rec_bridge"]
             )
         }
-        launchers = {container_name: factories[container_name]() for container_name in self._launch_order}
+        launchers = {
+            container_name: factories[container_name]()
+            for container_name in self._environment_launch_order(environment_name)
+        }
         return {
             container_name: _Container(launcher, EventLoopThread(f"{container_name}_{environment_name}"))
             for container_name, launcher in launchers.items()
@@ -261,7 +284,17 @@ class SingleProcessApplicationLauncher:
                 # The containers are launched from the last to the first. The links are over the network, so no
                 # container needs a method of the next one: it is enough that the consumers of a link exist (and have
                 # their queue) before the container that sends to them starts.
-                for container_name in self._launch_order:
+                if "inference" in self._launch_order and "inference" not in self._containers[name]:
+                    self._logger.warning(
+                        f"{self._LOG_PREFIX} Environment '{name}' has no 'ml_model_id', so Inference is not launched."
+                    )
+                if "decision_dispatching" in self._launch_order and "decision_dispatching" not in self._containers[name]:
+                    self._logger.warning(
+                        f"{self._LOG_PREFIX} Environment '{name}' has no 'target_systems', so Decision Dispatching is "
+                        f"not launched."
+                    )
+
+                for container_name in self._environment_launch_order(name):
                     container = self._containers[name][container_name]
 
                     # Each container has its own logger, so every log line shows which environment it belongs to
@@ -309,6 +342,10 @@ class SingleProcessApplicationLauncher:
         Dispatching. Each container is stopped inside its own thread, and the thread is closed at the end."""
         for container_name in reversed(self._launch_order):
             for name, containers in self._containers.items():
+                # Guard Clause: An environment without an ML Model or Target Systems did not launch that container.
+                if container_name not in containers:
+                    continue
+
                 container = containers[container_name]
 
                 # Guard Clause: Only the containers that were started have something to stop.

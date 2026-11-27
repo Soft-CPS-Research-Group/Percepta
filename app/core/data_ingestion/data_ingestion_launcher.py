@@ -637,7 +637,7 @@ class DataIngestionLauncher:
         """Keeps only the parameters a Telemetry System is responsible for.
 
         A parameter belongs to the system if its id is in the system's source mapping, or if it derives from a
-        parameter that is (its 'derived_from' is the id of one of them). So a derived parameter, which is in no source
+        parameter that is (its 'derived_from', a list of ids, has the id of at least one of them). So a derived parameter, which is in no source
         mapping, is handled by the system that provides the parameter it is built from. Entities left without
         parameters are removed, and so are the actuators, as they belong to Target Systems.
 
@@ -663,8 +663,10 @@ class DataIngestionLauncher:
         for entity_id, entity_spec in environment_specs["entities"].items():
             # Keeps the parameters of this entity that belong to the system. A parameter belongs to it if:
             # - its id is in the source mapping of the system (the system provides it), or
-            # - it is derived (it has 'derived_from') from a parameter that is in the source mapping, as the Adapter
-            #   of the system is the one that calculates it.
+            # - it is derived (it has 'derived_from', a list of ids) from some parameter that is in the source mapping,
+            #   so the system is one of those responsible for it. If it derives from parameters of several systems, it
+            #   belongs to all of them. Who calculates its value (an Adapter or a Data-Issue Handling Approach) is not
+            #   decided here.
             # The 'isinstance' check is there because 'parameter_spec' is only known to be a dictionary if the schema
             # is valid, and '.get' would fail on anything else (for example, None).
             # Example (source mapping with "37507"): "37507" is kept, and so is "connected_vehicle" (derived from it),
@@ -673,7 +675,10 @@ class DataIngestionLauncher:
                 parameter_id: parameter_spec
                 for parameter_id, parameter_spec in entity_spec.get("parameters", {}).items()
                 if parameter_id in source_mapping
-                or (isinstance(parameter_spec, dict) and parameter_spec.get("derived_from") in source_mapping)
+                or (
+                    isinstance(parameter_spec, dict)
+                    and any(source_id in source_mapping for source_id in (parameter_spec.get("derived_from") or []))
+                )
             }
 
             # Only keeps the entity if some parameter of it belongs to the system. The entity is copied without its

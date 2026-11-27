@@ -98,7 +98,7 @@ class CW2EndpointBuilder(EndpointBuilderBase):
                 "fetch_key": "Shelly-shellypro3em-0cb815fd4324",    # AMQP exchange to consume from
                 "match_key": "a_total_act_energy",                  # Key of the value in the Shelly message
                 "topic": "/status/emdata:0",                        # Topic the Shelly message is published on
-                "shelly_accumulation": "lifetime"                   # "lifetime" (running total) or "interval"
+                "shelly_accumulation": "lifetime"                   # "lifetime" (running total) or "minute" (energy of the last minute)
             },
             "energy_in_total": {
                 "fetch_key": "Shelly-shellypro3em-0cb815fd4324",

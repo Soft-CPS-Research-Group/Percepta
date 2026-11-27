@@ -23,6 +23,9 @@ class MissingDataApproach(DataIssueHandlingApproachBase):
        period". It is what the rest of Percepta turns into a null.
        This approach does not rebuild a parameter that is not necessary, and it does not use remembered readings in
        this situation.
+       The parameters that arrived with readings get "generated": False (unless an earlier approach already flagged
+       them), and the ones that get "values": None get "generated": True: their value does not exist, it is a
+       replacement for the data that did not arrive.
 
     In both situations, a necessary parameter for which nothing is remembered (for example, right after the
     application starts) has "values": None.
@@ -50,8 +53,10 @@ class MissingDataApproach(DataIssueHandlingApproachBase):
                        "timestamp": "2026-01-01 10:15:00 +0000"}}
     The reading of 10:00 is more than 600 seconds before 10:15, so it was forgotten.
 
-    The rebuilt entity has the same structure as an entity that was received, with no extra field. Nothing in the
-    message shows that it was rebuilt. The only trace is a warning in the log.
+    The rebuilt entity has the same structure as an entity that was received, with one extra field: every parameter of
+    a rebuilt entity has "generated": True, as its data was not received in this period (it was taken from the memory,
+    or it is None because nothing is remembered). The Combination Logic copies the flag to the message. There is also a
+    warning in the log.
     """
 
     _LOG_PREFIX: str = "Missing Data Approach |"
@@ -328,7 +333,9 @@ class MissingDataApproach(DataIssueHandlingApproachBase):
     def _complete_entity(self, entity_id: str, entity: Dict[str, Any]) -> None:
         """Gives "values": None to each necessary parameter that an arrived entity did not send.
 
-        The parameters that arrived are not changed. The parameters that are not necessary are not added.
+        The None parameters get "generated": True. The parameters that arrived with readings get "generated": False,
+        unless they already have the flag (an earlier approach may have set it). The parameters that are not necessary
+        are not added.
 
         Args:
             entity_id (str): Id of the entity.
@@ -336,16 +343,24 @@ class MissingDataApproach(DataIssueHandlingApproachBase):
         """
         parameters = entity.setdefault("parameters", {})
 
+        # The parameters that arrived with readings are real data: "generated": False, if nobody flagged them before.
+        for parameter in parameters.values():
+            if parameter.get("values"):
+                parameter.setdefault("generated", False)
+
         for parameter_id, parameter_schema in self._entities[entity_id]["parameters"].items():
             if not parameter_schema["necessary"]:
                 continue
 
             # A necessary parameter that did not arrive (not in the entity) or arrived with no readings gets None.
-            # None is the way to say "no value in this period".
+            # None is the way to say "no value in this period", and it is flagged as generated.
             if parameter_id not in parameters:
-                parameters[parameter_id] = {"parameter_type_id": parameter_schema["parameter_type_id"], "values": None}
+                parameters[parameter_id] = {
+                    "parameter_type_id": parameter_schema["parameter_type_id"], "values": None, "generated": True
+                }
             elif not parameters[parameter_id].get("values"):
                 parameters[parameter_id]["values"] = None
+                parameters[parameter_id]["generated"] = True
 
     def _rebuild_entity(self, entity_id: str, period_end: datetime) -> Optional[Dict[str, Any]]:
         """Builds the entity that was not received, with all the readings that are remembered.
@@ -355,8 +370,9 @@ class MissingDataApproach(DataIssueHandlingApproachBase):
             period_end (datetime): The end of the period, with a timezone.
 
         Returns:
-            Optional[Dict[str, Any]]: The entity in the structure of the message, or None if it would have no
-                parameters (none is necessary and none has remembered readings).
+            Optional[Dict[str, Any]]: The entity in the structure of the message (with "generated": True in each of
+                its parameters), or None if it would have no parameters (none is necessary and none has remembered
+                readings).
         """
         # What the schema says about this entity: its type, and its parameters
         schema = self._entities[entity_id]
@@ -386,9 +402,15 @@ class MissingDataApproach(DataIssueHandlingApproachBase):
         if not parameters:
             return None
 
-        # The only trace that the entity was rebuilt is this warning in the log. It says what it was rebuilt with and
-        # what it could not be rebuilt with, so it does not claim to have rebuilt readings that were not remembered.
         rebuilt_with = [parameter_id for parameter_id in parameters if parameter_id not in without_readings]
+
+        # The data of a rebuilt entity was not received in this period (it comes from the memory, or it is None):
+        # every parameter is flagged as generated.
+        for parameter in parameters.values():
+            parameter["generated"] = True
+
+        # This warning in the log says what the entity was rebuilt with and what it could not be rebuilt with, so it
+        # does not claim to have rebuilt readings that were not remembered.
         rebuilt_text = f" Rebuilt with the remembered readings of: {', '.join(rebuilt_with)}." if rebuilt_with else ""
         without_text = f" No readings remembered for: {', '.join(without_readings)}." if without_readings else ""
         self._logger.warning(

@@ -41,10 +41,12 @@ class TelemetryAdapterBase(ABC):
         self._environment = environment
         self._tz = ZoneInfo(timezone)
 
-        # For each parameter, the function that converts its readings from the unit of the source to the unit of the
-        # schema. They are filled by `_prepare_unit_conversion`, which each adapter calls when it starts.
-        self._unit_converters: Dict[str, Callable[[Any], Any]] = {}
+        # For each parameter, the unit of the source and the unit of the schema. It is filled by
+        # `_prepare_unit_conversion`, which each adapter calls when it starts.
         self._parameter_units: Dict[str, tuple] = {}
+
+        # The parameters whose unit error was already logged by `convert_to_schema_units`, so that each error is
+        # logged only once.
         self._unit_errors_logged: set = set()
 
     @abstractmethod
@@ -102,17 +104,11 @@ class TelemetryAdapterBase(ABC):
         raise NotImplementedError()
 
     def _prepare_unit_conversion(self, entities: dict, source_mapping_rules: dict) -> None:
-        """Reads the units of the parameters, to convert their readings to the unit of the schema.
+        """Builds the table of the parameters whose readings must be converted, with the unit to convert from and to.
 
         Every parameter that has a rule in the source mapping and a 'measurement_unit' in the schema says, in its
         rule, the unit in which the source gives its readings: 'source_measurement_unit'. The adapter converts the
         readings from that unit to the 'measurement_unit' of the schema (see `convert_to_schema_units`).
-
-        This method does not validate anything. That every such parameter has its 'source_measurement_unit' was already
-        checked when the application started (see `EnvironmentsConfiguration`). It also does NOT check that the two
-        units can be converted into each other: that is only checked when a reading is converted. This way, a parameter
-        with units of another kind (e.g., "A" and "kW"), which an adapter translates in its own way, does not stop the
-        adapter from starting.
 
         Expected Input Structure (`entities`):
         --------------------------------------
@@ -139,18 +135,21 @@ class TelemetryAdapterBase(ABC):
             source_mapping_rules (dict): The rules of the parameters of this Telemetry System, by parameter id.
 
         """
-        # For each parameter that is converted: (unit of the source, unit of the schema).
+        # The table of the conversions: for each parameter that is converted, (unit of the source, unit of the schema).
+        # This method is the only one that fills it, and 'convert_to_schema_units' only reads it.
         # Example: {"energy_in_l1": ("Wh", "kWh")}
-        self._parameter_units: Dict[str, tuple] = {}
-        self._unit_converters = {}
-        self._unit_errors_logged: set = set()
+        self._parameter_units = {}
 
+        # Goes through all the parameters of the schema, in all the entities of the environment.
         for entity in entities.values():
             for parameter_id, parameter in (entity.get("parameters") or {}).items():
+                # The unit in which Percepta wants the value (the schema) and the rule that says where the value
+                # comes from (the source mapping of this Telemetry System). Either can be missing.
                 schema_unit = parameter.get("measurement_unit")
                 rule = source_mapping_rules.get(parameter_id)
 
-                # A parameter with no rule, or with no unit in the schema, is not converted
+                # A parameter with no rule (it is not given by this Telemetry System, e.g., a derived one) or with no
+                # unit in the schema (e.g., a flag) has nothing to convert, so it is not in the table
                 if not isinstance(rule, dict) or not schema_unit:
                     continue
 
@@ -161,7 +160,7 @@ class TelemetryAdapterBase(ABC):
     def convert_to_schema_units(self, parameters: dict, skip: Iterable[str] = ()) -> dict:
         """Converts the readings of the parameters from the unit of the source to the unit of the schema.
 
-        It must be called with the readings as the source gave them, before `parameters_validation`. The readings are
+        It must be called with the readings as the source gave them. The readings are
         changed in place. A reading whose value is not a number is left as it is, and so is a parameter with no
         conversion to do (the same unit, or no unit in the schema).
 
@@ -188,35 +187,65 @@ class TelemetryAdapterBase(ABC):
         Returns:
             dict: The same dictionary, with the values converted.
         """
+        # 'skip' is turned into a set because it can be any iterable (a list, a tuple, a generator...): the lookup
+        # 'parameter_id in skip' is fast with a set, and a generator, which can only be read once, would be used up by
+        # the first parameter and the next ones would not see it.
+        # The parameters in 'skip' are the ones that the adapter translated in its own way (e.g., a current in "A"
+        # that it turned into "kW" with the voltage). Their values are already in the unit of the schema, so converting
+        # them again would be wrong (or it would fail, and their readings would be removed).
         skip = set(skip)
 
+        # A copy of the ids ('list'), because a parameter whose conversion fails is deleted from the dictionary below,
+        # and a dictionary cannot change its size while it is being iterated
         for parameter_id in list(parameters):
             parameter = parameters[parameter_id]
+
+            # The pair (unit of the source, unit of the schema) of the parameter, if it has one
             units = self._parameter_units.get(parameter_id)
+
+            # Guard Clause 1: There is nothing to convert if the parameter is not in the table (no rule or no unit in
+            # the schema), if the adapter translated it already ('skip'), or if it does not have the expected format
             if units is None or parameter_id in skip or not isinstance(parameter, dict):
                 continue
 
-            # The function is built the first time the parameter is converted, and used again after that.
-            converter = self._unit_converters.get(parameter_id)
-            if converter is None:
-                try:
-                    converter = self._unit_converters[parameter_id] = build_converter(*units)
-                except ValueError as err:
-                    # The error is logged only once per parameter, so that a wrong configuration does not fill the log
-                    if parameter_id not in self._unit_errors_logged:
-                        self._unit_errors_logged.add(parameter_id)
-                        self._logger.error(
-                            f"{self._LOG_PREFIX} Parameter '{parameter_id}': {err} Its readings are not sent. "
-                            f"Translate it in the adapter and pass it in 'skip'."
-                        )
-                    del parameters[parameter_id]
-                    continue
+            try:
+                # 'build_converter' checks that the two units are of the same kind (e.g., both of energy) and raises
+                # a ValueError if they are not. Example: ("Wh", "kWh") works, ("A", "kW") does not.
+                # It is built for every message because it is cheap (a lookup and a small function), so there is
+                # no need to keep it.
+                converter = build_converter(*units)
+            except ValueError as err:
+                # The error is logged only once per parameter, so that a wrong configuration does not fill the log
+                if parameter_id not in self._unit_errors_logged:
+                    self._unit_errors_logged.add(parameter_id)
+                    self._logger.error(
+                        f"{self._LOG_PREFIX} Parameter '{parameter_id}': {err} Its readings are not sent. "
+                        f"Translate it in the adapter and pass it in 'skip'."
+                    )
 
-            for reading in parameter.get("values") or []:
-                if isinstance(reading, dict) and "value" in reading:
-                    reading["value"] = converter(reading["value"])
+                # The readings are removed because they would reach the next container in the wrong unit.
+                # The other parameters of the message are not affected.
+                del parameters[parameter_id]
+                continue
+
+            self._convert_readings(parameter, converter)
 
         return parameters
+
+    @staticmethod
+    def _convert_readings(parameter: dict, converter: Callable[[Any], Any]) -> None:
+        """Converts, in place, the value of every reading in the list 'values' of a parameter.
+
+        A reading with no 'value' is not touched, and a value that is not a number (e.g., "on") is returned as it is by
+        the converter (see `build_converter`).
+
+        Args:
+            parameter (dict): The parameter, with its list of readings in 'values'.
+            converter (Callable[[Any], Any]): The function that converts a value (see `build_converter`).
+        """
+        for reading in parameter.get("values") or []:
+            if isinstance(reading, dict) and "value" in reading:
+                reading["value"] = converter(reading["value"])
 
     def parameters_validation(
             self,

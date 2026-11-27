@@ -1,0 +1,178 @@
+{
+  "R-H-03": {
+    "entities": {
+      "GR03": {
+        "entity_type_id": "grid_meter",
+        "parameters": {
+          "energy_in_l1": {
+            "parameter_type_id": "energy_in_l1",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true
+          },
+          "energy_in_l2": {
+            "parameter_type_id": "energy_in_l2",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true
+          },
+          "energy_in_l3": {
+            "parameter_type_id": "energy_in_l3",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true
+          },
+          "energy_in_total": {
+            "parameter_type_id": "energy_in_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true,
+            "derived_from": [
+              "energy_in_l1",
+              "energy_in_l2",
+              "energy_in_l3"
+            ],
+            "rec_relevant": true
+          },
+          "energy_out_l1": {
+            "parameter_type_id": "energy_out_l1",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true
+          },
+          "energy_out_l2": {
+            "parameter_type_id": "energy_out_l2",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true
+          },
+          "energy_out_l3": {
+            "parameter_type_id": "energy_out_l3",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true
+          },
+          "energy_out_total": {
+            "parameter_type_id": "energy_out_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {
+              "cumulative": true,
+              "periodicity": {
+                "value": 1,
+                "unit": "min"
+              },
+              "aggregation_operation": "sum",
+              "fill_operation": "linear"
+            },
+            "necessary": true,
+            "derived_from": [
+              "energy_out_l1",
+              "energy_out_l2",
+              "energy_out_l3"
+            ],
+            "rec_relevant": true
+          }
+        }
+      }
+    },
+    "telemetry_systems": {
+      "cleanwatts_2": {
+        "source_mapping": {
+          "energy_in_l1": {
+            "fetch_key": "Shelly-shellyem3-485519DAAF53",
+            "topic": "/emeter/0/energy",
+            "shelly_accumulation": "minute",
+            "source_measurement_unit": "Wmin"
+          },
+          "energy_in_l2": {
+            "fetch_key": "Shelly-shellyem3-485519DAAF53",
+            "topic": "/emeter/1/energy",
+            "shelly_accumulation": "minute",
+            "source_measurement_unit": "Wmin"
+          },
+          "energy_in_l3": {
+            "fetch_key": "Shelly-shellyem3-485519DAAF53",
+            "topic": "/emeter/2/energy",
+            "shelly_accumulation": "minute",
+            "source_measurement_unit": "Wmin"
+          },
+          "energy_out_l1": {
+            "fetch_key": "Shelly-shellyem3-485519DAAF53",
+            "topic": "/emeter/0/returned_energy",
+            "shelly_accumulation": "minute",
+            "source_measurement_unit": "Wmin"
+          },
+          "energy_out_l2": {
+            "fetch_key": "Shelly-shellyem3-485519DAAF53",
+            "topic": "/emeter/1/returned_energy",
+            "shelly_accumulation": "minute",
+            "source_measurement_unit": "Wmin"
+          },
+          "energy_out_l3": {
+            "fetch_key": "Shelly-shellyem3-485519DAAF53",
+            "topic": "/emeter/2/returned_energy",
+            "shelly_accumulation": "minute",
+            "source_measurement_unit": "Wmin"
+          }
+        }
+      }
+    },
+    "ml_model_id": "energaize_r_h_01"
+  }
+}

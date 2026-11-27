@@ -1,0 +1,23 @@
+2026-11-27 10:18:29,848 | WARNING | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' has no 'target_systems': its decisions will only be logged, not dispatched.
+2026-11-27 10:18:29,849 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-11-27 10:18:29,866 | ERROR | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Launch of environment 'R-H-03' failed. Stopping what it had started.
+2026-11-27 10:23:14,722 | WARNING | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' has no 'target_systems': its decisions will only be logged, not dispatched.
+2026-11-27 10:23:14,724 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-11-27 10:23:14,754 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-11-27 10:23:14,774 | INFO | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' launched with the Target Systems none.
+2026-11-27 10:23:14,785 | DEBUG | R-H-03 | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-11-27 10:24:57,554 | WARNING | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' has no 'target_systems': its decisions will only be logged, not dispatched.
+2026-11-27 10:24:57,556 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-11-27 10:24:57,580 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-11-27 10:24:57,588 | INFO | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' launched with the Target Systems none.
+2026-11-27 10:24:57,597 | DEBUG | R-H-03 | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-11-27 10:25:36,651 | WARNING | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' has no 'target_systems': its decisions will only be logged, not dispatched.
+2026-11-27 10:25:36,652 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-11-27 10:25:36,670 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-11-27 10:25:36,675 | INFO | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' launched with the Target Systems none.
+2026-11-27 10:25:42,010 | DEBUG | R-H-03 | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-11-27 10:25:50,475 | WARNING | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' has no 'target_systems': its decisions will only be logged, not dispatched.
+2026-11-27 10:25:50,477 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-11-27 10:25:50,495 | DEBUG | R-H-03 | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-11-27 10:25:50,501 | INFO | R-H-03 | decision_dispatching | Decision Dispatching Launcher | Environment 'R-H-03' launched with the Target Systems none.
+2026-11-27 10:27:28,955 | DEBUG | R-H-03 | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.

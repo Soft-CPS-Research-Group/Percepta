@@ -98,10 +98,10 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
         data = {
             "PV01": {
                 "entity_type_id": "pv_panel",
-                "generated": False,                                      # Optional. True if the entity was synthesised (default False)
                 "parameters": {
                     "33711": {
                         "parameter_type_id": "energy",
+                        "generated": False,                              # Optional. True if its data was not received but generated (default False)
                         "values": [
                             {"timestamp": "2026-10-13 16:35:35 +0000", "value": 0.05},
                             {"timestamp": "2026-10-13 16:35:40 +0000", "value": 0.07}
@@ -175,8 +175,6 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                 self._logger.warning(f"{self._LOG_PREFIX} Entity '{entity_id}' ignored: it is not in the environment.")
                 continue
 
-            generated: bool = bool(entity.get("generated", False))
-
             parameters: Dict[str, Any] = {}
             for parameter_id, parameter in entity.get("parameters", {}).items():
                 # Guard Clause 4: Ignores the parameters that are not in the environment.
@@ -189,7 +187,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                     continue
 
                 parameters[parameter_id] = self._build_parameter(
-                    entity_id, parameter_id, parameter, parameter_schema, period_start, generated
+                    entity_id, parameter_id, parameter, parameter_schema, period_start
                 )
 
             entities[entity_id] = {"entity_type_id": entity_type_id, "parameters": parameters}
@@ -202,7 +200,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
 
     def _build_parameter(
             self, entity_id: str, parameter_id: str, parameter: Dict[str, Any], parameter_schema: Dict[str, Any],
-            period_start: datetime, generated: bool
+            period_start: datetime
     ) -> Dict[str, Any]:
         """Builds one parameter of the message.
 
@@ -210,6 +208,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
         -------------------------
         parameter = {
             "parameter_type_id": "power",
+            "generated": False,                    # Optional. True if the data was not received but generated
             "values": [{"timestamp": "2026-10-13 16:35:35 +0000", "value": 2.0}, ...]
         }
         parameter_schema = {
@@ -241,7 +240,6 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
             parameter (Dict[str, Any]): The parameter as it arrives from the Data-Issue Handling Approaches.
             parameter_schema (Dict[str, Any]): The parameter in the environment.
             period_start (datetime): The start of the period.
-            generated (bool): If the entity of the parameter was synthesised.
 
         Returns:
             Dict[str, Any]: The parameter of the message.
@@ -269,6 +267,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
 
         original_values: Optional[List[Any]]
         final_values: Optional[List[Any]]
+        spans: Optional[List[tuple]] = None
 
         # --- Guard Clause: no values to work with ---
         # The Missing Data approach gives "values": None to a parameter that has no value in the period. That None is
@@ -293,13 +292,24 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                         f"{self._LOG_PREFIX} Parameter '{parameter_id}' of entity '{entity_id}' (parameter type: "
                         f"{parameter_schema.get('parameter_type_id')}): reading ignored, it has no valid timestamp."
                     )
-            readings: List[Dict[str, Any]] = [
-                reading for _, reading in sorted(timed_readings, key=lambda timed_reading: timed_reading[0])
-            ]
-            raw_values: List[Any] = self._valid_values(
-                entity_id, parameter_id, parameter_schema.get("parameter_type_id"),
-                [reading.get("value") for reading in readings]
-            )
+            timed_readings.sort(key=lambda timed_reading: timed_reading[0])
+
+            # The seconds that one reading stands for, if it is a slot of a cumulative parameter (see '_covered_span')
+            slot_seconds: Optional[float] = None
+            if aggregation is not None and temporal_behavior and temporal_behavior.get("cumulative"):
+                slot_seconds = duration_to_seconds(temporal_behavior["periodicity"], "periodicity")
+            period_end: datetime = period_start + timedelta(seconds=self._frequency_seconds)
+
+            # Each value is validated on its own, so the interval of each valid value is kept next to it
+            raw_values: List[Any] = []
+            spans = []
+            for timestamp, reading in timed_readings:
+                valid_values = self._valid_values(
+                    entity_id, parameter_id, parameter_schema.get("parameter_type_id"), [reading.get("value")]
+                )
+                if valid_values:
+                    raw_values.append(valid_values[0])
+                    spans.append(self._covered_span(timestamp, slot_seconds, period_start, period_end))
 
             if not raw_values:
                 # Readings arrived, but none is usable: same as having no value in the period
@@ -329,18 +339,20 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
         is_series: bool = aggregation is None
         result: Dict[str, Any] = {
             "parameter_type_id": parameter_schema.get("parameter_type_id"),
-            "original_values": self._as_intervals(original_values, period_start, frequency_seconds, is_series),
+            "original_values": self._as_intervals(original_values, period_start, frequency_seconds, is_series, spans),
             "final_values": self._as_intervals(final_values, period_start, frequency_seconds, is_series)
         }
         if "measurement_unit" in parameter_schema:
             result["measurement_unit"] = parameter_schema["measurement_unit"]
         result["aggregation_method"] = aggregation.value if aggregation else None
-        result["generated"] = generated
+        # The flag is the one of the parameter, set by the Data-Issue Handling Approaches (e.g., Missing Data)
+        result["generated"] = bool(parameter.get("generated", False))
         return result
 
     @staticmethod
     def _as_intervals(
-            values: Optional[List[Any]], period_start: datetime, frequency_seconds: float, is_series: bool
+            values: Optional[List[Any]], period_start: datetime, frequency_seconds: float, is_series: bool,
+            spans: Optional[List[tuple]] = None
     ) -> Optional[List[Dict[str, Any]]]:
         """Gives each value the interval that it covers: {"period_start": ..., "period_end": ..., "value": ...}.
 
@@ -350,6 +362,8 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
             frequency_seconds (float): The length of the interval of each value.
             is_series (bool): True if the values are one after the other (each interval starts where the previous
                 one ends). False if they all belong to the same interval, the one that starts at the period start.
+            spans (Optional[List[tuple]]): The interval (start, end) that each value really covers, one for each value.
+                If given, it is used instead of the interval of the period (only for values that are not a series).
 
         Returns:
             Optional[List[Dict[str, Any]]]: The values with their intervals, or None if there are no values.
@@ -358,10 +372,48 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
             return None
         intervals: List[Dict[str, Any]] = []
         for index, value in enumerate(values):
+            if spans is not None and not is_series:
+                span_start, span_end = spans[index]
+                intervals.append(
+                    {"period_start": format_timestamp(span_start), "period_end": format_timestamp(span_end), "value": value}
+                )
+                continue
             start = period_start + timedelta(seconds=frequency_seconds * index) if is_series else period_start
             end = start + timedelta(seconds=frequency_seconds)
             intervals.append({"period_start": format_timestamp(start), "period_end": format_timestamp(end), "value": value})
         return intervals
+
+    @staticmethod
+    def _covered_span(
+            timestamp: datetime, slot_seconds: Optional[float], period_start: datetime, period_end: datetime
+    ) -> tuple:
+        """The interval of the period that a reading really covers.
+
+        The reading of a cumulative parameter stands for a slot: the stretch of time before its timestamp that is as
+        long as the periodicity. After the Frequency Harmonisation, a slot may be only partly inside the period (its
+        value was already cut to that part), so the interval of the reading is the part of the slot inside the period.
+        A parameter that is not cumulative has no slot: its readings cover the whole period.
+
+        Example (period 10:50:45-10:51:00, periodicity of 1 minute):
+            reading of 10:50:59 -> slot 10:49:59-10:50:59 -> covers 10:50:45-10:50:59
+            reading of 10:51:59 -> slot 10:50:59-10:51:59 -> covers 10:50:59-10:51:00
+
+        Args:
+            timestamp (datetime): The timestamp of the reading (the end of its slot).
+            slot_seconds (Optional[float]): The length of the slot. None if the parameter is not cumulative.
+            period_start (datetime): The start of the period.
+            period_end (datetime): The end of the period.
+
+        Returns:
+            tuple: (start, end) of the interval. The whole period if there is no slot, or the slot is not in it.
+        """
+        if slot_seconds is None:
+            return period_start, period_end
+        start = max(period_start, timestamp - timedelta(seconds=slot_seconds))
+        end = min(period_end, timestamp)
+        if start >= end:
+            return period_start, period_end
+        return start, end
 
     def _valid_values(self, entity_id: str, parameter_id: str, parameter_type_id: Optional[str],
                       values: List[Any]) -> List[Any]:

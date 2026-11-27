@@ -59,11 +59,17 @@ class AsyncPeriodicScheduler:
 
         cron_kwargs = DataSet.get_cron_expressions(time_interval)
 
+        # A run that starts late (the event loop was busy) is still executed, instead of being skipped. The engine only
+        # tolerates 1 second by default. Half of the interval is the limit, so a late run never reaches the next one.
+        # Example: interval of 15s, loop blocked for 1.7s at 10:26:15 -> the run starts at 10:26:16.7 and still runs.
+        misfire_grace_time = max(1, time_interval // 2)
+
         # Schedule the job in the async engine
         self._scheduler.add_job(
             trigger_callback,
             'cron',
             coalesce=True,
+            misfire_grace_time=misfire_grace_time,
             id=job_id,
             **cron_kwargs
         )
