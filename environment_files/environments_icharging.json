@@ -1,0 +1,176 @@
+{
+  "i-charging headquarters 3Phase": {
+    "group": "i-charging headquarters 3Phase",
+    "ml_model_id": "energaize_r_h_01",
+    "entities": {
+      "EVC01": {
+        "entity_type_id": "ev_charger",
+        "parameters": {
+          "evc01_power_in_total": {
+            "parameter_type_id": "power_in_total",
+            "measurement_unit": "kW",
+            "temporal_behavior": {
+              "cumulative": false,
+              "max_reading_age_seconds": 45,
+              "periodicity": {
+                "value": 15,
+                "unit": "s"
+              },
+              "aggregation_operation": "last_value",
+              "frequency_harmonisation": {
+                "fill_operation": "linear"
+              }
+            },
+            "necessary": true
+          },
+          "evc01_connected_vehicle": {
+            "parameter_type_id": "electric_vehicle",
+            "necessary": false,
+            "temporal_behavior": {
+              "aggregation_operation": "last_value"
+            }
+          }
+        },
+        "actuators": {
+          "act_power_evc01": {
+            "actuator_type_id": "power_total",
+            "measurement_unit": "kW"
+          }
+        }
+      },
+      "PV01": {
+        "entity_type_id": "pv_panel",
+        "parameters": {
+          "pv01_power_out_total": {
+            "parameter_type_id": "power_out_total",
+            "measurement_unit": "kW",
+            "temporal_behavior": {
+              "cumulative": false,
+              "periodicity": {
+                "value": 15,
+                "unit": "s"
+              },
+              "aggregation_operation": "average",
+              "frequency_harmonisation": {
+                "fill_operation": "linear"
+              }
+            },
+            "necessary": true
+          }
+        }
+      },
+      "GR01": {
+        "entity_type_id": "grid_meter",
+        "parameters": {
+          "gr01_power_in_l1": {
+            "parameter_type_id": "power_in_l1",
+            "measurement_unit": "kW",
+            "temporal_behavior": {
+              "cumulative": false,
+              "periodicity": {
+                "value": 15,
+                "unit": "s"
+              },
+              "aggregation_operation": "average",
+              "frequency_harmonisation": {
+                "fill_operation": "linear"
+              }
+            },
+            "necessary": true
+          },
+          "gr01_power_in_l2": {
+            "parameter_type_id": "power_in_l2",
+            "measurement_unit": "kW",
+            "temporal_behavior": {
+              "cumulative": false,
+              "periodicity": {
+                "value": 15,
+                "unit": "s"
+              },
+              "aggregation_operation": "average",
+              "frequency_harmonisation": {
+                "fill_operation": "linear"
+              }
+            },
+            "necessary": true
+          },
+          "gr01_power_in_l3": {
+            "parameter_type_id": "power_in_l3",
+            "measurement_unit": "kW",
+            "temporal_behavior": {
+              "cumulative": false,
+              "periodicity": {
+                "value": 15,
+                "unit": "s"
+              },
+              "aggregation_operation": "average",
+              "frequency_harmonisation": {
+                "fill_operation": "linear"
+              }
+            },
+            "necessary": true
+          },
+          "gr01_power_in_total": {
+            "parameter_type_id": "power_in_total",
+            "measurement_unit": "kW",
+            "temporal_behavior": {
+              "cumulative": false,
+              "periodicity": {
+                "value": 15,
+                "unit": "s"
+              },
+              "aggregation_operation": "average",
+              "frequency_harmonisation": {
+                "fill_operation": "linear"
+              }
+            },
+            "necessary": true
+          }
+        }
+      }
+    },
+    "telemetry_systems": {
+      "icharging": {
+        "source_mapping": {
+          "evc01_power_in_total": {
+            "match_key": "AC000001_1",
+            "source_measurement_unit": "kW"
+          },
+          "evc01_connected_vehicle": {
+            "match_key": "AC000001_1"
+          },
+          "pv01_power_out_total": {
+            "match_key": "pv.production",
+            "source_measurement_unit": "kW"
+          },
+          "gr01_power_in_l1": {
+            "match_key": "PT",
+            "source_measurement_unit": "kW"
+          },
+          "gr01_power_in_l2": {
+            "match_key": "PT",
+            "source_measurement_unit": "kW"
+          },
+          "gr01_power_in_l3": {
+            "match_key": "PT",
+            "source_measurement_unit": "kW"
+          },
+          "gr01_power_in_total": {
+            "match_key": "PT",
+            "source_measurement_unit": "kW"
+          }
+        }
+      }
+    },
+    "target_systems": {
+      "icharging": {
+        "actuator_mapping": {
+          "act_power_evc01": {
+            "destination": "AC000001_1",
+            "destination_measurement_unit": "kW"
+          }
+        }
+      }
+    }
+  }
+}

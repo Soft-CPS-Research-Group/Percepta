@@ -68,19 +68,6 @@ class DataSet:
                 dic[key] = value
                     
     @staticmethod
-    def calculate_interval (schema) -> int:
-        value = schema.get('value')
-        unit = schema.get('unit')
-        if unit == 'days':
-           return value * 24 * 60 * 60
-        elif unit == 'hours':
-           return value * 60 * 60
-        elif unit == 'minutes':
-           return value * 60
-        else:
-           return value
-
-    @staticmethod
     def get_cron_expressions(total_seconds: int) -> dict:
         """
         Converts total seconds into an APScheduler Cron parameter dictionary.

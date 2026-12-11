@@ -181,7 +181,7 @@ Both synchronous and asynchronous RabbitMQ adapters share the exact same connect
 #### 3.1.2. Architecture Layout Matrix (`topology_setup`)
 
 * **`exchanges`** *(list[dict])*: Array of AMQP exchange configurations to be declared on the broker.
-  * **`exchange_name`** *(string)*: Name of the exchange.
+  * **`exchange_name`** *(string)*: Name of the exchange. An empty string (`""`) is the AMQP default exchange: it is never declared and delivers the message to the queue whose name is the `routing_key` (e.g., `"exchange_name": "", "routing_key": "RPC"`).
   * **`exchange_properties`** *(dict)*: Infrastructure settings for auto-declaring the exchange (e.g., `durable`, `auto_delete`).
       * **`exchange_type`** *(string)*: Routing strategy type (e.g., `fanout`, `direct`, `topic`, `headers`).
   * **`routing_key`** *(string)*: Binding key pattern used to route published messages.

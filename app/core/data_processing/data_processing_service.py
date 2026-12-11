@@ -290,6 +290,14 @@ class DataProcessingService:
                 parameter_id, {"parameter_type_id": parameter.get("parameter_type_id"), "values": []}
             )
 
+            # The flag "generated" that the Telemetry System put in the parameter (e.g., a value that its adapter
+            # generated, because the source did not send it) must not be lost. The parameter that is stored has the
+            # readings of all the messages of the period, so if the parameter of any of them has "generated": True, so
+            # does the stored one. The flag is never set to False here: the approaches do that, for the parameters that
+            # nobody flagged.
+            if parameter.get("generated") is True:
+                stored_parameter["generated"] = True
+
             # Each reading is copied ('dict(reading)'), instead of adding the same dictionary. In Python, 'extend'
             # only copies the references. Without 'dict(reading)', the readings of 'stored_parameter["values"]' (the
             # list the service keeps) and of 'parameter["values"]' (the list of the message that was received) would

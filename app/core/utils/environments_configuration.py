@@ -60,7 +60,7 @@ class EnvironmentsConfiguration:
                     },
                     "actuators": {                                  # (optional)
                         "act_power_1": {
-                            "actuator_type_id": "power",            # (mandatory) Text
+                            "actuator_type_id": "power_total",      # (mandatory) Text
                             "measurement_unit": "kW"                # (optional) Text. The unit of its value
                         }
                     }

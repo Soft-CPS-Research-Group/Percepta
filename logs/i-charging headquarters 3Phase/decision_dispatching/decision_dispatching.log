@@ -1,0 +1,2335 @@
+2026-12-11 11:55:44,865 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 11:55:44,887 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | RabbitMQ physical publisher network connection established.
+2026-12-11 11:55:44,889 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Target system 'icharging' launched for environment 'i-charging headquarters 3Phase'.
+2026-12-11 11:55:44,891 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 11:55:44,909 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-12-11 11:55:44,946 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Environment 'i-charging headquarters 3Phase' launched with the Target Systems ['icharging'].
+2026-12-11 11:56:02,087 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:56:17,330 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:56:32,155 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:56:47,294 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:57:02,148 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:57:17,276 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:57:32,112 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:57:47,405 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:58:02,075 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:58:17,322 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:58:32,081 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:58:47,265 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:59:02,069 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:59:17,240 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:59:32,174 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 11:59:37,284 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-12-11 11:59:37,290 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Stopping outbound message dispatcher and closing AMQP transport pipelines.
+2026-12-11 11:59:52,871 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 11:59:52,897 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | RabbitMQ physical publisher network connection established.
+2026-12-11 11:59:52,899 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Target system 'icharging' launched for environment 'i-charging headquarters 3Phase'.
+2026-12-11 11:59:52,901 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 11:59:52,917 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-12-11 11:59:52,926 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Environment 'i-charging headquarters 3Phase' launched with the Target Systems ['icharging'].
+2026-12-11 12:00:02,132 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:00:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:00:02,134 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:00:17,320 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:00:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:00:17,322 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:00:32,083 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:00:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:00:32,086 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:00:47,294 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:00:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:00:47,298 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:01:02,089 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:01:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:01:02,092 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:01:17,258 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:01:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:01:17,260 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:01:32,110 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:01:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:01:32,113 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:01:47,266 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:01:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:01:47,268 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:02:02,096 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:02:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:02:02,099 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:02:17,256 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:02:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:02:17,258 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:02:32,084 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:02:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:02:32,087 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:02:47,260 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:02:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:02:47,262 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:03:02,087 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:03:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:03:02,090 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:03:17,268 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:03:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:03:17,271 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:03:32,086 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:03:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:03:32,091 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:03:47,268 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:03:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:03:47,270 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:04:02,123 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:04:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:04:02,125 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:04:17,310 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:04:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:04:17,312 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:04:32,086 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:04:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:04:32,088 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:04:47,260 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:04:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:04:47,262 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:05:02,083 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:05:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:05:02,085 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:05:17,268 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:05:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:05:17,271 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:05:32,119 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:05:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:05:32,124 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:05:47,262 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:05:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:05:47,264 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:06:02,119 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:06:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:06:02,122 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:06:17,251 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:06:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:06:17,252 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:06:32,135 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:06:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:06:32,144 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:06:47,258 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:06:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:06:47,260 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:07:02,058 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:07:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:07:02,059 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:07:17,300 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:07:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:07:17,302 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:07:32,098 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:07:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:07:32,102 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:07:47,266 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:07:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:07:47,269 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:08:02,084 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:08:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:08:02,086 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:08:17,306 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:08:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:08:17,309 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:08:32,095 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:08:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:08:32,098 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:08:47,267 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:08:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:08:47,269 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:09:02,079 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:09:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:09:02,082 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:09:17,334 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:09:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:09:17,336 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:09:32,118 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:09:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:09:32,120 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:09:47,262 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:09:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:09:47,264 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:10:02,103 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:10:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:10:02,106 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:10:17,253 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:10:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:10:17,255 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:10:32,118 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:10:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:10:32,121 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:10:47,257 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:10:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:10:47,259 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:11:02,084 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:11:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:11:02,086 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:11:17,291 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:11:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:11:17,294 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:11:32,087 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:11:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:11:32,091 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:11:47,299 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:11:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:11:47,301 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:12:02,086 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:12:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:12:02,090 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:12:17,298 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:12:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:12:17,301 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:12:32,077 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:12:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:12:32,080 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:12:47,277 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:12:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:12:47,281 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:13:02,075 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:13:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:13:02,077 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:13:17,249 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:13:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:13:17,251 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:13:32,145 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:13:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:13:32,149 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:13:47,286 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:13:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:13:47,288 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:14:02,091 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:14:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:14:02,093 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:14:17,234 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:14:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:14:17,237 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:14:32,087 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:14:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:14:32,089 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:14:47,245 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:14:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:14:47,247 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:15:02,097 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:15:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:15:02,099 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:15:17,217 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:15:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:15:17,219 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:15:32,123 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:15:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:15:32,127 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:15:47,257 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:15:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:15:47,259 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:16:02,060 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:16:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:16:02,064 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:16:17,199 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:16:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:16:17,201 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:16:32,063 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:16:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:16:32,066 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:16:47,214 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:16:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:16:47,216 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:17:02,061 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:17:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:17:02,064 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:17:17,211 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:17:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:17:17,213 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:17:32,079 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:17:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:17:32,083 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:17:47,245 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:17:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:17:47,248 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:18:02,081 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:18:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:18:02,083 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:18:17,244 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:18:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:18:17,246 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:18:32,109 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:18:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:18:32,111 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:18:47,240 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:18:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:18:47,243 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:19:02,061 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:19:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:19:02,063 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 12:19:17,243 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 12:19:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 12:19:17,246 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:51:32,687 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:51:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:51:32,699 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:51:47,405 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:51:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:51:47,408 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:52:02,085 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:52:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:52:02,087 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:52:18,635 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:52:18 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:52:18,637 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:52:32,040 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:52:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:52:32,041 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:52:48,808 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:52:48 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:52:48,810 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:53:02,081 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:53:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:53:02,083 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:53:17,995 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:53:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:53:17,998 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:53:32,914 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:53:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:53:32,920 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:53:48,936 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:53:48 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:53:48,939 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:54:02,064 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:54:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:54:02,066 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:54:18,650 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:54:18 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:54:18,652 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:54:32,075 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:54:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:54:32,077 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:54:49,015 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:54:49 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:54:49,018 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:55:03,978 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:55:03 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:55:03,980 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:55:17,080 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:55:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:55:17,082 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:55:33,759 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:55:33 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:55:33,762 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:55:47,100 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:55:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:55:47,102 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:56:03,888 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:56:03 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:56:03,889 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:56:17,078 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:56:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:56:17,080 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 14:56:29,565 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-12-11 14:56:29,571 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Stopping outbound message dispatcher and closing AMQP transport pipelines.
+2026-12-11 14:59:31,989 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 14:59:32,042 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | RabbitMQ physical publisher network connection established.
+2026-12-11 14:59:32,044 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Target system 'icharging' launched for environment 'i-charging headquarters 3Phase'.
+2026-12-11 14:59:32,046 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 14:59:32,122 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-12-11 14:59:32,138 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Environment 'i-charging headquarters 3Phase' launched with the Target Systems ['icharging'].
+2026-12-11 14:59:48,860 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 14:59:48 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 14:59:48,862 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:00:02,059 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:00:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:00:02,061 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:00:18,865 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:00:18 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:00:18,868 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:00:32,075 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:00:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:00:32,077 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:00:49,113 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:00:49 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:00:49,115 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:01:02,078 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:01:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:01:02,080 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:01:19,060 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:01:19 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:01:19,062 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:01:32,079 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:01:32 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:01:32,081 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:01:35,147 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-12-11 15:01:35,152 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Stopping outbound message dispatcher and closing AMQP transport pipelines.
+2026-12-11 15:02:35,080 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 15:02:35,150 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | RabbitMQ physical publisher network connection established.
+2026-12-11 15:02:35,152 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Target system 'icharging' launched for environment 'i-charging headquarters 3Phase'.
+2026-12-11 15:02:35,153 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 15:02:35,180 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-12-11 15:02:35,190 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Environment 'i-charging headquarters 3Phase' launched with the Target Systems ['icharging'].
+2026-12-11 15:02:49,140 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:02:49 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:02:49,143 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:03:02,073 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:03:02 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:03:02,075 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:03:19,138 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:03:19 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:03:19,141 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:03:34,138 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:03:34 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:03:34,141 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:03:47,091 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:03:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:03:47,094 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:04:04,046 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:04:04 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:04:04,048 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:04:17,057 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 15:04:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 15:04:17,059 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 15:04:19,893 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-12-11 15:04:19,902 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Stopping outbound message dispatcher and closing AMQP transport pipelines.
+2026-12-11 22:02:16,017 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 22:02:16,141 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Output Handlers Launcher | RabbitMQ physical publisher network connection established.
+2026-12-11 22:02:16,143 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Target system 'icharging' launched for environment 'i-charging headquarters 3Phase'.
+2026-12-11 22:02:16,144 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | Resolving global factory provider for identifier: 'AsyncRabbitMQ'...
+2026-12-11 22:02:16,204 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Input Handlers Launcher | RabbitMQ physical network connection established.
+2026-12-11 22:02:16,220 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Launcher | Environment 'i-charging headquarters 3Phase' launched with the Target Systems ['icharging'].
+2026-12-11 22:02:34,592 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:02:34 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:02:34,594 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:02:47,074 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:02:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:02:47,076 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:03:04,467 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:03:04 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:03:04,469 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:03:17,103 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:03:17 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:03:17,105 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:03:34,523 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:03:34 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:03:34,534 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:03:47,075 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:03:47 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:03:47,077 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:04:04,472 | INFO | i-charging headquarters 3Phase | decision_dispatching | Decision Dispatching Service | Sending the message '2026-12-11 22:04:04 +0000 | icharging | 0' to the Target System 'icharging':
+{
+  "type": "setlimit",
+  "value": {
+    "serialnumber": "AC000001",
+    "plug": 1,
+    "power": 3.5
+  }
+}
+2026-12-11 22:04:04,473 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Message published to []:
+{
+    "type": "setlimit",
+    "value": {
+        "serialnumber": "AC000001",
+        "plug": 1,
+        "power": 3.5
+    }
+}
+2026-12-11 22:04:08,172 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | Async RabbitMQ Input Handler | Stopping logical consumer message ingestion processing pipelines.
+2026-12-11 22:04:08,178 | DEBUG | i-charging headquarters 3Phase | decision_dispatching | RabbitMQ Output Handler | Stopping outbound message dispatcher and closing AMQP transport pipelines.

@@ -95,7 +95,7 @@ class CWTargetAdapter(EnergAIzeTargetAdapterBase):
                 "entity_type_id": "battery",
                 "actuators": {
                     "act_power_1": {
-                        "actuator_type_id": "power", "value": -2.5, "destination": "35447",
+                        "actuator_type_id": "power_total", "value": -2.5, "destination": "35447",
                         "destination_measurement_unit": "kW"
                     }
                 },
@@ -106,7 +106,7 @@ class CWTargetAdapter(EnergAIzeTargetAdapterBase):
                 "entity_type_id": "ev_charger",
                 "actuators": {
                     "act_power_2": {
-                        "actuator_type_id": "power", "value": 4.6, "destination": "39052",
+                        "actuator_type_id": "power_total", "value": 4.6, "destination": "39052",
                         "destination_measurement_unit": "A", "voltage": 230
                     }
                 },

@@ -71,13 +71,13 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
                             "necessary": true
                         },
                         "41836": {
-                            "parameter_type_id": "power",
+                            "parameter_type_id": "power_in_total",
                             "measurement_unit": "kW",
                             "temporal_behavior": {
                                 "cumulative": false,
                                 "periodicity": {"value": 5, "unit": "min"},
                                 "aggregation_operation": "average",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "necessary": true
                         },
@@ -91,7 +91,7 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
                         "act_power_2": {
                             "type": "Actuation",
                             "measurement_unit": "kW",
-                            "actuator_type_id": "power"
+                            "actuator_type_id": "power_total"
                         }
                     }
                 }
@@ -570,14 +570,14 @@ class CWTelemetryAdapter(TelemetryAdapterBase):
         Expected Input (any other reading):
         --------------------------------------
         param_id = "41836"
-        parameter_type_id = "power"
+        parameter_type_id = "power_in_total"
         raw_values = [{"Date": "2026-08-17T10:00:00Z", "Read": 3.7}]
 
         Expected Output (any other reading):
         ---------------------------------------
         {
             "41836": {
-                "parameter_type_id": "power",
+                "parameter_type_id": "power_in_total",
                 "values": [
                     {"timestamp": "2026-08-17 10:00:00 +0000", "value": 3.7}
                 ]

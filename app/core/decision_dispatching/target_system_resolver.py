@@ -92,8 +92,8 @@ class TargetSystemResolver:
                 "id": "EVC01",
                 "entity_type_id": "ev_charger",
                 "actuators": {
-                    "act_power_2": {"actuator_type_id": "power", "value": 4.6},
-                    "unmapped_actuator": {"actuator_type_id": "power", "value": 1}
+                    "act_power_2": {"actuator_type_id": "power_total", "value": 4.6},
+                    "unmapped_actuator": {"actuator_type_id": "power_total", "value": 1}
                 },
                 "timestamp": "2026-08-19 11:15:00 +0000"
             }
@@ -108,7 +108,7 @@ class TargetSystemResolver:
                     "entity_type_id": "ev_charger",
                     "actuators": {
                         "act_power_2": {
-                            "actuator_type_id": "power",
+                            "actuator_type_id": "power_total",
                             "value": 4.6,
                             "destination": "39052",         # What the 'actuator_mapping' of the Target System says
                             "destination_measurement_unit": "A",   # about the actuator (the voltage only if

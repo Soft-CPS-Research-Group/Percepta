@@ -89,7 +89,7 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
                                 "cumulative": true,
                                 "periodicity": {"value": 1, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "parameter_type_id": "energy_in_l1"
                         },
@@ -99,7 +99,7 @@ class CW2TelemetryAdapter(TelemetryAdapterBase):
                                 "cumulative": true,
                                 "periodicity": {"value": 1, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "parameter_type_id": "energy_in_total"
                         }

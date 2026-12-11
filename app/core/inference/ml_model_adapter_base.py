@@ -37,7 +37,7 @@ class MLModelAdapterBase(ABC):
                     "entity_type_id": "ev_charger",
                     "parameters": {...},
                     "actuators": {
-                        "actuator_1": {"actuator_type_id": "power", ...}
+                        "actuator_1": {"actuator_type_id": "power_total", ...}
                     }
                 }
             },
@@ -129,7 +129,7 @@ class MLModelAdapterBase(ABC):
                 "entity_type_id": "ev_charger",
                 "actuators": {
                     "actuator_1": {                         # The id of the actuator
-                        "actuator_type_id": "power",
+                        "actuator_type_id": "power_total",
                         "value": 3                          # The value to apply to the actuator
                     }
                 },

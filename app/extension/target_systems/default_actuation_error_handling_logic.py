@@ -1,6 +1,6 @@
 # --- Standard Library Imports ---
 import asyncio
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 # --- Internal Framework Imports ---
 from app.core.decision_dispatching.actuation_error_handling_logic_base import ActuationErrorHandlingLogicBase
@@ -13,6 +13,10 @@ class DefaultActuationErrorHandlingLogic(ActuationErrorHandlingLogicBase):
     The strategy is the same for any error that occurs while a message is sent: the sending is tried again up to three
     times, with a pause of one second between the attempts. If the three attempts fail, the message is given up, and the
     other messages are not affected.
+
+    An answer is taken as an error if it has the format of the HTTP Output Handler, which does not raise the errors but
+    returns what each endpoint answered, and an endpoint that failed has the status "error" (see 'find_error'). So it
+    is the logic of the Target Systems that are reached by HTTP. A Target System with another API must override it.
 
     Several messages of the same Target System can be in the middle of their attempts at the same time, so the failed
     attempts are counted for each message.
@@ -40,6 +44,31 @@ class DefaultActuationErrorHandlingLogic(ActuationErrorHandlingLogicBase):
 
         # Message id -> how many attempts have failed
         self._failed_attempts: Dict[str, int] = {}
+
+    def find_error(self, response: Any) -> Optional[Any]:
+        """Finds the error in the answer of an HTTP Output Handler, if there is one.
+
+        A response that is not in that format (e.g., None, from an Output Handler that has nothing to return) is taken
+        as a success.
+
+        Expected Input Structure:
+        -------------------------
+        {"/actuations": {"status": "success", "code": 200, "data": {...}}}
+        {"/actuations": {"status": "error", "error": "Timeout after 5000 ms"}}
+
+        Args:
+            response (Any): What the Output Handler returned.
+
+        Returns:
+            Optional[Any]: The first error found, or None if there is none.
+        """
+        if not isinstance(response, dict):
+            return None
+
+        for result in response.values():
+            if isinstance(result, dict) and result.get("status") == "error":
+                return result.get("error", "unknown error")
+        return None
 
     async def should_retry(self, error: Any, message_id: str) -> bool:
         """Counts the failure and decides if the sending should be tried again, waiting one second before saying yes.

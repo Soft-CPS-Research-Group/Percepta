@@ -108,7 +108,7 @@ class TelemetrySystemLauncherBase(ABC):
         -----------------------------------
         {
             "timezone": "UTC",
-            "frequency": {"value": 15, "unit": "seconds"}
+            "frequency_seconds": 15         # How often the data is collected, in seconds
         }
 
         Args:

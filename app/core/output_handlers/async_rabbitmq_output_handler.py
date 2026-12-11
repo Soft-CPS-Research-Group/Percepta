@@ -94,11 +94,15 @@ class AsyncRabbitMQOutputHandler(OutputHandlerBase):
             await self._publisher_connector.connect()
 
         for exchange_block in exchanges_list:
-            exchange_name = exchange_block.get("exchange_name", "")
-            if not exchange_name:
+            exchange_name = exchange_block.get("exchange_name")
+            if not isinstance(exchange_name, str):
                 self._logger.warning(
                     f"{self._LOG_PREFIX} Missing 'exchange_name' key inside target configuration block."
                 )
+                continue
+
+            # An empty name is the AMQP default exchange, which every channel has and cannot be declared
+            if exchange_name == "":
                 continue
 
             # Event Loop safe check and network verification of the exchange
@@ -180,7 +184,7 @@ class AsyncRabbitMQOutputHandler(OutputHandlerBase):
                 rpc_wait_list=rpc_wait_list
             )
             for exchange_block in resolved_exchanges
-            if exchange_block.get("exchange_name")
+            if isinstance(exchange_block.get("exchange_name"), str)
         ]
 
         if broadcast_tasks:
@@ -452,7 +456,8 @@ class AsyncRabbitMQOutputHandler(OutputHandlerBase):
         """
         Validates the architectural schema structure of the RabbitMQ output topology configuration dictionary.
 
-        Ensures that exchanges contain mandatory string names and that optional RPC configurations adhere
+        Ensures that exchanges contain mandatory string names (an empty one is the AMQP default exchange) and that
+        optional RPC configurations adhere
         to the strict reply-to topology hierarchy, while intentionally ignoring the contents of *_properties
         dictionaries to retain native driver compatibility (pika/aio-pika).
 
@@ -470,10 +475,13 @@ class AsyncRabbitMQOutputHandler(OutputHandlerBase):
             if not isinstance(exchange_block, dict):
                 raise ValueError(f"Topology validation error: Exchange item at index {ex_idx} must be a dictionary.")
 
+            # The name is mandatory, but it can be an empty string: that is the AMQP default exchange, which delivers
+            # the message to the queue whose name is the 'routing_key'. A name of only spaces is a mistake.
             exchange_name = exchange_block.get("exchange_name")
-            if not exchange_name or not isinstance(exchange_name, str) or not exchange_name.strip():
+            if not isinstance(exchange_name, str) or (exchange_name != "" and not exchange_name.strip()):
                 raise ValueError(
-                    f"Topology validation error: Mandatory string 'exchange_name' is missing or empty at index {ex_idx}."
+                    f"Topology validation error: Mandatory string 'exchange_name' is missing or blank at index {ex_idx} "
+                    f"(use an empty string for the AMQP default exchange)."
                 )
 
             # Validate optional routing_key type
@@ -529,8 +537,9 @@ class AsyncRabbitMQOutputHandler(OutputHandlerBase):
                                 f"Topology validation error: Reply exchange item at index {r_idx} under '{exchange_name}' must be a dictionary."
                             )
 
+                        # An empty name is the AMQP default exchange (the queue of the responses is not bound to one)
                         r_name = reply_ex.get("exchange_name")
-                        if not r_name or not isinstance(r_name, str) or not r_name.strip():
+                        if not isinstance(r_name, str) or (r_name != "" and not r_name.strip()):
                             raise ValueError(
                                 f"Topology validation error: Mandatory 'exchange_name' missing or empty in RPC reply_to at index {r_idx}."
                             )

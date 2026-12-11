@@ -63,7 +63,7 @@ class TargetSystemAdapterBase(ABC):
             "entities": {
                 "B01": {
                     "entity_type_id": "battery",
-                    "actuators": {"act_power_1": {"actuator_type_id": "power", ...}}
+                    "actuators": {"act_power_1": {"actuator_type_id": "power_total", ...}}
                 }
             },
             "target_systems": {"cleanwatts": {"actuator_mapping": {"act_power_1": "35447"}}},
@@ -117,7 +117,7 @@ class TargetSystemAdapterBase(ABC):
                 "entity_type_id": "battery",
                 "actuators": {
                     "act_power_1": {                        # Only the actuators of this Target System
-                        "actuator_type_id": "power",
+                        "actuator_type_id": "power_total",
                         "value": -2.5,                      # In the unit that the use case gives it (e.g., kW)
                         "destination": "35447",             # What the 'actuator_mapping' says about the actuator
                         "destination_measurement_unit": "A",   # Unit of the real device (mandatory)

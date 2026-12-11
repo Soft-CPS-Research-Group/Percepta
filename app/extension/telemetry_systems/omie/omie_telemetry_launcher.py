@@ -11,7 +11,6 @@ from app.core.data_ingestion.telemetry_system_launcher_base import (
     TelemetrySystemLauncherBase
 )
 from app.core.utils.async_periodic_scheduler import AsyncPeriodicScheduler
-from app.core.utils.data import DataSet
 from app.core.utils.logger import LoggingUtils
 from app.extension.telemetry_systems.omie.omie_spot_price_service import OmieSpotPriceService
 from app.extension.telemetry_systems.omie.omie_telemetry_adapter import OMIETelemetryAdapter
@@ -95,7 +94,7 @@ class OMIETelemetryLauncher(TelemetrySystemLauncherBase):
             environment_name (str): Name of the environment (e.g., "R-H-03").
             environment_specs (dict): Schema of the environment, with only the parameters handled by OMIE.
             source_mapping (dict): Source mapping of OMIE for this environment.
-            settings (dict): Instance settings ("timezone" and "frequency"). The frequency is how often
+            settings (dict): Instance settings ("timezone" and "frequency_seconds"). The frequency is how often
                 the prices are sent to the pipeline.
             callback (Callable): Function the Input Handler calls with each message it receives.
             logger (LoggingUtils): Logger of the environment, given to the Adapter and the Input Handler,
@@ -125,7 +124,7 @@ class OMIETelemetryLauncher(TelemetrySystemLauncherBase):
             )
 
         timezone = settings.get("timezone", "UTC")
-        time_interval = DataSet.calculate_interval(settings.get("frequency"))
+        time_interval = int(settings["frequency_seconds"])
 
         # The Adapter is created first: if its configuration is wrong, it fails before anything is started
         adapter = OMIETelemetryAdapter(

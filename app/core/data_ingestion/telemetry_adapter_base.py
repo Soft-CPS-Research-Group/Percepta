@@ -281,7 +281,7 @@ class TelemetryAdapterBase(ABC):
                 "values": []  # Empty reading list -> removed
             },
             "33692": {
-                "parameter_type_id": "power",
+                "parameter_type_id": "power_in_total",
                 "values": None,
                 "metadata": "Parameter readings malformed"  # Already flagged upstream -> removed
             }
@@ -292,7 +292,7 @@ class TelemetryAdapterBase(ABC):
         {
             "35927": {"parameter_type_id": "energy_in"},
             "33690": {"parameter_type_id": "state_of_charge"},
-            "33692": {"parameter_type_id": "power"}
+            "33692": {"parameter_type_id": "power_in_total"}
         }
 
         Expected Input Structure (`parameter_type_expected_types`):
@@ -300,7 +300,7 @@ class TelemetryAdapterBase(ABC):
         {
             "energy_in": float,
             "state_of_charge": float,
-            "power": float
+            "power_in_total": float
         }
 
         Expected Output Structure:

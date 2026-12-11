@@ -6,7 +6,6 @@ from app.core.data_ingestion.telemetry_system_launcher_base import (
     TelemetrySystemComponents,
     TelemetrySystemLauncherBase
 )
-from app.core.utils.data import DataSet
 from app.core.utils.logger import LoggingUtils
 from app.extension.telemetry_systems.softcps.softcps_telemetry_adapter import SoftCPSTelemetryAdapter
 from app.extension.telemetry_systems.softcps.softcps_endpoint_builder import SoftCPSEndpointBuilder
@@ -43,12 +42,14 @@ class SoftCPSTelemetryLauncher(TelemetrySystemLauncherBase):
                     "url": "http://193.136.62.78:8003"
                 },
                 "topology": {
-                    # Endpoint id -> endpoint. Each one is requested for every asset.
-                    "endpoints": {
-                        "observations": {
-                            "path": "/assets/{asset_id}/observations?window_seconds={time_interval}",
-                            "method": "GET",
-                            "timeout_ms": 4000
+                    "ingestion": {
+                        # Endpoint id -> endpoint. Each one is requested for every asset.
+                        "endpoints": {
+                            "observations": {
+                                "path": "/assets/{asset_id}/observations?window_seconds={time_interval}",
+                                "method": "GET",
+                                "timeout_ms": 4000
+                            }
                         }
                     }
                 }
@@ -74,7 +75,7 @@ class SoftCPSTelemetryLauncher(TelemetrySystemLauncherBase):
             environment_name (str): Name of the environment (e.g., "R-H-03").
             environment_specs (dict): Schema of the environment, with only the parameters handled by SoftCPS.
             source_mapping (dict): Source mapping of SoftCPS for this environment.
-            settings (dict): Instance settings ("timezone" and "frequency").
+            settings (dict): Instance settings ("timezone" and "frequency_seconds").
             callback (Callable): Function the Input Handler calls with each message it receives.
             logger (LoggingUtils): Logger of the environment, given to the Adapter, the Endpoint Builder
                 and the Input Handler, so their logs show the environment.
@@ -101,10 +102,11 @@ class SoftCPSTelemetryLauncher(TelemetrySystemLauncherBase):
             )
 
         topology = connection_info.get("topology")
-        endpoints = topology.get("endpoints") if isinstance(topology, dict) else None
+        ingestion_topology = topology.get("ingestion") if isinstance(topology, dict) else None
+        endpoints = ingestion_topology.get("endpoints") if isinstance(ingestion_topology, dict) else None
         if not isinstance(endpoints, dict) or not endpoints:
             raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.endpoints' must be a non-empty "
+                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.ingestion.endpoints' must be a non-empty "
                 f"dictionary, keyed by endpoint id, for telemetry system '{telemetry_system_id}'."
             )
 
@@ -126,7 +128,7 @@ class SoftCPSTelemetryLauncher(TelemetrySystemLauncherBase):
             )
 
         timezone = settings.get("timezone", "UTC")
-        time_interval = DataSet.calculate_interval(settings.get("frequency"))
+        time_interval = int(settings["frequency_seconds"])
 
         adapter = SoftCPSTelemetryAdapter(
             environment=environment_name,
@@ -137,7 +139,7 @@ class SoftCPSTelemetryLauncher(TelemetrySystemLauncherBase):
         )
 
         endpoint_builder = SoftCPSEndpointBuilder(
-            base_topology_template=topology,
+            base_topology_template=ingestion_topology,
             environment_name=environment_name,
             environment_specs=environment_specs,
             source_mapping_rules=rules,
@@ -147,7 +149,7 @@ class SoftCPSTelemetryLauncher(TelemetrySystemLauncherBase):
         )
 
         # The Input Handler takes the endpoints as a list, so the ids are only used up to here
-        handler_topology = {**topology, "endpoints": list(endpoints.values())}
+        handler_topology = {**ingestion_topology, "endpoints": list(endpoints.values())}
 
         input_handler = await self._input_launcher.build_input_handler(
             handler_type=protocol_id,

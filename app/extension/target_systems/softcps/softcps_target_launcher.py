@@ -39,15 +39,17 @@ class SoftCPSTargetLauncher(TargetSystemLauncherBase):
                 "connection_info": {
                     "connection": {"url": "http://193.136.62.78:8003"},
                     "topology": {
-                        "endpoints": [
-                            {
-                                "path": "/assets/{asset_id}/actions",   # '{asset_id}' is the destination of the actuator
-                                "method": "POST",
-                                "timeout_ms": 5000,
-                                "headers": {"Content-Type": "application/json"},
-                                "rpc_properties": {"enabled": True}     # The response is needed to detect errors
-                            }
-                        ]
+                        "actuation": {
+                            "endpoints": [
+                                {
+                                    "path": "/assets/{asset_id}/actions",   # '{asset_id}' is the destination of the actuator
+                                    "method": "POST",
+                                    "timeout_ms": 5000,
+                                    "headers": {"Content-Type": "application/json"},
+                                    "rpc_properties": {"enabled": True}     # The response is needed to detect errors
+                                }
+                            ]
+                        }
                     }
                 }
             },
@@ -92,14 +94,15 @@ class SoftCPSTargetLauncher(TargetSystemLauncherBase):
             )
 
         topology = connection_info.get("topology")
-        endpoints = topology.get("endpoints") if isinstance(topology, dict) else None
+        actuation_topology = topology.get("actuation") if isinstance(topology, dict) else None
+        endpoints = actuation_topology.get("endpoints") if isinstance(actuation_topology, dict) else None
 
         # Guard Clause 3: Checks that there is an actuation endpoint with a path, and that it returns the response,
         # because that is how the Decision Dispatching Service finds out that an actuation failed.
         if not isinstance(endpoints, list) or not endpoints or not isinstance(endpoints[0], dict) \
                 or not isinstance(endpoints[0].get("path"), str) or not endpoints[0]["path"].strip():
             raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.endpoints' must be a list whose first "
+                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.actuation.endpoints' must be a list whose first "
                 f"endpoint has a 'path' for Target System '{target_system_id}'."
             )
         if not endpoints[0].get("rpc_properties", {}).get("enabled", False):
@@ -123,7 +126,7 @@ class SoftCPSTargetLauncher(TargetSystemLauncherBase):
 
         output_handler, _ = await self._output_launcher.build_output_handler(
             handler_type=protocol_id,
-            topology_setup=topology,
+            topology_setup=actuation_topology,
             server_configurations=connection_info["connection"],
             logger=logger
         )

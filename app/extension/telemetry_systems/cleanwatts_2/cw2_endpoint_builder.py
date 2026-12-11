@@ -71,7 +71,7 @@ class CW2EndpointBuilder(EndpointBuilderBase):
                                 "cumulative": True,
                                 "periodicity": {"value": 1, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "necessary": True
                         },
@@ -82,7 +82,7 @@ class CW2EndpointBuilder(EndpointBuilderBase):
                                 "cumulative": True,
                                 "periodicity": {"value": 1, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "necessary": True
                         }

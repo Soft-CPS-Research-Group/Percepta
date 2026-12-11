@@ -6,7 +6,7 @@
                 "entity_type_id": "pv_panel",
                 "parameters": {
                     "tefhr": {
-                        "parameter_type_id": "energy",
+                        "parameter_type_id": "energy_out_total",
                         "measurement_unit": "kWh",
                         "temporal_behavior": {
                             "cumulative": true,
@@ -15,9 +15,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "tefhr_power": {
+                        "parameter_type_id": "power_out_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["tefhr"]
                     }
                 }
             },
@@ -25,7 +32,7 @@
                 "entity_type_id": "battery",
                 "parameters": {
                     "35927": {
-                        "parameter_type_id": "energy_in",
+                        "parameter_type_id": "energy_in_total",
                         "measurement_unit": "kWh",
                         "temporal_behavior": {
                             "cumulative": true,
@@ -34,12 +41,19 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
                     },
+                    "35927_power": {
+                        "parameter_type_id": "power_in_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["35927"]
+                    },
                     "35928": {
-                        "parameter_type_id": "energy_out",
+                        "parameter_type_id": "energy_out_total",
                         "measurement_unit": "kWh",
                         "temporal_behavior": {
                             "cumulative": true,
@@ -48,9 +62,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "35928_power": {
+                        "parameter_type_id": "power_out_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["35928"]
                     },
                     "33690": {
                         "parameter_type_id": "state_of_charge",
@@ -62,7 +83,9 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "last_value",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
                     }
@@ -83,7 +106,7 @@
                         "necessary": false
                     },
                     "41836": {
-                        "parameter_type_id": "power",
+                        "parameter_type_id": "power_in_total",
                         "measurement_unit": "kW",
                         "temporal_behavior": {
                             "cumulative": false,
@@ -92,7 +115,9 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "average",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
                     },
@@ -123,9 +148,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_in_l1": {
+                        "parameter_type_id": "power_in_l1",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_in_l1"]
                     },
                     "energy_in_l2": {
                         "parameter_type_id": "energy_in_l2",
@@ -137,9 +169,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_in_l2": {
+                        "parameter_type_id": "power_in_l2",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_in_l2"]
                     },
                     "energy_in_l3": {
                         "parameter_type_id": "energy_in_l3",
@@ -151,9 +190,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_in_l3": {
+                        "parameter_type_id": "power_in_l3",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_in_l3"]
                     },
                     "energy_in_total": {
                         "parameter_type_id": "energy_in_total",
@@ -165,9 +211,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_in_total": {
+                        "parameter_type_id": "power_in_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_in_total"]
                     },
                     "energy_out_l1": {
                         "parameter_type_id": "energy_out_l1",
@@ -179,9 +232,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_out_l1": {
+                        "parameter_type_id": "power_out_l1",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_out_l1"]
                     },
                     "energy_out_l2": {
                         "parameter_type_id": "energy_out_l2",
@@ -193,9 +253,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_out_l2": {
+                        "parameter_type_id": "power_out_l2",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_out_l2"]
                     },
                     "energy_out_l3": {
                         "parameter_type_id": "energy_out_l3",
@@ -207,9 +274,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_out_l3": {
+                        "parameter_type_id": "power_out_l3",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_out_l3"]
                     },
                     "energy_out_total": {
                         "parameter_type_id": "energy_out_total",
@@ -221,9 +295,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "power_out_total": {
+                        "parameter_type_id": "power_out_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["energy_out_total"]
                     }
                 }
             },
@@ -240,9 +321,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "gr02_power_in_total": {
+                        "parameter_type_id": "power_in_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["gr02_energy_in_total"]
                     },
                     "gr02_energy_out_total": {
                         "parameter_type_id": "energy_out_total",
@@ -254,9 +342,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": "sum",
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "gr02_power_out_total": {
+                        "parameter_type_id": "power_out_total",
+                        "measurement_unit": "kW",
+                        "derived_from": ["gr02_energy_out_total"]
                     }
                 }
             },
@@ -266,6 +361,9 @@
                     "soc": {
                         "parameter_type_id": "state_of_charge",
                         "measurement_unit": "%",
+                        "temporal_behavior": {
+                            "aggregation_operation": "last_value"
+                        },
                         "necessary": true
                     },
                     "flexibility": {
@@ -287,7 +385,9 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": null,
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
                     }
@@ -306,9 +406,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": null,
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "pr01_consumption_power": {
+                        "parameter_type_id": "power_consumption_prediction",
+                        "measurement_unit": "kW",
+                        "derived_from": ["pr01_consumption"]
                     },
                     "pr01_production": {
                         "parameter_type_id": "solar_energy_prediction",
@@ -320,9 +427,16 @@
                                 "unit": "min"
                             },
                             "aggregation_operation": null,
-                            "fill_operation": "linear"
+                            "frequency_harmonisation": {
+                              "fill_operation": "linear"
+                            }
                         },
                         "necessary": true
+                    },
+                    "pr01_production_power": {
+                        "parameter_type_id": "solar_power_prediction",
+                        "measurement_unit": "kW",
+                        "derived_from": ["pr01_production"]
                     }
                 }
             }

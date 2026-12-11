@@ -6,11 +6,10 @@ In the Percepta framework, **Connectors** are low-level network components purel
 
 ## 1. System Architecture
 
-The subsystem provides concrete transport wrappers that are all asynchronous (they run on the `asyncio` event loop):
-
 ### Core Transport Concepts
 
-* **Async Connectors**: All the connectors are implemented using non-blocking, asynchronous drivers (such as `aio-pika` for AMQP or `aiohttp` for HTTP). They register non-blocking socket tasks directly onto the active `asyncio` Event Loop. (TENHO DE ENTENDER O QUE É ISTO DO EVENT LOOP)
+* **Async Connectors**: All the connectors are implemented using non-blocking, asynchronous drivers (such as `aio-pika` for AMQP or `aiohttp` for HTTP). They register non-blocking socket tasks directly onto the active `asyncio` Event Loop.
+  * **Event Loop**: the loop is what runs the `async` code. It runs one task at a time, in a single thread, and switches to another task each time one reaches an `await` (e.g., waiting for a message from the broker or for an HTTP response). While a task waits, the others run, so a single thread can handle many connections. The consequence is that code that blocks without an `await` (e.g., `time.sleep()` or a long calculation) stops everything on that loop, including the consumers and the scheduled jobs that share it. The connectors are used from the loop they were created in.
 * **Connection Lifecycle**: Every connector exposes an operational contract to manage its underlying transport link:
 * `.connect()`: Establishes physical sockets, performs handshakes, and initializes session pools. (The in-memory `AsyncLocalConnector` has no `.connect()`: it is ready as soon as it is created.)
 * `.is_connected()`: Validates the live health state of active sockets and channels.
@@ -81,7 +80,17 @@ await connector.publish(
     **publish_properties
 )
 
-# 5. Register consumer callback asynchronously
+# 5. Register consumer callback asynchronously. With "no_ack" False (as above), each message has to be acknowledged or
+# rejected by the callback, otherwise the broker keeps it as "unacknowledged" and delivers it again if the connection is lost.
+async def on_message_coroutine(message):
+    try:
+        ...  # process message.body
+        await connector.acknowledge_message(message)   # processed: the broker removes it from the queue
+    except Exception:
+        # Not processed: 'requeue' (in "acknowledgement_properties") decides if the message goes back to the queue
+        # (True, the default of aio-pika) or is dropped / sent to the dead letter exchange of the queue (False).
+        await connector.reject_message(message, **consume_properties)
+
 consumer_tag = await connector.setup_consumer(
     queue_name=queue_name,
     callback=on_message_coroutine,

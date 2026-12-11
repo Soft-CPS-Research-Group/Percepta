@@ -29,9 +29,10 @@ class DecisionDispatchingService:
     is logged and only what depends on it is not sent. The service is not stopped, so the next message is processed
     normally.
 
-    NOTE An error is detected either by an exception of the Output Handler or, for the HTTP Output Handler, which
-    returns the errors instead of raising them, by a response with the status "error" (see '_find_error'). For that
-    reason the HTTP Output Handlers of the Target Systems must have the response enabled ('rpc_properties.enabled').
+    NOTE An error is detected either by an exception of the Output Handler or by the answer of the Target System, which
+    the Actuation Error Handling Logic of the Target System analyses ('find_error'), because what an error looks like
+    depends on its API. E.g., the HTTP Output Handler returns the errors instead of raising them, so for the Target
+    Systems reached by HTTP the response must be enabled ('rpc_properties.enabled').
     """
 
     _LOG_PREFIX: str = "Decision Dispatching Service |"
@@ -88,7 +89,7 @@ class DecisionDispatchingService:
                     "id": "B01",
                     "entity_type_id": "battery",
                     "actuators": {
-                        "act_power_1": {"actuator_type_id": "power", "value": -2.5}
+                        "act_power_1": {"actuator_type_id": "power_total", "value": -2.5}
                     },
                     "timestamp": "2026-08-19 11:15:00 +0000"
                 }
@@ -173,10 +174,17 @@ class DecisionDispatchingService:
         Returns:
             bool: True if the Target System accepted it, False if it was given up.
         """
+        # The message that the Adapter built, as it is given to the Output Handler. It is logged once: if the sending
+        # fails, the Actuation Error Handling Logic logs each failed attempt.
+        self._logger.info(
+            f"{self._LOG_PREFIX} Sending the message '{message_id}' to the Target System '{target_system_id}':\n"
+            f"{json.dumps(mapped.message, indent=2, default=str)}"
+        )
+
         while True:
             try:
                 response = await components.output_handler.send(mapped.message, **mapped.send_arguments)
-                error = self._find_error(response)
+                error = components.error_handling_logic.find_error(response)
             except Exception as err:
                 error = err
 
@@ -189,33 +197,6 @@ class DecisionDispatchingService:
                     f"'{target_system_id}': {error}"
                 )
                 return False
-
-    @staticmethod
-    def _find_error(response: Any) -> Optional[Any]:
-        """Finds the error in the response of an Output Handler, if there is one.
-
-        The HTTP Output Handler does not raise errors. It returns what each endpoint answered, and an endpoint that
-        failed has the status "error". A response that is not in that format (e.g., None, from an Output Handler that
-        has nothing to return) is taken as a success.
-
-        Expected Input Structure:
-        -------------------------
-        {"/actuations": {"status": "success", "code": 200, "data": {...}}}
-        {"/actuations": {"status": "error", "error": "Timeout after 5000 ms"}}
-
-        Args:
-            response (Any): What the Output Handler returned.
-
-        Returns:
-            Optional[Any]: The first error found, or None if there is none.
-        """
-        if not isinstance(response, dict):
-            return None
-
-        for result in response.values():
-            if isinstance(result, dict) and result.get("status") == "error":
-                return result.get("error", "unknown error")
-        return None
 
     def _read_decisions(self, envelope: Any) -> Optional[List[Dict[str, Any]]]:
         """Gets the decisions from the envelope that the Input Handler delivered.

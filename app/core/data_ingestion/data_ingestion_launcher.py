@@ -178,7 +178,7 @@ class DataIngestionLauncher:
 
         self._settings: dict = {
             "timezone": instance_configuration.timezone,
-            "frequency": instance_configuration.frequency
+            "frequency_seconds": instance_configuration.frequency_seconds
         }
 
         self._input_launcher = input_launcher

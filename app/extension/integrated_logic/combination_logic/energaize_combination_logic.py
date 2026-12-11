@@ -23,17 +23,17 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
         - 'aggregation_operation' is "sum"                -> the sum of the readings of the period
         - 'aggregation_operation' is "average"            -> the average of the readings of the period
         - 'aggregation_operation' is "last_value"  -> the most recent reading of the period
-        - no 'temporal_behavior'                          -> the most recent reading of the period, as
-                                                             "last_value"
+        - no 'temporal_behavior'                          -> the same as a null 'aggregation_operation': nothing is
+                                                             applied, all the readings are sent
+        - a wrong 'aggregation_operation'                 -> the startup fails. If it still gets here, it is logged
+                                                             and the parameter is treated as null
+        - no 'periodicity' (and not aggregated)           -> each reading stands for the whole period
         - 'temporal_behavior' with a null                 -> all the readings of the period, as a series, and the
           'aggregation_operation'                            'aggregation_method' of the message is null
 
     Only the entities whose type is one of the `Label` of the extension (app/extension/utils/labels.py) go to the
     message. The other entities of the environment (if any) are ignored.
     """
-
-    # The aggregation of the parameters that have no 'temporal_behavior' at all
-    _DEFAULT_AGGREGATION: AggregationLabel = AggregationLabel.LAST_VALUE
 
     def __init__(self, environment: Dict[str, Any], settings: Dict[str, Any], logger: LoggingUtils) -> None:
         """Initializes the logic.
@@ -53,7 +53,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                                 "cumulative": True,
                                 "periodicity": {"value": 5, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "necessary": True
                         }
@@ -89,6 +89,9 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
 
         self._frequency_seconds: float = frequency_seconds
         self._entities_schema: Dict[str, Any] = environment["entities"]
+        # The parameters whose wrong schema was already logged (once is enough, the period repeats every few seconds)
+        self._reported_parameters: set = set()
+        self._validate_schema()
 
     def combine(self, data: Dict[str, Dict[str, Any]], period_end: datetime) -> Dict[str, Any]:
         """Combines the data of a period into the message of the EnergAIze algorithm.
@@ -125,7 +128,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                     "entity_type_id": "pv_panel",
                     "parameters": {
                         "33711": {
-                            "parameter_type_id": "energy",
+                            "parameter_type_id": "energy_out_total",
                             "original_values": [
                                 {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 0.05},
                                 {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 0.07}
@@ -207,24 +210,26 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
         Expected Input Structure:
         -------------------------
         parameter = {
-            "parameter_type_id": "power",
+            "parameter_type_id": "power_in_total",
             "generated": False,                    # Optional. True if the data was not received but generated
-            "values": [{"timestamp": "2026-10-13 16:35:35 +0000", "value": 2.0}, ...]
+            "values": [{"timestamp": "2026-10-13 16:35:35 +0000", "value": 2.0},
+                       {"timestamp": "2026-10-13 16:35:40 +0000", "value": 3.0}]
         }
         parameter_schema = {
-            "parameter_type_id": "power",
+            "parameter_type_id": "power_in_total",
             "measurement_unit": "kW",
-            "temporal_behavior": {"cumulative": False, "periodicity": {"value": 5, "unit": "min"},
-                                  "aggregation_operation": "average", "fill_operation": "linear"}
+            "temporal_behavior": {"cumulative": False, "periodicity": {"value": 5, "unit": "s"},
+                                  "aggregation_operation": "average", "frequency_harmonisation": {"fill_operation": "linear"}}
         }
 
         Expected Output Structure:
         --------------------------
+        For the input above:
         {
-            "parameter_type_id": "power",
-            "original_values": [                   # The readings of the period, before the aggregation. None if
-                {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 2.0},   # there are
-                {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 3.0}    # no values
+            "parameter_type_id": "power_in_total",
+            "original_values": [                   # The readings of the period, before the aggregation, each one with the
+                {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:35 +0000", "value": 2.0},   # interval of its slot
+                {"period_start": "2026-10-13 16:35:35 +0000", "period_end": "2026-10-13 16:35:40 +0000", "value": 3.0}    # (5 s). None if no values
             ],
             "final_values": [                      # After the aggregation_method (here, the average). None if there
                 {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 2.5}    # are no values
@@ -247,23 +252,24 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
         # How the parameter is represented in the period depends only on the environment, not on the readings
         temporal_behavior: Optional[Dict[str, Any]] = parameter_schema.get("temporal_behavior")
         frequency_seconds: float = self._frequency_seconds
-        aggregation: Optional[AggregationLabel]
-        if not temporal_behavior:
-            # No temporal behavior: the parameter is a state, so the period is represented by the latest state.
-            aggregation = self._DEFAULT_AGGREGATION
-        else:
-            operation_id: Optional[str] = temporal_behavior.get("aggregation_operation")
-            if operation_id is None:
-                # A series (e.g., the prices of the day ahead): it is not reduced, and it repeats with the
-                # periodicity of the parameter, not with the one of the period.
-                aggregation = None
-                frequency_seconds = duration_to_seconds(temporal_behavior["periodicity"], "periodicity")
-            else:
-                # Guard Clause: Checks that the 'aggregation_operation' is one of the `AggregationLabel` values.
-                try:
-                    aggregation = AggregationLabel(operation_id)
-                except ValueError:
-                    raise ValueError(f"Unknown aggregation_operation '{operation_id}'.") from None
+        slot_seconds: Optional[float]
+        try:
+            aggregation, slot_seconds = self._read_temporal_behavior(temporal_behavior)
+        except ValueError as err:
+            # The startup checked this (see '__init__'), so this only happens if the schema changed afterwards. The
+            # parameter is sent without reduction (as if its 'aggregation_operation' was null), and the error is logged
+            # once, so a wrong schema is visible without blocking the other parameters.
+            if (entity_id, parameter_id) not in self._reported_parameters:
+                self._reported_parameters.add((entity_id, parameter_id))
+                self._logger.error(
+                    f"{self._LOG_PREFIX} Parameter '{parameter_id}' of entity '{entity_id}' (parameter type: "
+                    f"{parameter_schema.get('parameter_type_id')}): {err} Its readings are sent without aggregation "
+                    f"('aggregation_method' null) until the schema is fixed."
+                )
+            aggregation, slot_seconds = None, None
+        if aggregation is None and slot_seconds is not None:
+            # A series repeats with the periodicity of the parameter, not with the one of the period.
+            frequency_seconds = slot_seconds
 
         original_values: Optional[List[Any]]
         final_values: Optional[List[Any]]
@@ -294,10 +300,9 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                     )
             timed_readings.sort(key=lambda timed_reading: timed_reading[0])
 
-            # The seconds that one reading stands for, if it is a slot of a cumulative parameter (see '_covered_span')
-            slot_seconds: Optional[float] = None
-            if aggregation is not None and temporal_behavior and temporal_behavior.get("cumulative"):
-                slot_seconds = duration_to_seconds(temporal_behavior["periodicity"], "periodicity")
+            # 'slot_seconds' (read above) is the seconds that one reading stands for (the length of its slot, see
+            # '_covered_span'). Every parameter that has a periodicity has slots, cumulative or not: the timestamp of a
+            # reading is the end of its slot. Without a periodicity, a reading stands for the whole period.
             period_end: datetime = period_start + timedelta(seconds=self._frequency_seconds)
 
             # Each value is validated on its own, so the interval of each valid value is kept next to it
@@ -328,26 +333,89 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
                 original_values = list(raw_values)
                 if aggregation is None:
                     final_values = raw_values
-                elif not temporal_behavior:
-                    final_values = [raw_values[-1]]
                 else:
                     final_values = [self._reduce(aggregation, raw_values)]
 
         # Each value says the interval that it covers. A parameter that is aggregated has one value for the period, and
         # its readings (original_values) all belong to the period. A series that is not aggregated (aggregation is None)
         # has one value for each interval of its periodicity, one after the other from the start of the period.
-        is_series: bool = aggregation is None
-        result: Dict[str, Any] = {
-            "parameter_type_id": parameter_schema.get("parameter_type_id"),
+        # Only a parameter with a periodicity can be placed one interval after the other.
+        is_series: bool = aggregation is None and slot_seconds is not None
+        values: Dict[str, Any] = {
             "original_values": self._as_intervals(original_values, period_start, frequency_seconds, is_series, spans),
             "final_values": self._as_intervals(final_values, period_start, frequency_seconds, is_series)
         }
         if "measurement_unit" in parameter_schema:
-            result["measurement_unit"] = parameter_schema["measurement_unit"]
-        result["aggregation_method"] = aggregation.value if aggregation else None
+            values["measurement_unit"] = parameter_schema["measurement_unit"]
+        values["aggregation_method"] = aggregation.value if aggregation else None
+
+        result: Dict[str, Any] = {"parameter_type_id": parameter_schema.get("parameter_type_id"), **values}
         # The flag is the one of the parameter, set by the Data-Issue Handling Approaches (e.g., Missing Data)
         result["generated"] = bool(parameter.get("generated", False))
         return result
+
+    def _read_temporal_behavior(
+            self, temporal_behavior: Optional[Dict[str, Any]]
+    ) -> tuple:
+        """Reads how a parameter is reduced and how long one of its readings lasts.
+
+        Example: {"periodicity": {"value": 5, "unit": "s"}, "aggregation_operation": "sum"} -> (SUM, 5.0).
+        A state with {"aggregation_operation": "last_value"} (no periodicity) -> (LAST_VALUE, None).
+        No temporal_behavior -> (None, None).
+
+        Args:
+            temporal_behavior (Optional[Dict[str, Any]]): The 'temporal_behavior' of the parameter in the schema.
+
+        Returns:
+            tuple: (aggregation, slot_seconds). The aggregation is None if nothing is applied (a series). 'slot_seconds' is None if the
+                parameter has no periodicity (a reading then stands for the whole period).
+
+        Raises:
+            ValueError: If the 'aggregation_operation' is unknown, the periodicity is not valid, or it is missing in a
+                cumulative parameter (the Frequency Harmonisation needs it).
+        """
+        # No temporal behavior: no reduction is applied (the same as a null 'aggregation_operation'), and a reading
+        # stands for the whole period, as there is no periodicity.
+        if not temporal_behavior:
+            return None, None
+
+        periodicity = temporal_behavior.get("periodicity")
+        slot_seconds: Optional[float] = None
+        if periodicity is not None:
+            slot_seconds = duration_to_seconds(periodicity, "periodicity")
+
+        operation_id: Optional[str] = temporal_behavior.get("aggregation_operation")
+        if operation_id is None:
+            # Not reduced (e.g., the prices of the day ahead). Without a periodicity, each reading stands for the
+            # whole period.
+            return None, slot_seconds
+
+        try:
+            aggregation = AggregationLabel(operation_id)
+        except ValueError:
+            valid = ", ".join(label.value for label in AggregationLabel)
+            raise ValueError(f"Unknown aggregation_operation '{operation_id}' (valid: {valid}, or null).") from None
+        if temporal_behavior.get("cumulative") is True and slot_seconds is None:
+            raise ValueError("A cumulative parameter needs a 'periodicity'.")
+        return aggregation, slot_seconds
+
+    def _validate_schema(self) -> None:
+        """Checks the 'temporal_behavior' of every parameter, so that a wrong schema stops the startup.
+
+        Raises:
+            ValueError: With the entity and the parameter, if a 'temporal_behavior' is not valid.
+        """
+        for entity_id, entity in self._entities_schema.items():
+            parameters = entity.get("parameters") if isinstance(entity, dict) else None
+            for parameter_id, parameter in (parameters.items() if isinstance(parameters, dict) else []):
+                try:
+                    self._read_temporal_behavior(
+                        parameter.get("temporal_behavior") if isinstance(parameter, dict) else None
+                    )
+                except ValueError as err:
+                    raise ValueError(
+                        f"{self._LOG_PREFIX} Parameter '{parameter_id}' of entity '{entity_id}': {err}"
+                    ) from err
 
     @staticmethod
     def _as_intervals(
@@ -389,10 +457,12 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
     ) -> tuple:
         """The interval of the period that a reading really covers.
 
-        The reading of a cumulative parameter stands for a slot: the stretch of time before its timestamp that is as
-        long as the periodicity. After the Frequency Harmonisation, a slot may be only partly inside the period (its
-        value was already cut to that part), so the interval of the reading is the part of the slot inside the period.
-        A parameter that is not cumulative has no slot: its readings cover the whole period.
+        The reading of a parameter with a periodicity stands for a slot: the stretch of time before its timestamp that
+        is as long as the periodicity (the timestamp is the end of the slot). A slot may be only partly inside the
+        period, so the interval of the reading is the part of the slot inside the period. For a cumulative parameter,
+        the Frequency Harmonisation has already cut the value to that part. For the others the value is not cut, but
+        the interval is the same.
+        A parameter without a periodicity (a state) has no slot: its readings cover the whole period.
 
         Example (period 10:50:45-10:51:00, periodicity of 1 minute):
             reading of 10:50:59 -> slot 10:49:59-10:50:59 -> covers 10:50:45-10:50:59
@@ -400,7 +470,7 @@ class EnergAIzeCombinationLogic(CombinationLogicBase):
 
         Args:
             timestamp (datetime): The timestamp of the reading (the end of its slot).
-            slot_seconds (Optional[float]): The length of the slot. None if the parameter is not cumulative.
+            slot_seconds (Optional[float]): The length of the slot. None if the parameter has no periodicity.
             period_start (datetime): The start of the period.
             period_end (datetime): The end of the period.
 

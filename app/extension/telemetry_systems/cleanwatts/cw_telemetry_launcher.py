@@ -10,7 +10,6 @@ from app.core.data_ingestion.telemetry_system_launcher_base import (
 )
 from app.core.output_handlers.output_handler_base import OutputHandlerBase
 from app.core.utils.async_periodic_scheduler import AsyncPeriodicScheduler
-from app.core.utils.data import DataSet
 from app.core.utils.labels import OutputHandlerLabel
 from app.core.utils.logger import LoggingUtils
 from app.extension.telemetry_systems.cleanwatts.cw_telemetry_adapter import CWTelemetryAdapter
@@ -70,36 +69,41 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
                     "verify_ssl": True
                 },
                 "topology": {
-                    "endpoints": [
-                        # Authentication endpoints (marked with 'rpc_properties.enabled')
-                        {
-                            "path": "/sessions",
-                            "method": "POST",
-                            "timeout_ms": 5000,
-                            "headers": {"Content-Type": "application/json"},
-                            "rpc_properties": {"enabled": True}
-                        },
-                        {
-                            "path": "/session/refresh?token={token}&refresh_token={refresh_token}",
-                            "method": "PUT",
-                            "timeout_ms": 5000,
-                            "headers": {"Content-Type": "application/json"},
-                            "rpc_properties": {"enabled": True}
-                        },
-                        # Data endpoint (polled by the Input Handler)
-                        {
-                            "path": "/data/request/Instant?instantType=avg&tags={param_id}&from={from}&to={to}",
-                            "method": "GET",
-                            "timeout_ms": 4000,
-                            "headers": {"Authorization": "CW {token}"}
-                        }
-                    ]
+                    "authentication": {                 # Given to the authentication handler (login and refresh)
+                        "endpoints": [
+                            {
+                                "path": "/sessions",
+                                "method": "POST",
+                                "timeout_ms": 5000,
+                                "headers": {"Content-Type": "application/json"},
+                                "rpc_properties": {"enabled": True}
+                            },
+                            {
+                                "path": "/session/refresh?token={token}&refresh_token={refresh_token}",
+                                "method": "PUT",
+                                "timeout_ms": 5000,
+                                "headers": {"Content-Type": "application/json"},
+                                "rpc_properties": {"enabled": True}
+                            }
+                        ]
+                    },
+                    "ingestion": {                      # Given to the Input Handler (polled for the data)
+                        "endpoints": [
+                            {
+                                "path": "/data/request/Instant?instantType=avg&tags={param_id}&from={from}&to={to}",
+                                "method": "GET",
+                                "timeout_ms": 4000,
+                                "headers": {"Authorization": "CW {token}"}
+                            }
+                        ]
+                    }
                 }
             }
         }
 
-        The 'topology' is shared: the endpoints marked with 'rpc_properties.enabled' are
-        given to the authentication handler and all the others to the Input Handler.
+        The 'topology' has one section for each role: 'authentication' goes to the authentication handler and
+        'ingestion' to the Input Handler. The 'rpc_properties.enabled' of the authentication endpoints makes the
+        handler wait for the response, as the token is read from it.
 
         Expected `source_mapping` Data Structure:
         -----------------------------------------
@@ -118,7 +122,7 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
             environment_name (str): Name of the environment (e.g., "R-H-01").
             environment_specs (dict): Schema of the environment, with only the parameters handled by Cleanwatts.
             source_mapping (dict): Source mapping of Cleanwatts for this environment.
-            settings (dict): Instance settings ("timezone" and "frequency").
+            settings (dict): Instance settings ("timezone" and "frequency_seconds").
             callback (Callable): Function the Input Handler calls with each message it receives.
             logger (LoggingUtils): Logger of the environment, given to the Adapter, the Endpoint Builder
                 and the Input Handler, so their logs show the environment.
@@ -148,13 +152,18 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
                 f"telemetry system '{telemetry_system_id}'."
             )
 
-        auth_topology, ingestion_topology = self._split_topology(connection_info.get("topology"))
-        if not auth_topology["endpoints"] or not ingestion_topology["endpoints"]:
-            raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.endpoints' of telemetry system "
-                f"'{telemetry_system_id}' needs authentication endpoints (with 'rpc_properties.enabled') "
-                f"and at least one data endpoint."
-            )
+        # --- Guard Clause: 'topology.authentication' and 'topology.ingestion' need a non-empty 'endpoints' list ---
+        topology = connection_info.get("topology")
+        for section in ("authentication", "ingestion"):
+            section_topology = topology.get(section) if isinstance(topology, dict) else None
+            section_endpoints = section_topology.get("endpoints") if isinstance(section_topology, dict) else None
+            if not isinstance(section_endpoints, list) or not section_endpoints:
+                raise ValueError(
+                    f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.{section}.endpoints' must be a "
+                    f"non-empty list for telemetry system '{telemetry_system_id}'."
+                )
+        auth_topology = topology["authentication"]
+        ingestion_topology = topology["ingestion"]
 
         # --- Guard Clause: the window of the requests must be a positive number ---
         # The Endpoint Builder does not validate it, so it is checked here (there is no default)
@@ -177,7 +186,7 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
         # Cleanwatts reads the 'from' and 'to' of its requests in its own timezone, which may not be the instance's one
         api_timezone = connection_info.get("timezone", timezone)
 
-        time_interval = DataSet.calculate_interval(settings.get("frequency"))
+        time_interval = int(settings["frequency_seconds"])
 
         # Login once, even if several environments are launched at the same time
         async with self._auth_lock:
@@ -198,9 +207,8 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
             timezone=timezone
         )
 
-        topology = ingestion_topology
         endpoint_builder = CWEndpointBuilder(
-            base_topology_template=topology,
+            base_topology_template=ingestion_topology,
             environment_name=environment_name,
             environment_specs=environment_specs,
             source_mapping_rules=rules,
@@ -212,7 +220,7 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
 
         input_handler = await self._input_launcher.build_input_handler(
             handler_type=protocol_id,
-            topology_setup=topology,
+            topology_setup=ingestion_topology,
             callback=callback,
             server_configurations=connection_info["connection"],
             time_interval_seconds=time_interval,
@@ -221,32 +229,6 @@ class CWTelemetryLauncher(TelemetrySystemLauncherBase):
         )
 
         return TelemetrySystemComponents(adapter=adapter, input_handler=input_handler)
-
-    @staticmethod
-    def _split_topology(topology) -> tuple:
-        """Splits the shared topology into the authentication and the data topologies.
-
-        Endpoints marked with 'rpc_properties.enabled' are authentication endpoints;
-        all the others are data endpoints. Other keys of the topology are kept in both.
-
-        Args:
-            topology (dict): The shared topology with an 'endpoints' list.
-
-        Returns:
-            tuple: (authentication topology, data topology). The 'endpoints' lists are empty
-                if the topology is missing or invalid.
-        """
-        topology = topology if isinstance(topology, dict) else {}
-        endpoints = topology.get("endpoints")
-        endpoints = endpoints if isinstance(endpoints, list) else []
-
-        def is_rpc(endpoint) -> bool:
-            return isinstance(endpoint, dict) and bool(endpoint.get("rpc_properties", {}).get("enabled"))
-
-        base = {key: value for key, value in topology.items() if key != "endpoints"}
-        auth_topology = {**base, "endpoints": [e for e in endpoints if is_rpc(e)]}
-        data_topology = {**base, "endpoints": [e for e in endpoints if isinstance(e, dict) and not is_rpc(e)]}
-        return auth_topology, data_topology
 
     async def _initialize_auth(self, auth_config: dict, timezone: str) -> None:
         """Bootstraps the RPC Output Handler for authentication and schedules periodic token refreshes.

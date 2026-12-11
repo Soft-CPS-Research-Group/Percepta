@@ -46,20 +46,22 @@ class CW2TelemetryLauncher(TelemetrySystemLauncherBase):
                     "ssl_conf": {"enabled": True, "check_hostname": False, "verify_mode": None}
                 },
                 "topology": {
-                    "exchanges": [
-                        {
-                            "exchange_name": "{exchange_name}",
-                            "exchange_properties": {"exchange_type": "fanout", "durable": False},
-                            "queues": [
-                                {
-                                    "queue_name": "isep_consumer_{random_hash}",
-                                    "routing_key": "",
-                                    "consume_properties": {"no_ack": False, "acknowledgement_properties": {"requeue": False}},
-                                    "queue_properties": {"durable": True, "exclusive": True}
-                                }
-                            ]
-                        }
-                    ]
+                    "ingestion": {
+                        "exchanges": [
+                            {
+                                "exchange_name": "{exchange_name}",
+                                "exchange_properties": {"exchange_type": "fanout", "durable": False},
+                                "queues": [
+                                    {
+                                        "queue_name": "isep_consumer_{random_hash}",
+                                        "routing_key": "",
+                                        "consume_properties": {"no_ack": False, "acknowledgement_properties": {"requeue": False}},
+                                        "queue_properties": {"durable": True, "exclusive": True}
+                                    }
+                                ]
+                            }
+                        ]
+                    }
                 }
             }
         }
@@ -104,11 +106,13 @@ class CW2TelemetryLauncher(TelemetrySystemLauncherBase):
                 f"telemetry system '{telemetry_system_id}'."
             )
 
-        # --- Guard Clause: connection_info must have a 'topology' dictionary ---
+        # --- Guard Clause: 'connection_info.topology' must have an 'ingestion' dictionary ---
         # The Endpoint Builder does not validate or complete it, so it has to be in the configuration
-        if not isinstance(connection_info.get("topology"), dict):
+        topology = connection_info.get("topology")
+        ingestion_topology = topology.get("ingestion") if isinstance(topology, dict) else None
+        if not isinstance(ingestion_topology, dict):
             raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology' is missing for "
+                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.ingestion' is missing for "
                 f"telemetry system '{telemetry_system_id}'."
             )
 
@@ -130,7 +134,7 @@ class CW2TelemetryLauncher(TelemetrySystemLauncherBase):
         )
 
         endpoint_builder = CW2EndpointBuilder(
-            base_topology_template=connection_info["topology"],
+            base_topology_template=ingestion_topology,
             environment_name=environment_name,
             environment_specs=environment_specs,
             source_mapping_rules=rules,

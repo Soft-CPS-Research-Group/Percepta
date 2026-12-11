@@ -6,7 +6,8 @@ from typing import Any, Dict, List
 from app.extension.rec_bridge.rec_bridge_adapter_base import RECBridgeAdapterBase
 from app.core.utils.logger import LoggingUtils
 from app.core.utils.unit_utils import convert
-from app.extension.utils.labels import ParamLabel
+from app.extension.utils.labels import Label, ParamLabel
+from app.extension.utils.quantities import power_datum, power_name
 
 
 class EnergAIzeRECBridgeAdapter(RECBridgeAdapterBase):
@@ -22,6 +23,10 @@ class EnergAIzeRECBridgeAdapter(RECBridgeAdapterBase):
     'energy_in_total' and 'energy_out_total' are added up (the first value of each parameter; a parameter without a
     value adds nothing). The result is added to the message in the key "community"; the rest of the message is not
     changed.
+
+    Each total has a twin with the same energy as power, in kW (the energy divided by the hours of the period):
+    "energy_in_total" and "power_in_total", "energy_out_total" and "power_out_total". Only the entities of the type
+    grid meter count for the totals.
 
     Each total has its "values", "generated" and "measurement_unit" (always "kWh"):
     - "values" is a list like the one of the parameters, with the sum of the values that exist for the period of the
@@ -171,6 +176,10 @@ class EnergAIzeRECBridgeAdapter(RECBridgeAdapterBase):
         for shared in installations:
             found = {name: False for name in self._COMMUNITY_TOTALS.values()}
             for entity in (shared.get("entities") or {}).values():
+                # Only the grid meters count: the same types (e.g., "energy_in_total") are also used by other entities
+                # (e.g., a battery), whose energy is not energy taken from the grid
+                if (entity or {}).get("entity_type_id") != Label.GRID_METER.value:
+                    continue
                 for parameter in ((entity or {}).get("parameters") or {}).values():
                     total_name = self._COMMUNITY_TOTALS.get((parameter or {}).get("parameter_type_id"))
                     if total_name is None:
@@ -211,4 +220,8 @@ class EnergAIzeRECBridgeAdapter(RECBridgeAdapterBase):
             }
             for name in self._COMMUNITY_TOTALS.values()
         }
+        # Each total has a power twin (the energy over the hours of the period): "power_in_total", "power_out_total"
+        combined["community"].update(
+            {power_name(name): power_datum(total) for name, total in list(combined["community"].items())}
+        )
         return combined

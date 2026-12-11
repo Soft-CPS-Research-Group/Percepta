@@ -45,20 +45,22 @@ class PCTelemetryLauncher(TelemetrySystemLauncherBase):
                     "auth": {"username": "user", "password": "secret_password"}
                 },
                 "topology": {
-                    "exchanges": [
-                        {
-                            "exchange_name": "building_{environment}",
-                            "exchange_properties": {"exchange_type": "fanout", "durable": True, "passive": True},
-                            "queues": [
-                                {
-                                    "queue_name": "percepta_local_pulsecharge_{environment}",
-                                    "routing_key": "",
-                                    "consume_properties": {"no_ack": False, "acknowledgement_properties": {"requeue": False}},
-                                    "queue_properties": {"durable": True, "exclusive": False}
-                                }
-                            ]
-                        }
-                    ]
+                    "ingestion": {
+                        "exchanges": [
+                            {
+                                "exchange_name": "building_{environment}",
+                                "exchange_properties": {"exchange_type": "fanout", "durable": True, "passive": True},
+                                "queues": [
+                                    {
+                                        "queue_name": "percepta_local_pulsecharge_{environment}",
+                                        "routing_key": "",
+                                        "consume_properties": {"no_ack": False, "acknowledgement_properties": {"requeue": False}},
+                                        "queue_properties": {"durable": True, "exclusive": False}
+                                    }
+                                ]
+                            }
+                        ]
+                    }
                 }
             }
         }
@@ -107,11 +109,13 @@ class PCTelemetryLauncher(TelemetrySystemLauncherBase):
                 f"telemetry system '{telemetry_system_id}'."
             )
 
-        # --- Guard Clause: connection_info must have a 'topology' dictionary ---
+        # --- Guard Clause: 'connection_info.topology' must have an 'ingestion' dictionary ---
         # The Endpoint Builder does not validate or complete it, so it has to be in the configuration
-        if not isinstance(connection_info.get("topology"), dict):
+        topology = connection_info.get("topology")
+        ingestion_topology = topology.get("ingestion") if isinstance(topology, dict) else None
+        if not isinstance(ingestion_topology, dict):
             raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology' is missing for "
+                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.ingestion' is missing for "
                 f"telemetry system '{telemetry_system_id}'."
             )
 
@@ -133,7 +137,7 @@ class PCTelemetryLauncher(TelemetrySystemLauncherBase):
         )
 
         endpoint_builder = PCEndpointBuilder(
-            base_topology_template=connection_info["topology"],
+            base_topology_template=ingestion_topology,
             environment_name=environment_name,
             environment_specs=environment_specs,
             source_mapping_rules=rules,

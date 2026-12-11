@@ -141,15 +141,19 @@ class AsyncRabbitMQInputHandler(InputHandlerBase):
 
         # Process exchange definitions
         for exchange_block in self._exchanges:
-            exchange_name: str = exchange_block.get("exchange_name", "")
-            if not exchange_name:
+            exchange_name = exchange_block.get("exchange_name")
+            if not isinstance(exchange_name, str):
                 continue
 
-            exchange_props: dict = exchange_block.get("exchange_properties", {})
-            await self._rabbitmq_connector.declare_exchange(
-                exchange_name=exchange_name,
-                **exchange_props
-            )
+            # An empty name is the AMQP default exchange: it is not declared, and its queues are declared without a
+            # binding, as the default exchange already delivers to a queue the messages whose 'routing_key' is its name
+            # (e.g., the queue of the responses of an RPC)
+            if exchange_name:
+                exchange_props: dict = exchange_block.get("exchange_properties", {})
+                await self._rabbitmq_connector.declare_exchange(
+                    exchange_name=exchange_name,
+                    **exchange_props
+                )
 
             # Process queues bound to this exchange
             queues_list: list = exchange_block.get("queues", [])
@@ -311,10 +315,13 @@ class AsyncRabbitMQInputHandler(InputHandlerBase):
             if not isinstance(exchange_block, dict):
                 raise ValueError(f"Topology validation error: Exchange item at index {ex_idx} must be a dictionary.")
 
+            # The name is mandatory, but it can be an empty string: that is the AMQP default exchange, whose queues are
+            # declared without a binding. A name of only spaces is a mistake.
             exchange_name = exchange_block.get("exchange_name")
-            if not exchange_name or not isinstance(exchange_name, str) or not exchange_name.strip():
+            if not isinstance(exchange_name, str) or (exchange_name != "" and not exchange_name.strip()):
                 raise ValueError(
-                    f"Topology validation error: Mandatory string 'exchange_name' is missing or empty at index {ex_idx}."
+                    f"Topology validation error: Mandatory string 'exchange_name' is missing or blank at index {ex_idx} "
+                    f"(use an empty string for the AMQP default exchange)."
                 )
 
             # Validate optional exchange_properties type if present

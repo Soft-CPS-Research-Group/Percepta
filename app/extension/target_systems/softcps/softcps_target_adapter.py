@@ -82,7 +82,7 @@ class SoftCPSTargetAdapter(EnergAIzeTargetAdapterBase):
                 "entity_type_id": "battery",
                 "actuators": {
                     "act_power_1": {
-                        "actuator_type_id": "power", "value": -2.5, "destination": "ASSET_1"
+                        "actuator_type_id": "power_total", "value": -2.5, "destination": "ASSET_1"
                     }
                 },
                 "timestamp": "2026-08-19 11:15:00 +0000"

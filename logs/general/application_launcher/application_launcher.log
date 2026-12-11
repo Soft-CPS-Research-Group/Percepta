@@ -37,3 +37,68 @@
 2026-11-27 11:14:33,414 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
 2026-11-27 11:14:35,231 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
 2026-11-27 11:14:35,233 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-11-27 11:31:37,826 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-10 10:01:13,965 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-10 10:01:13,970 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-12-10 10:01:13,977 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-10 10:03:37,259 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: [Errno 110] Connect call failed ('127.0.0.1', 5672). Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-12-10 10:03:37,261 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-10 10:04:38,469 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-10 10:04:38,474 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-12-10 10:04:38,478 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-10 10:07:00,188 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: [Errno 110] Connect call failed ('127.0.0.1', 5672). Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-12-10 10:07:00,191 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-10 10:08:50,273 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-10 10:08:50,279 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-12-10 10:08:50,284 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-10 10:11:12,386 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: [Errno 110] Connect call failed ('127.0.0.1', 5672). Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-12-10 10:11:12,388 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-10 10:12:55,105 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-10 10:12:55,110 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-12-10 10:12:55,114 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-10 10:12:55,189 | ERROR | general | application_launcher | Application Launcher | Failed to launch the environments: ("one of ['Connection.OpenOk']", <Connection.Close object at 0x797fb80d3480>). Launched: []. Failed: ['R-H-03']. Not tried: []. Stopping everything that was started.
+2026-12-10 10:12:55,191 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-10 10:14:22,398 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-10 10:14:22,403 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_em3.json': ['R-H-03'].
+2026-12-10 10:14:22,405 | WARNING | general | application_launcher | Application Launcher | Environment 'R-H-03' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-10 10:14:25,941 | INFO | general | application_launcher | Application Launcher | Environment 'R-H-03' launched.
+2026-12-10 10:14:25,942 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 10:55:22,194 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 10:55:22,204 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 10:56:29,885 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 10:56:29,896 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 10:56:29,902 | WARNING | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-11 10:56:30,514 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 10:56:30,516 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 11:07:03,042 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-11 11:07:18,201 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 11:07:18,210 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 11:07:18,213 | WARNING | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' has no 'target_systems', so Decision Dispatching is not launched.
+2026-12-11 11:07:18,745 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 11:07:18,747 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 11:54:55,725 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-11 11:55:44,839 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 11:55:44,849 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 11:55:45,490 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 11:55:45,492 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 11:59:37,305 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-11 11:59:52,848 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 11:59:52,856 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 11:59:53,479 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 11:59:53,481 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 14:56:29,599 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-11 14:59:31,962 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 14:59:31,973 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 15:00:36,278 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 15:00:36,279 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 15:01:35,167 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-11 15:02:35,058 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 15:02:35,067 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 15:03:39,861 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 15:03:39,863 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 15:04:19,927 | INFO | general | application_launcher | Application Launcher | Application stopped.
+2026-12-11 22:02:15,994 | DEBUG | general | application_launcher | Schema Storage Launcher | Resolving Schema Storage type: 'json'...
+2026-12-11 22:02:16,003 | INFO | general | application_launcher | JSON Schema Storage | Loaded 1 environment(s) from 'environment_files/environments_icharging.json': ['i-charging headquarters 3Phase'].
+2026-12-11 22:02:16,753 | INFO | general | application_launcher | Application Launcher | Environment 'i-charging headquarters 3Phase' launched.
+2026-12-11 22:02:16,755 | INFO | general | application_launcher | Application Launcher | Running. Press Ctrl+C to stop.
+2026-12-11 22:04:08,204 | INFO | general | application_launcher | Application Launcher | Application stopped.

@@ -51,7 +51,7 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
        each of them, the approach creates a new reading, so that every slot has one.
        - The timestamp of the new reading is the end of its slot. Example: for the slot 10:08-10:11, it is 10:11.
        - The value of the new reading is worked out from the other readings of the parameter, in the way chosen by
-         the 'fill_operation' of the parameter in the schema. Example: the parameter has a reading of 12.0 at 10:05
+         the 'fill_operation' of the parameter in the schema (inside its 'frequency_harmonisation'). Example: the parameter has a reading of 12.0 at 10:05
          and a reading of 16.0 at 10:15, and the reading of 10:10 is missing:
          - "forward_fill": 12.0, the value of the closest reading before 10:10. If there is none before it, the value
            of the closest reading after it is used;
@@ -62,10 +62,10 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
        for a cumulative parameter: its value is multiplied by (time of the slot inside the period) / (periodicity). A
        parameter that is not cumulative is not trimmed, because its values are measurements at one moment.
 
-    Keeping the readings after the period (optional, 'keep_future_readings'):
+    Keeping the readings after the period (optional, 'keep_future_readings' in 'frequency_harmonisation'):
     Some parameters are a series that goes forward in time (e.g., the prices of the day ahead, or a forecast), and the
-    whole series is needed, not only what touches the period. A parameter with "keep_future_readings": true in its
-    'temporal_behavior' is harmonised in a different way:
+    whole series is needed, not only what touches the period. A parameter with "keep_future_readings": true in the
+    'frequency_harmonisation' of its 'temporal_behavior' is harmonised in a different way:
     - The readings that belong to slots AFTER the period are kept (the slots that touch the period are kept as before).
       They are kept as they arrived, with the same timestamp and value. No reading of the parameter is trimmed (step
       3), not even a cumulative one and not even in the slots that touch the period.
@@ -161,6 +161,13 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
       "values": None is left as it is. The only exception is an EMPTY list with "zero_fill": zero does not need a
       reading, so the slots end at the end of the period and are filled with zero.
     - A parameter without a periodicity in the schema is not changed.
+    - A parameter with "enabled": false in its 'frequency_harmonisation' is not changed either (e.g., a text or a
+      state, whose readings cannot be created from the others, and are not numbers, so they would be removed).
+
+    How a parameter asks for this, in its 'temporal_behavior' (all the keys of 'frequency_harmonisation' are optional):
+        "frequency_harmonisation": {"enabled": true, "fill_operation": "linear", "keep_future_readings": false}
+    'enabled' is true by default. With "enabled": false the other two keys must not be given. 'fill_operation' and
+    'keep_future_readings' are only read from inside 'frequency_harmonisation'.
 
     This approach should be the last one to be applied (see the README of this folder), because it needs the entities
     to be complete (Missing Data), without duplicated readings (Duplicated Data) and in order (Out-of-Order Data).
@@ -173,12 +180,15 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
     _ZERO_FILL: str = "zero_fill"
     _LINEAR: str = "linear"
     _FILL_OPERATIONS: Tuple[str, ...] = (_FORWARD_FILL, _ZERO_FILL, _LINEAR)
+    # The keys that 'frequency_harmonisation' can have in the schema
+    _HARMONISATION_KEYS: Tuple[str, ...] = ("enabled", "fill_operation", "keep_future_readings")
 
     def __init__(self, environment: Dict[str, Any], frequency_seconds: float, logger: LoggingUtils) -> None:
         """Reads from the schema how each parameter must be harmonised.
 
         The settings of each parameter are worked out once, here, and not again in every period. Only the parameters
-        with a periodicity are kept, because the others cannot be harmonised.
+        with a periodicity, and that do not have "enabled": false in their 'frequency_harmonisation', are kept: the
+        others are not harmonised.
 
         Args:
             environment (Dict[str, Any]): The environment, as returned by the Schema Storage. Only 'entities' is used.
@@ -187,8 +197,9 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
 
         Raises:
             ValueError: If the environment has no entities, or the 'temporal_behavior' of a parameter is not valid
-                (a periodicity that cannot be read, a 'cumulative' or 'keep_future_readings' that is not true or
-                false, or a 'fill_operation' that is not one of the known ones).
+                (a periodicity that cannot be read, a 'cumulative', 'enabled' or 'keep_future_readings' that is not
+                true or false, a 'fill_operation' that is not one of the known ones, a 'frequency_harmonisation' that
+                is not valid).
         """
         super().__init__(environment, frequency_seconds, logger)
 
@@ -197,7 +208,8 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
         if not isinstance(entities, dict) or not entities:
             raise ValueError(f"{self._LOG_PREFIX} Initialization error: the environment has no 'entities'.")
 
-        # The settings of each parameter that can be harmonised, by entity and by parameter.
+        # The settings of each parameter that is harmonised, by entity and by parameter (read by '_read_parameter',
+        # which has the flat keys below, and not the ones of the schema).
         # Example: {"id_01": {"id_param_01": {
         #     "periodicity_seconds": 300, "cumulative": False, "fill_operation": "linear",
         #     "keep_future_readings": False}}}
@@ -277,8 +289,11 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
                 "cumulative": True,
                 "periodicity": {"value": 5, "unit": "min"},
                 "aggregation_operation": "sum",
-                "fill_operation": "linear",
-                "keep_future_readings": False         # Optional (default False). True keeps the readings after the period
+                "frequency_harmonisation": {          # Optional
+                    "enabled": True,                  # Optional (default True). False: the parameter is not harmonised
+                    "fill_operation": "linear",       # Optional. Without it, the missing readings are not created
+                    "keep_future_readings": False     # Optional (default False). True keeps the readings after the period
+                }
             }
         }
 
@@ -293,44 +308,74 @@ class FrequencyHarmonisationApproach(DataIssueHandlingApproachBase):
 
         Returns:
             Optional[Dict[str, Any]]: The settings of the parameter, or None if it has no periodicity (and so it
-                cannot be harmonised).
+                cannot be harmonised) or if its 'frequency_harmonisation' has "enabled": false.
 
         Raises:
-            ValueError: If the periodicity cannot be read, 'cumulative' or 'keep_future_readings' is not true or
-                false, or 'fill_operation' is not a known one.
+            ValueError: If the periodicity cannot be read, 'cumulative', 'enabled' or 'keep_future_readings' is not
+                true or false, 'fill_operation' is not a known one, 'frequency_harmonisation' is not a dictionary or
+                has an unknown key, or 'enabled' is false together with another key.
         """
         temporal_behavior = parameter.get("temporal_behavior") if isinstance(parameter, dict) else None
         periodicity = temporal_behavior.get("periodicity") if isinstance(temporal_behavior, dict) else None
-
-        # --- Guard Clause 2: without a periodicity, the expected readings cannot be known ---
-        if periodicity is None:
-            return None
 
         where = (
             f"parameter '{parameter_id}' of entity '{entity_id}' (parameter type: "
             f"{parameter.get('parameter_type_id') if isinstance(parameter, dict) else None})"
         )
+
+        # --- Guard Clause 2: 'frequency_harmonisation' is a dictionary with known keys (the keys of the harmonisation
+        # are only read from inside it) ---
+        harmonisation: Dict[str, Any] = {}
+        if isinstance(temporal_behavior, dict):
+            harmonisation = temporal_behavior.get("frequency_harmonisation", {})
+            if not isinstance(harmonisation, dict):
+                raise ValueError(
+                    f"{self._LOG_PREFIX} Initialization error: {where}: 'frequency_harmonisation' must be a dictionary."
+                )
+            unknown = [key for key in harmonisation if key not in self._HARMONISATION_KEYS]
+            if unknown:
+                raise ValueError(
+                    f"{self._LOG_PREFIX} Initialization error: {where}: unknown key(s) {unknown} in "
+                    f"'frequency_harmonisation'. Known: {list(self._HARMONISATION_KEYS)}."
+                )
+
+        # --- Guard Clause 3: 'enabled' is optional (the default is True), but it must be true or false. If it is false
+        # the parameter is not harmonised, so the other keys would be ignored: that is a mistake, so it fails. ---
+        enabled = harmonisation.get("enabled", True)
+        if not isinstance(enabled, bool):
+            raise ValueError(f"{self._LOG_PREFIX} Initialization error: {where}: 'enabled' must be true or false.")
+        if not enabled:
+            if len(harmonisation) > 1:
+                raise ValueError(
+                    f"{self._LOG_PREFIX} Initialization error: {where}: 'frequency_harmonisation' has \"enabled\": "
+                    f"false, so it must not have 'fill_operation' or 'keep_future_readings'."
+                )
+            return None
+
+        # --- Guard Clause 4: without a periodicity, the expected readings cannot be known ---
+        if periodicity is None:
+            return None
         try:
             periodicity_seconds = duration_to_seconds(periodicity, "periodicity")
         except ValueError as err:
             raise ValueError(f"{self._LOG_PREFIX} Initialization error: {where}: {err}") from err
 
-        # --- Guard Clause 3: 'cumulative' is optional (the default is False), but it must be true or false ---
+        # --- Guard Clause 5: 'cumulative' is optional (the default is False), but it must be true or false ---
         cumulative = temporal_behavior.get("cumulative", False)
         if not isinstance(cumulative, bool):
             raise ValueError(f"{self._LOG_PREFIX} Initialization error: {where}: 'cumulative' must be true or false.")
 
-        # --- Guard Clause 4: 'fill_operation' is optional, but it must be a known one if given ---
+        # --- Guard Clause 6: 'fill_operation' is optional, but it must be a known one if given ---
         # Without it, the readings that are missing are not created.
-        fill_operation = temporal_behavior.get("fill_operation")
+        fill_operation = harmonisation.get("fill_operation")
         if fill_operation is not None and fill_operation not in self._FILL_OPERATIONS:
             raise ValueError(
                 f"{self._LOG_PREFIX} Initialization error: {where}: 'fill_operation' is '{fill_operation}', which "
                 f"is not a known one. Known: {list(self._FILL_OPERATIONS)}."
             )
 
-        # --- Guard Clause 5: 'keep_future_readings' is optional (the default is False), but it must be true or false ---
-        keep_future_readings = temporal_behavior.get("keep_future_readings", False)
+        # --- Guard Clause 7: 'keep_future_readings' is optional (the default is False), but it must be true or false ---
+        keep_future_readings = harmonisation.get("keep_future_readings", False)
         if not isinstance(keep_future_readings, bool):
             raise ValueError(
                 f"{self._LOG_PREFIX} Initialization error: {where}: 'keep_future_readings' must be true or false."

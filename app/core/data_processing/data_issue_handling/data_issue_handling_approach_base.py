@@ -56,7 +56,7 @@ class DataIssueHandlingApproachBase(ABC):
                                 "cumulative": True,
                                 "periodicity": {"value": 5, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "necessary": True
                         }

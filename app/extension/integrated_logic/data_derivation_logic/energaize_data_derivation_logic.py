@@ -8,27 +8,51 @@ from app.core.utils.logger import LoggingUtils
 from app.core.utils.unit_utils import convert
 from app.core.utils.time_utils import format_timestamp
 from app.extension.utils.labels import AggregationLabel, Label, ParamLabel
+from app.extension.utils.quantities import is_power_twin, power_twin
 
 
 class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
     """Data-Derivation Logic of the EnergAIze instance.
 
-    It takes the message built by the Combination Logic and adds the two parameters that the EnergAIze algorithm needs
-    and that no device measures directly:
+    It takes the message built by the Combination Logic and adds the two data that the EnergAIze algorithm needs
+    and that no device measures directly. Both are worked out from POWER (kW), because power is what every Telemetry
+    System can give (a Telemetry System that measures energy gets its power built here, see below):
 
-        - "solar_generation"  -> the sum of the energy produced by all the PV panels of the installation in the
-                                 period (with only one panel, it is the value of that panel).
-        - "non_shiftable_load" -> the energy consumed by the installation that cannot be shifted in time, i.e., what
-                                 is left of the consumption once the energy exchanged with the grid, the solar
-                                 generation and the energy exchanged with the batteries are accounted for:
+        - "solar_generation"  -> the sum of the power produced by all the PV panels of the installation in the
+                                 period (with only one panel, it is the value of that panel). The power of a PV panel is
+                                 its parameter of type "power_out_total".
+        - "non_shiftable_load" -> the power consumed by the installation that cannot be shifted in time, i.e., what
+                                 is left of the consumption once the power exchanged with the grid, the solar
+                                 generation and the power exchanged with the batteries are accounted for:
 
                                  grid_in + solar_generation - grid_out + battery_discharge - battery_charge
 
-                                 It is never negative (measurement noise can make the balance slightly negative).
+                                 where grid_in and grid_out are the "power_in_total" and "power_out_total" of the grid
+                                 meters, and battery_charge and battery_discharge are the "power_in_total" and
+                                 "power_out_total" of the batteries. It is never negative (measurement noise can make
+                                 the balance slightly negative).
+
+    A power that the installation does not have (e.g., the power of a battery that only reports its state of charge) is
+    simply not in the calculation.
+
+    It also builds the power parameters of the entities that are derived from energy. A power parameter that the
+    environment declares as derived from energy parameters of the same entity (its 'measurement_unit' is one of power,
+    e.g., "kW", and its 'derived_from' is the list of the ids of the energies, whose unit is one of energy, e.g.,
+    "kWh") is not read from any Telemetry System: it is built here, from the 'original_values' and 'final_values' of the
+    energy, as the same energy as power (the energy over the hours of the interval that each value covers, see
+    app/extension/utils/quantities.py). With several energies (e.g., the total of a meter, from the energy of its three
+    phases), the powers are added. It is put in the parameters of the entity, next to the energies, with the id, the
+    type and the unit that the environment gives it, and its 'derived_from'. A power parameter that is not declared in
+    the environment is not in the message. If none of its energies is in the message, the power is not built. A power
+    parameter that is "necessary" has no effect: the Missing Data approach gives it an empty value, and it is replaced
+    by the power built from the energy. These power parameters are built BEFORE the data above, so a Telemetry System
+    that measures energy (e.g., the Shelly EM3) and one that measures power (e.g., i-charging) give the same result as
+    long as the environment declares the power of the first.
 
     The derived data go in the key "derived_data" of the message. They are worked out from the 'final_values' of the
     parameters, so each one has a single list 'values' (and not 'original_values' and 'final_values'), whose items
-    have the interval that they cover, followed by the other fields of the parameters of the entities. The rest of the message is not changed.
+    have the interval that they cover, followed by the other fields of the parameters of the entities. The rest of the
+    message is not changed, except for the power parameters that are added to the entities.
 
     Expected Input Structure:
     -------------------------
@@ -39,18 +63,27 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
             "PV01": {
                 "entity_type_id": "pv_panel",
                 "parameters": {
-                    "33711": {
-                        "parameter_type_id": "energy",
+                    "pv01_power_out_total": {
+                        "parameter_type_id": "power_out_total",
                         "original_values": [
-                            {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 0.05},
-                            {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 0.07}
+                            {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 12.5}
                         ],
                         "final_values": [
-                            {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 0.12}
+                            {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 12.5}
                         ],
-                        "measurement_unit": "kWh",
-                        "aggregation_method": "sum",
+                        "measurement_unit": "kW",
+                        "aggregation_method": "average",
                         "generated": False
+                    }
+                }
+            },
+            "GR01": {
+                "entity_type_id": "grid_meter",
+                "parameters": {
+                    "gr01_power_in_total": {
+                        "parameter_type_id": "power_in_total",
+                        "final_values": [{"period_start": ..., "period_end": ..., "value": 42.0}],
+                        "measurement_unit": "kW", "generated": False, ...
                     }
                 }
             }
@@ -62,14 +95,14 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
     {
         "period_start": "2026-10-13 16:35:30 +0000",
         "period_end": "2026-10-13 16:35:45 +0000",
-        "entities": {...},                                              # As received
+        "entities": {...},                                              # As received, plus the power built from energy
         "derived_data": {
             "solar_generation": {
                 "values": [
-                    {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 0.12}
+                    {"period_start": "2026-10-13 16:35:30 +0000", "period_end": "2026-10-13 16:35:45 +0000", "value": 12.5}
                 ],
-                "measurement_unit": "kWh",
-                "aggregation_method": "sum",
+                "measurement_unit": "kW",
+                "aggregation_method": "average",
                 "generated": False                                      # True if any value used was synthesised or missing
             },
             "non_shiftable_load": {...}                                 # Same fields
@@ -77,7 +110,7 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
     }
     """
 
-    _MEASUREMENT_UNIT: str = "kWh"
+    _MEASUREMENT_UNIT: str = "kW"
 
     def __init__(self, environment: Dict[str, Any], settings: Dict[str, Any], logger: LoggingUtils) -> None:
         """Initializes the logic.
@@ -91,13 +124,13 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
                     "entity_type_id": "pv_panel",
                     "parameters": {
                         "33711": {
-                            "parameter_type_id": "energy",
+                            "parameter_type_id": "energy_out_total",
                             "measurement_unit": "kWh",
                             "temporal_behavior": {
                                 "cumulative": True,
                                 "periodicity": {"value": 5, "unit": "min"},
                                 "aggregation_operation": "sum",
-                                "fill_operation": "linear"
+                                "frequency_harmonisation": {"fill_operation": "linear"}
                             },
                             "necessary": True
                         }
@@ -134,6 +167,62 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
             raise ValueError(f"'frequency_seconds' must be a positive number, and it is {frequency_seconds!r}.")
 
         self._frequency_seconds: float = frequency_seconds
+        self._entities_schema: Dict[str, Any] = environment["entities"]
+        self._validate_schema()
+
+    @staticmethod
+    def _power_twins(entity_schema: Any) -> Dict[str, List[str]]:
+        """The power parameters of an entity of the environment, each one with the parameters it derives from.
+
+        A parameter is a power parameter if its unit is of power and some parameter of its 'derived_from' is an energy
+        parameter of the same entity (its unit is of energy). A derived parameter that is not like this (e.g., a state
+        that an Adapter builds) is not one.
+
+        Example: {"parameters": {"energy_in_l1": {"measurement_unit": "kWh", ...},
+                                 "energy_in_l2": {"measurement_unit": "kWh", ...},
+                                 "power_total": {"measurement_unit": "kW", "derived_from": ["energy_in_l1", "energy_in_l2"]}}}
+                 -> {"power_total": ["energy_in_l1", "energy_in_l2"]}
+
+        Args:
+            entity_schema (Any): The entity, as it is in the environment (None if it is not there).
+
+        Returns:
+            Dict[str, List[str]]: For each id of a power parameter, its 'derived_from'.
+        """
+        parameters = entity_schema.get("parameters") if isinstance(entity_schema, dict) else None
+        if not isinstance(parameters, dict):
+            return {}
+        twins: Dict[str, List[str]] = {}
+        for parameter_id, parameter in parameters.items():
+            sources = parameter.get("derived_from") if isinstance(parameter, dict) else None
+            if isinstance(sources, list) and any(
+                isinstance(source_id, str) and is_power_twin(parameter, parameters.get(source_id))
+                for source_id in sources
+            ):
+                twins[parameter_id] = sources
+        return twins
+
+    def _validate_schema(self) -> None:
+        """Checks the power parameters of the environment, so that a wrong schema stops the startup.
+
+        All the parameters that a power parameter derives from (see `_power_twins`) must be energy parameters of the
+        same entity. Otherwise, the power would be calculated from some of them and the others would be ignored,
+        without anyone noticing.
+
+        Raises:
+            ValueError: With the entity and the parameter, if a power parameter derives from something that is not an
+                energy parameter of its entity.
+        """
+        for entity_id, entity in self._entities_schema.items():
+            for twin_id, sources in self._power_twins(entity).items():
+                parameters = entity["parameters"]
+                for source_id in sources:
+                    if not (isinstance(source_id, str) and is_power_twin(parameters[twin_id], parameters.get(source_id))):
+                        raise ValueError(
+                            f"{self._LOG_PREFIX} Parameter '{twin_id}' of entity '{entity_id}': a power parameter "
+                            f"derives only from energy parameters of its entity, and '{source_id}' is not one "
+                            f"(its 'derived_from' is {sources!r})."
+                        )
 
     def derive(self, message: Dict[str, Any], period_end: datetime) -> Dict[str, Any]:
         """Adds the derived data to the message of the period.
@@ -145,20 +234,27 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
             "period_end": "2026-10-13 16:35:45 +0000",
             "entities": {
                 "GR01": {"entity_type_id": "grid_meter", "parameters": {
-                    "energy_in_total": {"final_values": [{"period_start": ..., "period_end": ..., "value": 0.30}], "generated": False, ...},
-                    "energy_out_total": {"final_values": [{"period_start": ..., "period_end": ..., "value": 0.05}], "generated": False, ...}}},
+                    "gr01_power_in_total": {"parameter_type_id": "power_in_total", "measurement_unit": "kW",
+                                            "final_values": [{"period_start": ..., "period_end": ..., "value": 42.0}], "generated": False, ...}}},
                 "PV01": {"entity_type_id": "pv_panel", "parameters": {
-                    "33711": {"parameter_type_id": "energy", "final_values": [{"period_start": ..., "period_end": ..., "value": 0.12}],
-                              "generated": False, ...}}}
+                    "pv01_power_out_total": {"parameter_type_id": "power_out_total", "measurement_unit": "kW",
+                                             "final_values": [{"period_start": ..., "period_end": ..., "value": 12.5}], "generated": False, ...}}}
             }
         }
 
         Expected Output Structure:
         --------------------------
-        The same message, plus "derived_data" (see the class documentation). For the example above:
-        solar_generation = 0.12 and non_shiftable_load = 0.30 + 0.12 - 0.05 = 0.37.
+        The same message, plus "derived_data" (see the class documentation), and the power parameters that the
+        environment declares, put in the parameters of their entity. For the example above:
+        solar_generation = 12.5 kW and non_shiftable_load = 42.0 + 12.5 = 54.5 kW; and if the environment declares
+        "33711_power" ("power_out_total", "kW", "derived_from": ["33711"]) for a PV panel that measures energy, the
+        entity "PV01" has it too (with several energies in "derived_from", the powers are added):
+        "33711_power": {"parameter_type_id": "power_out_total", "derived_from": ["33711"],
+                        "final_values": [{"period_start": ..., "period_end": ..., "value": 28.8}],   # 0.12 kWh / (15 / 3600) h
+                        "measurement_unit": "kW", "aggregation_method": "average", "generated": False, ...}
+        and it is the one that "solar_generation" uses.
 
-        A datum that is missing, malformed or in a unit that cannot be converted to kWh is not used: the calculation is
+        A datum that is missing, malformed or in a unit that cannot be converted to kW is not used: the calculation is
         made without it and 'generated' is True. If there is no datum at all to make a calculation, its 'values' is
         None (no data) and 'generated' is True.
 
@@ -179,20 +275,42 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
         entities: Dict[str, Dict[str, Any]] = message.get("entities", {})
         period_start: datetime = period_end - timedelta(seconds=self._frequency_seconds)
 
-        solar_generation, solar_generated, solar_used = self._sum_parameter(
-            entities, Label.PV_PANEL, ParamLabel.ENERGY
+        # The power parameters that come from energy are built first, so that the derived data are worked out from
+        # power whatever the Telemetry System measures. If a power is already in the message, it is an empty one that the
+        # Missing Data approach made because the schema says "necessary": true, and the power built from the energies
+        # takes its place.
+        entities_with_power: Dict[str, Dict[str, Any]] = {}
+        for entity_id, entity in entities.items():
+            parameters = entity.get("parameters") if isinstance(entity, dict) else None
+            if not isinstance(parameters, dict):
+                entities_with_power[entity_id] = entity
+                continue
+            entity_schema = self._entities_schema.get(entity_id)
+            power_parameters = {
+                twin_id: power_twin(
+                    [parameters[source_id] for source_id in sources if source_id in parameters],
+                    entity_schema["parameters"][twin_id],
+                    incomplete=any(source_id not in parameters for source_id in sources)
+                )
+                for twin_id, sources in self._power_twins(entity_schema).items()
+                if any(source_id in parameters for source_id in sources)
+            }
+            entities_with_power[entity_id] = {**entity, "parameters": {**parameters, **power_parameters}}
+
+        solar_generation, solar_generated, solar_used = self._sum_power(
+            entities_with_power, Label.PV_PANEL, ParamLabel.POWER_OUT_TOTAL
         )
-        grid_in, grid_in_generated, grid_in_used = self._sum_parameter(
-            entities, Label.GRID_METER, ParamLabel.ENERGY_IN_TOTAL
+        grid_in, grid_in_generated, grid_in_used = self._sum_power(
+            entities_with_power, Label.GRID_METER, ParamLabel.POWER_IN_TOTAL
         )
-        grid_out, grid_out_generated, grid_out_used = self._sum_parameter(
-            entities, Label.GRID_METER, ParamLabel.ENERGY_OUT_TOTAL
+        grid_out, grid_out_generated, grid_out_used = self._sum_power(
+            entities_with_power, Label.GRID_METER, ParamLabel.POWER_OUT_TOTAL
         )
-        battery_charge, charge_generated, charge_used = self._sum_parameter(
-            entities, Label.BATTERY, ParamLabel.ENERGY_IN
+        battery_charge, charge_generated, charge_used = self._sum_power(
+            entities_with_power, Label.BATTERY, ParamLabel.POWER_IN_TOTAL
         )
-        battery_discharge, discharge_generated, discharge_used = self._sum_parameter(
-            entities, Label.BATTERY, ParamLabel.ENERGY_OUT
+        battery_discharge, discharge_generated, discharge_used = self._sum_power(
+            entities_with_power, Label.BATTERY, ParamLabel.POWER_OUT_TOTAL
         )
 
         # A datum that cannot be used is left out of the calculation. If no datum of the calculation can be used,
@@ -218,7 +336,7 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
             ),
         }
 
-        return {**message, "derived_data": derived_data}
+        return {**message, "entities": entities_with_power, "derived_data": derived_data}
 
     def _build_parameter(self, value: Optional[float], period_start: datetime, generated: bool) -> Dict[str, Any]:
         """Builds a piece of derived data with the fields of the parameters of the entities.
@@ -229,7 +347,7 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
             return {
                 "values": None,
                 "measurement_unit": self._MEASUREMENT_UNIT,
-                "aggregation_method": AggregationLabel.SUM.value,
+                "aggregation_method": AggregationLabel.AVERAGE.value,
                 "generated": True,
             }
         return {
@@ -241,18 +359,18 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
                 "value": value
             }],
             "measurement_unit": self._MEASUREMENT_UNIT,
-            "aggregation_method": AggregationLabel.SUM.value,
+            "aggregation_method": AggregationLabel.AVERAGE.value,
             "generated": generated,
         }
 
-    def _sum_parameter(
+    def _sum_power(
             self, entities: Dict[str, Dict[str, Any]], entity_type: Label, parameter_type: ParamLabel
     ) -> tuple:
         """Sums the first value of every parameter of the given type, in every entity of the given type.
 
-        The sum is in kWh. Before adding, each value is checked: if the 'measurement_unit' of its parameter is not
-        kWh, the value is converted to kWh (e.g., 500 Wh -> 0.5 kWh). A parameter without 'measurement_unit' is taken
-        as already in kWh. If the unit cannot be converted to kWh (e.g., "kW"), the value is not used and a warning is
+        The sum is in kW. Before adding, each value is checked: if the 'measurement_unit' of its parameter is not
+        kW, the value is converted to kW (e.g., 500 W -> 0.5 kW). A parameter without 'measurement_unit' is taken
+        as already in kW. If the unit cannot be converted to kW (e.g., "kWh"), the value is not used and a warning is
         logged.
 
         A parameter that has no usable value (e.g., its 'final_values' is None because the entity sent no data, or its
@@ -275,7 +393,7 @@ class EnergAIzeDataDerivationLogic(DataDerivationLogicBase):
                 values = parameter.get("final_values") or []
                 first_value = values[0].get("value") if values and isinstance(values[0], dict) else None
                 if isinstance(first_value, (int, float)) and not isinstance(first_value, bool):
-                    # Every value is added in kWh
+                    # Every value is added in kW
                     unit = parameter.get("measurement_unit")
                     try:
                         value = first_value if unit is None else convert(first_value, unit, self._MEASUREMENT_UNIT)

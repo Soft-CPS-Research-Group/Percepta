@@ -66,7 +66,7 @@ class EnergAIzeMLModelAdapter(MLModelAdapterBase):
                 "id": "AC000001_1",
                 "entity_type_id": "ev_charger",
                 "actuators": {
-                    "actuator_1": {"actuator_type_id": "power", "value": 3}
+                    "actuator_1": {"actuator_type_id": "power_total", "value": 3}
                 },
                 "timestamp": "2026-08-19 11:15:00 +0000"
             }
@@ -115,7 +115,7 @@ class EnergAIzeMLModelAdapter(MLModelAdapterBase):
             normalised_decisions.append({
                 "id": entity_id,
                 "entity_type_id": entity_schema.get("entity_type_id"),
-                "actuators": {actuator_id: {"actuator_type_id": ActLabel.POWER.value, "value": value}},
+                "actuators": {actuator_id: {"actuator_type_id": ActLabel.POWER_TOTAL.value, "value": value}},
                 "timestamp": formatted_timestamp,
             })
 
@@ -132,6 +132,6 @@ class EnergAIzeMLModelAdapter(MLModelAdapterBase):
             Optional[str]: The id of the first actuator whose type is power, or None if there is none.
         """
         for actuator_id, actuator in entity_schema.get("actuators", {}).items():
-            if actuator.get("actuator_type_id") == ActLabel.POWER.value:
+            if actuator.get("actuator_type_id") == ActLabel.POWER_TOTAL.value:
                 return actuator_id
         return None

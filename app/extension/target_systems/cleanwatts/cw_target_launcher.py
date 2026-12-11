@@ -65,8 +65,8 @@ class CWTargetLauncher(TargetSystemLauncherBase):
                     "refresh_interval_seconds": 3300,       # (optional, default 3300)
                     "credentials": {"username": "user", "password": "secret"},
                     "connection": {"url": "https://innov.cleanwattsdigital.com/api/2.0", "verify_ssl": True},
-                    "authentication": {                     # The requests to log in and to renew the token
-                        "topology": {
+                    "topology": {
+                        "authentication": {                 # The requests to log in and to renew the token
                             "endpoints": [
                                 {"path": "/sessions", "method": "POST", "timeout_ms": 5000,
                                  "headers": {"Content-Type": "application/json"},
@@ -76,14 +76,14 @@ class CWTargetLauncher(TargetSystemLauncherBase):
                                  "headers": {"Content-Type": "application/json"},
                                  "rpc_properties": {"enabled": True}}
                             ]
+                        },
+                        "actuation": {                      # The response is needed to detect errors
+                            "endpoints": [
+                                {"path": "/actuations", "method": "POST", "timeout_ms": 5000,
+                                 "headers": {"Content-Type": "application/json"},
+                                 "rpc_properties": {"enabled": True}}
+                            ]
                         }
-                    },
-                    "topology": {                           # The actuation. The response is needed to detect errors
-                        "endpoints": [
-                            {"path": "/actuations", "method": "POST", "timeout_ms": 5000,
-                             "headers": {"Content-Type": "application/json"},
-                             "rpc_properties": {"enabled": True}}
-                        ]
                     }
                 }
             },
@@ -120,7 +120,7 @@ class CWTargetLauncher(TargetSystemLauncherBase):
                 f"'{OutputHandlerLabel.ASYNC_HTTP.value}', and it is {protocol_id!r}."
             )
 
-        # Guard Clause 2: Checks that the connection, the credentials and the two topologies exist.
+        # Guard Clause 2: Checks that the connection, the credentials and the topology exist.
         if not isinstance(connection_info, dict):
             raise ValueError(
                 f"{self._LOG_PREFIX} Launch error: 'connection_info' is missing for Target System '{target_system_id}'."
@@ -132,24 +132,24 @@ class CWTargetLauncher(TargetSystemLauncherBase):
                     f"'{target_system_id}'."
                 )
 
-        authentication = connection_info.get("authentication")
-        auth_topology = authentication.get("topology") if isinstance(authentication, dict) else None
+        topology = connection_info.get("topology")
+        auth_topology = topology.get("authentication") if isinstance(topology, dict) else None
         auth_endpoints = auth_topology.get("endpoints") if isinstance(auth_topology, dict) else None
         if not isinstance(auth_endpoints, list) or not auth_endpoints:
             raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.authentication.topology.endpoints' must be a "
+                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.authentication.endpoints' must be a "
                 f"non-empty list for Target System '{target_system_id}'."
             )
 
-        topology = connection_info.get("topology")
-        endpoints = topology.get("endpoints") if isinstance(topology, dict) else None
+        actuation_topology = topology.get("actuation")
+        endpoints = actuation_topology.get("endpoints") if isinstance(actuation_topology, dict) else None
 
         # Guard Clause 3: Checks that there is an actuation endpoint with a path, and that it returns the response,
         # because that is how the Decision Dispatching Service finds out that an actuation failed.
         if not isinstance(endpoints, list) or not endpoints or not isinstance(endpoints[0], dict) \
                 or not isinstance(endpoints[0].get("path"), str) or not endpoints[0]["path"].strip():
             raise ValueError(
-                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.endpoints' must be a list whose first "
+                f"{self._LOG_PREFIX} Launch error: 'connection_info.topology.actuation.endpoints' must be a list whose first "
                 f"endpoint has a 'path' for Target System '{target_system_id}'."
             )
         if not endpoints[0].get("rpc_properties", {}).get("enabled", False):
@@ -198,7 +198,7 @@ class CWTargetLauncher(TargetSystemLauncherBase):
 
         output_handler, _ = await self._output_launcher.build_output_handler(
             handler_type=protocol_id,
-            topology_setup=topology,
+            topology_setup=actuation_topology,
             server_configurations=connection_info["connection"],
             logger=logger
         )

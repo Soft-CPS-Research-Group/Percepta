@@ -1251,7 +1251,7 @@
             "entity_type_id": "ev_charger",
             "parameters": {
                 "evc01_power": {
-                    "parameter_type_id": "power",
+                    "parameter_type_id": "power_in_total",
                     "original_values": [
                         {
                             "period_start": "2026-11-09 16:19:15 +0000",
@@ -1283,32 +1283,7 @@
             "entity_type_id": "pv_panel",
             "parameters": {
                 "pv01_energy": {
-                    "parameter_type_id": "energy",
-                    "original_values": [
-                        {
-                            "period_start": "2026-11-09 16:19:15 +0000",
-                            "period_end": "2026-11-09 16:19:30 +0000",
-                            "value": 0.0
-                        }
-                    ],
-                    "final_values": [
-                        {
-                            "period_start": "2026-11-09 16:19:15 +0000",
-                            "period_end": "2026-11-09 16:19:30 +0000",
-                            "value": 0.0
-                        }
-                    ],
-                    "measurement_unit": "kWh",
-                    "aggregation_method": "sum",
-                    "generated": false
-                }
-            }
-        },
-        "B01": {
-            "entity_type_id": "battery",
-            "parameters": {
-                "b01_energy_in": {
-                    "parameter_type_id": "energy_in",
+                    "parameter_type_id": "energy_out_total",
                     "original_values": [
                         {
                             "period_start": "2026-11-09 16:19:15 +0000",
@@ -1327,8 +1302,36 @@
                     "aggregation_method": "sum",
                     "generated": false
                 },
-                "b01_energy_out": {
-                    "parameter_type_id": "energy_out",
+                "pv01_power": {
+                    "parameter_type_id": "power_out_total",
+                    "derived_from": [
+                        "pv01_energy"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
+                    "generated": false
+                }
+            }
+        },
+        "B01": {
+            "entity_type_id": "battery",
+            "parameters": {
+                "b01_energy_in": {
+                    "parameter_type_id": "energy_in_total",
                     "original_values": [
                         {
                             "period_start": "2026-11-09 16:19:15 +0000",
@@ -1345,6 +1348,72 @@
                     ],
                     "measurement_unit": "kWh",
                     "aggregation_method": "sum",
+                    "generated": false
+                },
+                "b01_power_in": {
+                    "parameter_type_id": "power_in_total",
+                    "derived_from": [
+                        "b01_energy_in"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
+                    "generated": false
+                },
+                "b01_energy_out": {
+                    "parameter_type_id": "energy_out_total",
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kWh",
+                    "aggregation_method": "sum",
+                    "generated": false
+                },
+                "b01_power_out": {
+                    "parameter_type_id": "power_out_total",
+                    "derived_from": [
+                        "b01_energy_out"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
                     "generated": false
                 },
                 "b01_state_of_charge": {
@@ -1392,6 +1461,29 @@
                     "aggregation_method": "sum",
                     "generated": false
                 },
+                "gr01_power_in_l1": {
+                    "parameter_type_id": "power_in_l1",
+                    "derived_from": [
+                        "gr01_energy_in_l1"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.52140000006
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.52140000006
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
+                    "generated": false
+                },
                 "gr01_energy_in_l2": {
                     "parameter_type_id": "energy_in_l2",
                     "original_values": [
@@ -1410,6 +1502,29 @@
                     ],
                     "measurement_unit": "kWh",
                     "aggregation_method": "sum",
+                    "generated": false
+                },
+                "gr01_power_in_l2": {
+                    "parameter_type_id": "power_in_l2",
+                    "derived_from": [
+                        "gr01_energy_in_l2"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 1.4598
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 1.4598
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
                     "generated": false
                 },
                 "gr01_energy_in_l3": {
@@ -1432,6 +1547,29 @@
                     "aggregation_method": "sum",
                     "generated": false
                 },
+                "gr01_power_in_l3": {
+                    "parameter_type_id": "power_in_l3",
+                    "derived_from": [
+                        "gr01_energy_in_l3"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.11640000006
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.11640000006
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
+                    "generated": false
+                },
                 "gr01_energy_in_total": {
                     "parameter_type_id": "energy_in_total",
                     "original_values": [
@@ -1450,6 +1588,29 @@
                     ],
                     "measurement_unit": "kWh",
                     "aggregation_method": "sum",
+                    "generated": false
+                },
+                "gr01_power_in_total": {
+                    "parameter_type_id": "power_in_total",
+                    "derived_from": [
+                        "gr01_energy_in_total"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 2.09760000006
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 2.09760000006
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
                     "generated": false
                 },
                 "gr01_energy_out_l1": {
@@ -1472,6 +1633,29 @@
                     "aggregation_method": "sum",
                     "generated": false
                 },
+                "gr01_power_out_l1": {
+                    "parameter_type_id": "power_out_l1",
+                    "derived_from": [
+                        "gr01_energy_out_l1"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
+                    "generated": false
+                },
                 "gr01_energy_out_l2": {
                     "parameter_type_id": "energy_out_l2",
                     "original_values": [
@@ -1490,6 +1674,29 @@
                     ],
                     "measurement_unit": "kWh",
                     "aggregation_method": "sum",
+                    "generated": false
+                },
+                "gr01_power_out_l2": {
+                    "parameter_type_id": "power_out_l2",
+                    "derived_from": [
+                        "gr01_energy_out_l2"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
                     "generated": false
                 },
                 "gr01_energy_out_l3": {
@@ -1512,6 +1719,29 @@
                     "aggregation_method": "sum",
                     "generated": false
                 },
+                "gr01_power_out_l3": {
+                    "parameter_type_id": "power_out_l3",
+                    "derived_from": [
+                        "gr01_energy_out_l3"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
+                    "generated": false
+                },
                 "gr01_energy_out_total": {
                     "parameter_type_id": "energy_out_total",
                     "original_values": [
@@ -1530,6 +1760,29 @@
                     ],
                     "measurement_unit": "kWh",
                     "aggregation_method": "sum",
+                    "generated": false
+                },
+                "gr01_power_out_total": {
+                    "parameter_type_id": "power_out_total",
+                    "derived_from": [
+                        "gr01_energy_out_total"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:19:30 +0000",
+                            "value": 0.0
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": "average",
                     "generated": false
                 }
             }
@@ -2518,6 +2771,969 @@
                     "aggregation_method": null,
                     "generated": false
                 },
+                "pr01_power_consumption_prediction": {
+                    "parameter_type_id": "power_consumption_prediction",
+                    "derived_from": [
+                        "pr01_energy_consumption_prediction"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:34:15 +0000",
+                            "value": 0.976451132117818
+                        },
+                        {
+                            "period_start": "2026-11-09 16:34:15 +0000",
+                            "period_end": "2026-11-09 16:49:15 +0000",
+                            "value": 1.12450751287153
+                        },
+                        {
+                            "period_start": "2026-11-09 16:49:15 +0000",
+                            "period_end": "2026-11-09 17:04:15 +0000",
+                            "value": 1.32462623110188
+                        },
+                        {
+                            "period_start": "2026-11-09 17:04:15 +0000",
+                            "period_end": "2026-11-09 17:19:15 +0000",
+                            "value": 1.38352528587687
+                        },
+                        {
+                            "period_start": "2026-11-09 17:19:15 +0000",
+                            "period_end": "2026-11-09 17:34:15 +0000",
+                            "value": 1.24974942590988
+                        },
+                        {
+                            "period_start": "2026-11-09 17:34:15 +0000",
+                            "period_end": "2026-11-09 17:49:15 +0000",
+                            "value": 1.53766916663834
+                        },
+                        {
+                            "period_start": "2026-11-09 17:49:15 +0000",
+                            "period_end": "2026-11-09 18:04:15 +0000",
+                            "value": 1.4045352556837
+                        },
+                        {
+                            "period_start": "2026-11-09 18:04:15 +0000",
+                            "period_end": "2026-11-09 18:19:15 +0000",
+                            "value": 1.14727732035693
+                        },
+                        {
+                            "period_start": "2026-11-09 18:19:15 +0000",
+                            "period_end": "2026-11-09 18:34:15 +0000",
+                            "value": 1.80247305099221
+                        },
+                        {
+                            "period_start": "2026-11-09 18:34:15 +0000",
+                            "period_end": "2026-11-09 18:49:15 +0000",
+                            "value": 2.01721239677032
+                        },
+                        {
+                            "period_start": "2026-11-09 18:49:15 +0000",
+                            "period_end": "2026-11-09 19:04:15 +0000",
+                            "value": 1.80580075306541
+                        },
+                        {
+                            "period_start": "2026-11-09 19:04:15 +0000",
+                            "period_end": "2026-11-09 19:19:15 +0000",
+                            "value": 1.818576027643
+                        },
+                        {
+                            "period_start": "2026-11-09 19:19:15 +0000",
+                            "period_end": "2026-11-09 19:34:15 +0000",
+                            "value": 1.60343120323067
+                        },
+                        {
+                            "period_start": "2026-11-09 19:34:15 +0000",
+                            "period_end": "2026-11-09 19:49:15 +0000",
+                            "value": 1.77531595566042
+                        },
+                        {
+                            "period_start": "2026-11-09 19:49:15 +0000",
+                            "period_end": "2026-11-09 20:04:15 +0000",
+                            "value": 1.77196042813696
+                        },
+                        {
+                            "period_start": "2026-11-09 20:04:15 +0000",
+                            "period_end": "2026-11-09 20:19:15 +0000",
+                            "value": 1.64285668992102
+                        },
+                        {
+                            "period_start": "2026-11-09 20:19:15 +0000",
+                            "period_end": "2026-11-09 20:34:15 +0000",
+                            "value": 1.73447989587912
+                        },
+                        {
+                            "period_start": "2026-11-09 20:34:15 +0000",
+                            "period_end": "2026-11-09 20:49:15 +0000",
+                            "value": 1.6753736364681
+                        },
+                        {
+                            "period_start": "2026-11-09 20:49:15 +0000",
+                            "period_end": "2026-11-09 21:04:15 +0000",
+                            "value": 1.85180483724649
+                        },
+                        {
+                            "period_start": "2026-11-09 21:04:15 +0000",
+                            "period_end": "2026-11-09 21:19:15 +0000",
+                            "value": 1.74638610545383
+                        },
+                        {
+                            "period_start": "2026-11-09 21:19:15 +0000",
+                            "period_end": "2026-11-09 21:34:15 +0000",
+                            "value": 1.79108135365179
+                        },
+                        {
+                            "period_start": "2026-11-09 21:34:15 +0000",
+                            "period_end": "2026-11-09 21:49:15 +0000",
+                            "value": 1.64818724317682
+                        },
+                        {
+                            "period_start": "2026-11-09 21:49:15 +0000",
+                            "period_end": "2026-11-09 22:04:15 +0000",
+                            "value": 1.76260858694583
+                        },
+                        {
+                            "period_start": "2026-11-09 22:04:15 +0000",
+                            "period_end": "2026-11-09 22:19:15 +0000",
+                            "value": 1.69018306753392
+                        },
+                        {
+                            "period_start": "2026-11-09 22:19:15 +0000",
+                            "period_end": "2026-11-09 22:34:15 +0000",
+                            "value": 1.68767096328667
+                        },
+                        {
+                            "period_start": "2026-11-09 22:34:15 +0000",
+                            "period_end": "2026-11-09 22:49:15 +0000",
+                            "value": 1.4968956951309
+                        },
+                        {
+                            "period_start": "2026-11-09 22:49:15 +0000",
+                            "period_end": "2026-11-09 23:04:15 +0000",
+                            "value": 1.90317300523602
+                        },
+                        {
+                            "period_start": "2026-11-09 23:04:15 +0000",
+                            "period_end": "2026-11-09 23:19:15 +0000",
+                            "value": 1.84684165061498
+                        },
+                        {
+                            "period_start": "2026-11-09 23:19:15 +0000",
+                            "period_end": "2026-11-09 23:34:15 +0000",
+                            "value": 1.72069475249367
+                        },
+                        {
+                            "period_start": "2026-11-09 23:34:15 +0000",
+                            "period_end": "2026-11-09 23:49:15 +0000",
+                            "value": 2.03495706147884
+                        },
+                        {
+                            "period_start": "2026-11-09 23:49:15 +0000",
+                            "period_end": "2026-11-10 00:04:15 +0000",
+                            "value": 1.73576475560163
+                        },
+                        {
+                            "period_start": "2026-11-10 00:04:15 +0000",
+                            "period_end": "2026-11-10 00:19:15 +0000",
+                            "value": 1.92056476669017
+                        },
+                        {
+                            "period_start": "2026-11-10 00:19:15 +0000",
+                            "period_end": "2026-11-10 00:34:15 +0000",
+                            "value": 1.80119893556538
+                        },
+                        {
+                            "period_start": "2026-11-10 00:34:15 +0000",
+                            "period_end": "2026-11-10 00:49:15 +0000",
+                            "value": 1.64482622317446
+                        },
+                        {
+                            "period_start": "2026-11-10 00:49:15 +0000",
+                            "period_end": "2026-11-10 01:04:15 +0000",
+                            "value": 1.40283560948839
+                        },
+                        {
+                            "period_start": "2026-11-10 01:04:15 +0000",
+                            "period_end": "2026-11-10 01:19:15 +0000",
+                            "value": 1.58783150739289
+                        },
+                        {
+                            "period_start": "2026-11-10 01:19:15 +0000",
+                            "period_end": "2026-11-10 01:34:15 +0000",
+                            "value": 1.75461620128813
+                        },
+                        {
+                            "period_start": "2026-11-10 01:34:15 +0000",
+                            "period_end": "2026-11-10 01:49:15 +0000",
+                            "value": 1.92581979350321
+                        },
+                        {
+                            "period_start": "2026-11-10 01:49:15 +0000",
+                            "period_end": "2026-11-10 02:04:15 +0000",
+                            "value": 2.06623210965064
+                        },
+                        {
+                            "period_start": "2026-11-10 02:04:15 +0000",
+                            "period_end": "2026-11-10 02:19:15 +0000",
+                            "value": 1.67309694199144
+                        },
+                        {
+                            "period_start": "2026-11-10 02:19:15 +0000",
+                            "period_end": "2026-11-10 02:34:15 +0000",
+                            "value": 1.45053908286417
+                        },
+                        {
+                            "period_start": "2026-11-10 02:34:15 +0000",
+                            "period_end": "2026-11-10 02:49:15 +0000",
+                            "value": 1.44366711839424
+                        },
+                        {
+                            "period_start": "2026-11-10 02:49:15 +0000",
+                            "period_end": "2026-11-10 03:04:15 +0000",
+                            "value": 1.72720306963026
+                        },
+                        {
+                            "period_start": "2026-11-10 03:04:15 +0000",
+                            "period_end": "2026-11-10 03:19:15 +0000",
+                            "value": 1.58796359314162
+                        },
+                        {
+                            "period_start": "2026-11-10 03:19:15 +0000",
+                            "period_end": "2026-11-10 03:34:15 +0000",
+                            "value": 1.64332367771568
+                        },
+                        {
+                            "period_start": "2026-11-10 03:34:15 +0000",
+                            "period_end": "2026-11-10 03:49:15 +0000",
+                            "value": 1.6517353980982
+                        },
+                        {
+                            "period_start": "2026-11-10 03:49:15 +0000",
+                            "period_end": "2026-11-10 04:04:15 +0000",
+                            "value": 1.57981369538982
+                        },
+                        {
+                            "period_start": "2026-11-10 04:04:15 +0000",
+                            "period_end": "2026-11-10 04:19:15 +0000",
+                            "value": 1.60272582321108
+                        },
+                        {
+                            "period_start": "2026-11-10 04:19:15 +0000",
+                            "period_end": "2026-11-10 04:34:15 +0000",
+                            "value": 1.47288561872199
+                        },
+                        {
+                            "period_start": "2026-11-10 04:34:15 +0000",
+                            "period_end": "2026-11-10 04:49:15 +0000",
+                            "value": 1.78997250205444
+                        },
+                        {
+                            "period_start": "2026-11-10 04:49:15 +0000",
+                            "period_end": "2026-11-10 05:04:15 +0000",
+                            "value": 1.87106378243969
+                        },
+                        {
+                            "period_start": "2026-11-10 05:04:15 +0000",
+                            "period_end": "2026-11-10 05:19:15 +0000",
+                            "value": 1.53393418038344
+                        },
+                        {
+                            "period_start": "2026-11-10 05:19:15 +0000",
+                            "period_end": "2026-11-10 05:34:15 +0000",
+                            "value": 1.43530871397615
+                        },
+                        {
+                            "period_start": "2026-11-10 05:34:15 +0000",
+                            "period_end": "2026-11-10 05:49:15 +0000",
+                            "value": 1.50649232973432
+                        },
+                        {
+                            "period_start": "2026-11-10 05:49:15 +0000",
+                            "period_end": "2026-11-10 06:04:15 +0000",
+                            "value": 1.44348368086906
+                        },
+                        {
+                            "period_start": "2026-11-10 06:04:15 +0000",
+                            "period_end": "2026-11-10 06:19:15 +0000",
+                            "value": 1.24564008981004
+                        },
+                        {
+                            "period_start": "2026-11-10 06:19:15 +0000",
+                            "period_end": "2026-11-10 06:34:15 +0000",
+                            "value": 1.13561877479071
+                        },
+                        {
+                            "period_start": "2026-11-10 06:34:15 +0000",
+                            "period_end": "2026-11-10 06:49:15 +0000",
+                            "value": 0.866324997560835
+                        },
+                        {
+                            "period_start": "2026-11-10 06:49:15 +0000",
+                            "period_end": "2026-11-10 07:04:15 +0000",
+                            "value": 1.07694189710604
+                        },
+                        {
+                            "period_start": "2026-11-10 07:04:15 +0000",
+                            "period_end": "2026-11-10 07:19:15 +0000",
+                            "value": 0.695074209179879
+                        },
+                        {
+                            "period_start": "2026-11-10 07:19:15 +0000",
+                            "period_end": "2026-11-10 07:34:15 +0000",
+                            "value": 0.926567744058624
+                        },
+                        {
+                            "period_start": "2026-11-10 07:34:15 +0000",
+                            "period_end": "2026-11-10 07:49:15 +0000",
+                            "value": 0.78347459344994
+                        },
+                        {
+                            "period_start": "2026-11-10 07:49:15 +0000",
+                            "period_end": "2026-11-10 08:04:15 +0000",
+                            "value": 0.38058462506835
+                        },
+                        {
+                            "period_start": "2026-11-10 08:04:15 +0000",
+                            "period_end": "2026-11-10 08:19:15 +0000",
+                            "value": 0.210030441187586
+                        },
+                        {
+                            "period_start": "2026-11-10 08:19:15 +0000",
+                            "period_end": "2026-11-10 08:34:15 +0000",
+                            "value": 0.0767474948937008
+                        },
+                        {
+                            "period_start": "2026-11-10 08:34:15 +0000",
+                            "period_end": "2026-11-10 08:49:15 +0000",
+                            "value": 0.0138911609569596
+                        },
+                        {
+                            "period_start": "2026-11-10 08:49:15 +0000",
+                            "period_end": "2026-11-10 09:04:15 +0000",
+                            "value": 0.000173493366041516
+                        },
+                        {
+                            "period_start": "2026-11-10 09:04:15 +0000",
+                            "period_end": "2026-11-10 09:19:15 +0000",
+                            "value": 0.000924729301586711
+                        },
+                        {
+                            "period_start": "2026-11-10 09:19:15 +0000",
+                            "period_end": "2026-11-10 09:34:15 +0000",
+                            "value": 0.00178540503849161
+                        },
+                        {
+                            "period_start": "2026-11-10 09:34:15 +0000",
+                            "period_end": "2026-11-10 09:49:15 +0000",
+                            "value": 0.00485127915415087
+                        },
+                        {
+                            "period_start": "2026-11-10 09:49:15 +0000",
+                            "period_end": "2026-11-10 10:04:15 +0000",
+                            "value": 0.00175489794041668
+                        },
+                        {
+                            "period_start": "2026-11-10 10:04:15 +0000",
+                            "period_end": "2026-11-10 10:19:15 +0000",
+                            "value": 0.000118338375171422
+                        },
+                        {
+                            "period_start": "2026-11-10 10:19:15 +0000",
+                            "period_end": "2026-11-10 10:34:15 +0000",
+                            "value": 3.62673187573258e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 10:34:15 +0000",
+                            "period_end": "2026-11-10 10:49:15 +0000",
+                            "value": 5.84262357770335e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 10:49:15 +0000",
+                            "period_end": "2026-11-10 11:04:15 +0000",
+                            "value": 0.000210506176086053
+                        },
+                        {
+                            "period_start": "2026-11-10 11:04:15 +0000",
+                            "period_end": "2026-11-10 11:19:15 +0000",
+                            "value": 1.9191138954782e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 11:19:15 +0000",
+                            "period_end": "2026-11-10 11:34:15 +0000",
+                            "value": 5.68021106735333e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 11:34:15 +0000",
+                            "period_end": "2026-11-10 11:49:15 +0000",
+                            "value": 8.26694142490267e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 11:49:15 +0000",
+                            "period_end": "2026-11-10 12:04:15 +0000",
+                            "value": 0.000330860161962975
+                        },
+                        {
+                            "period_start": "2026-11-10 12:04:15 +0000",
+                            "period_end": "2026-11-10 12:19:15 +0000",
+                            "value": 0.000411818290628072
+                        },
+                        {
+                            "period_start": "2026-11-10 12:19:15 +0000",
+                            "period_end": "2026-11-10 12:34:15 +0000",
+                            "value": 0.00298271407123011
+                        },
+                        {
+                            "period_start": "2026-11-10 12:34:15 +0000",
+                            "period_end": "2026-11-10 12:49:15 +0000",
+                            "value": 0.00142239012805081
+                        },
+                        {
+                            "period_start": "2026-11-10 12:49:15 +0000",
+                            "period_end": "2026-11-10 13:04:15 +0000",
+                            "value": 0.000238183772128453
+                        },
+                        {
+                            "period_start": "2026-11-10 13:04:15 +0000",
+                            "period_end": "2026-11-10 13:19:15 +0000",
+                            "value": 0.00109971997661504
+                        },
+                        {
+                            "period_start": "2026-11-10 13:19:15 +0000",
+                            "period_end": "2026-11-10 13:34:15 +0000",
+                            "value": 0.00780807091404504
+                        },
+                        {
+                            "period_start": "2026-11-10 13:34:15 +0000",
+                            "period_end": "2026-11-10 13:49:15 +0000",
+                            "value": 0.000914398368056604
+                        },
+                        {
+                            "period_start": "2026-11-10 13:49:15 +0000",
+                            "period_end": "2026-11-10 14:04:15 +0000",
+                            "value": 0.00210069221343625
+                        },
+                        {
+                            "period_start": "2026-11-10 14:04:15 +0000",
+                            "period_end": "2026-11-10 14:19:15 +0000",
+                            "value": 0.00601618573806701
+                        },
+                        {
+                            "period_start": "2026-11-10 14:19:15 +0000",
+                            "period_end": "2026-11-10 14:34:15 +0000",
+                            "value": 0.0194672883556164
+                        },
+                        {
+                            "period_start": "2026-11-10 14:34:15 +0000",
+                            "period_end": "2026-11-10 14:49:15 +0000",
+                            "value": 0.1381774981135
+                        },
+                        {
+                            "period_start": "2026-11-10 14:49:15 +0000",
+                            "period_end": "2026-11-10 15:04:15 +0000",
+                            "value": 0.235950916143495
+                        },
+                        {
+                            "period_start": "2026-11-10 15:04:15 +0000",
+                            "period_end": "2026-11-10 15:19:15 +0000",
+                            "value": 0.269986610362309
+                        },
+                        {
+                            "period_start": "2026-11-10 15:19:15 +0000",
+                            "period_end": "2026-11-10 15:34:15 +0000",
+                            "value": 0.145260188446443
+                        },
+                        {
+                            "period_start": "2026-11-10 15:34:15 +0000",
+                            "period_end": "2026-11-10 15:49:15 +0000",
+                            "value": 0.358521855896754
+                        },
+                        {
+                            "period_start": "2026-11-10 15:49:15 +0000",
+                            "period_end": "2026-11-10 16:04:15 +0000",
+                            "value": 0.355579437235917
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:34:15 +0000",
+                            "value": 0.976451132117818
+                        },
+                        {
+                            "period_start": "2026-11-09 16:34:15 +0000",
+                            "period_end": "2026-11-09 16:49:15 +0000",
+                            "value": 1.12450751287153
+                        },
+                        {
+                            "period_start": "2026-11-09 16:49:15 +0000",
+                            "period_end": "2026-11-09 17:04:15 +0000",
+                            "value": 1.32462623110188
+                        },
+                        {
+                            "period_start": "2026-11-09 17:04:15 +0000",
+                            "period_end": "2026-11-09 17:19:15 +0000",
+                            "value": 1.38352528587687
+                        },
+                        {
+                            "period_start": "2026-11-09 17:19:15 +0000",
+                            "period_end": "2026-11-09 17:34:15 +0000",
+                            "value": 1.24974942590988
+                        },
+                        {
+                            "period_start": "2026-11-09 17:34:15 +0000",
+                            "period_end": "2026-11-09 17:49:15 +0000",
+                            "value": 1.53766916663834
+                        },
+                        {
+                            "period_start": "2026-11-09 17:49:15 +0000",
+                            "period_end": "2026-11-09 18:04:15 +0000",
+                            "value": 1.4045352556837
+                        },
+                        {
+                            "period_start": "2026-11-09 18:04:15 +0000",
+                            "period_end": "2026-11-09 18:19:15 +0000",
+                            "value": 1.14727732035693
+                        },
+                        {
+                            "period_start": "2026-11-09 18:19:15 +0000",
+                            "period_end": "2026-11-09 18:34:15 +0000",
+                            "value": 1.80247305099221
+                        },
+                        {
+                            "period_start": "2026-11-09 18:34:15 +0000",
+                            "period_end": "2026-11-09 18:49:15 +0000",
+                            "value": 2.01721239677032
+                        },
+                        {
+                            "period_start": "2026-11-09 18:49:15 +0000",
+                            "period_end": "2026-11-09 19:04:15 +0000",
+                            "value": 1.80580075306541
+                        },
+                        {
+                            "period_start": "2026-11-09 19:04:15 +0000",
+                            "period_end": "2026-11-09 19:19:15 +0000",
+                            "value": 1.818576027643
+                        },
+                        {
+                            "period_start": "2026-11-09 19:19:15 +0000",
+                            "period_end": "2026-11-09 19:34:15 +0000",
+                            "value": 1.60343120323067
+                        },
+                        {
+                            "period_start": "2026-11-09 19:34:15 +0000",
+                            "period_end": "2026-11-09 19:49:15 +0000",
+                            "value": 1.77531595566042
+                        },
+                        {
+                            "period_start": "2026-11-09 19:49:15 +0000",
+                            "period_end": "2026-11-09 20:04:15 +0000",
+                            "value": 1.77196042813696
+                        },
+                        {
+                            "period_start": "2026-11-09 20:04:15 +0000",
+                            "period_end": "2026-11-09 20:19:15 +0000",
+                            "value": 1.64285668992102
+                        },
+                        {
+                            "period_start": "2026-11-09 20:19:15 +0000",
+                            "period_end": "2026-11-09 20:34:15 +0000",
+                            "value": 1.73447989587912
+                        },
+                        {
+                            "period_start": "2026-11-09 20:34:15 +0000",
+                            "period_end": "2026-11-09 20:49:15 +0000",
+                            "value": 1.6753736364681
+                        },
+                        {
+                            "period_start": "2026-11-09 20:49:15 +0000",
+                            "period_end": "2026-11-09 21:04:15 +0000",
+                            "value": 1.85180483724649
+                        },
+                        {
+                            "period_start": "2026-11-09 21:04:15 +0000",
+                            "period_end": "2026-11-09 21:19:15 +0000",
+                            "value": 1.74638610545383
+                        },
+                        {
+                            "period_start": "2026-11-09 21:19:15 +0000",
+                            "period_end": "2026-11-09 21:34:15 +0000",
+                            "value": 1.79108135365179
+                        },
+                        {
+                            "period_start": "2026-11-09 21:34:15 +0000",
+                            "period_end": "2026-11-09 21:49:15 +0000",
+                            "value": 1.64818724317682
+                        },
+                        {
+                            "period_start": "2026-11-09 21:49:15 +0000",
+                            "period_end": "2026-11-09 22:04:15 +0000",
+                            "value": 1.76260858694583
+                        },
+                        {
+                            "period_start": "2026-11-09 22:04:15 +0000",
+                            "period_end": "2026-11-09 22:19:15 +0000",
+                            "value": 1.69018306753392
+                        },
+                        {
+                            "period_start": "2026-11-09 22:19:15 +0000",
+                            "period_end": "2026-11-09 22:34:15 +0000",
+                            "value": 1.68767096328667
+                        },
+                        {
+                            "period_start": "2026-11-09 22:34:15 +0000",
+                            "period_end": "2026-11-09 22:49:15 +0000",
+                            "value": 1.4968956951309
+                        },
+                        {
+                            "period_start": "2026-11-09 22:49:15 +0000",
+                            "period_end": "2026-11-09 23:04:15 +0000",
+                            "value": 1.90317300523602
+                        },
+                        {
+                            "period_start": "2026-11-09 23:04:15 +0000",
+                            "period_end": "2026-11-09 23:19:15 +0000",
+                            "value": 1.84684165061498
+                        },
+                        {
+                            "period_start": "2026-11-09 23:19:15 +0000",
+                            "period_end": "2026-11-09 23:34:15 +0000",
+                            "value": 1.72069475249367
+                        },
+                        {
+                            "period_start": "2026-11-09 23:34:15 +0000",
+                            "period_end": "2026-11-09 23:49:15 +0000",
+                            "value": 2.03495706147884
+                        },
+                        {
+                            "period_start": "2026-11-09 23:49:15 +0000",
+                            "period_end": "2026-11-10 00:04:15 +0000",
+                            "value": 1.73576475560163
+                        },
+                        {
+                            "period_start": "2026-11-10 00:04:15 +0000",
+                            "period_end": "2026-11-10 00:19:15 +0000",
+                            "value": 1.92056476669017
+                        },
+                        {
+                            "period_start": "2026-11-10 00:19:15 +0000",
+                            "period_end": "2026-11-10 00:34:15 +0000",
+                            "value": 1.80119893556538
+                        },
+                        {
+                            "period_start": "2026-11-10 00:34:15 +0000",
+                            "period_end": "2026-11-10 00:49:15 +0000",
+                            "value": 1.64482622317446
+                        },
+                        {
+                            "period_start": "2026-11-10 00:49:15 +0000",
+                            "period_end": "2026-11-10 01:04:15 +0000",
+                            "value": 1.40283560948839
+                        },
+                        {
+                            "period_start": "2026-11-10 01:04:15 +0000",
+                            "period_end": "2026-11-10 01:19:15 +0000",
+                            "value": 1.58783150739289
+                        },
+                        {
+                            "period_start": "2026-11-10 01:19:15 +0000",
+                            "period_end": "2026-11-10 01:34:15 +0000",
+                            "value": 1.75461620128813
+                        },
+                        {
+                            "period_start": "2026-11-10 01:34:15 +0000",
+                            "period_end": "2026-11-10 01:49:15 +0000",
+                            "value": 1.92581979350321
+                        },
+                        {
+                            "period_start": "2026-11-10 01:49:15 +0000",
+                            "period_end": "2026-11-10 02:04:15 +0000",
+                            "value": 2.06623210965064
+                        },
+                        {
+                            "period_start": "2026-11-10 02:04:15 +0000",
+                            "period_end": "2026-11-10 02:19:15 +0000",
+                            "value": 1.67309694199144
+                        },
+                        {
+                            "period_start": "2026-11-10 02:19:15 +0000",
+                            "period_end": "2026-11-10 02:34:15 +0000",
+                            "value": 1.45053908286417
+                        },
+                        {
+                            "period_start": "2026-11-10 02:34:15 +0000",
+                            "period_end": "2026-11-10 02:49:15 +0000",
+                            "value": 1.44366711839424
+                        },
+                        {
+                            "period_start": "2026-11-10 02:49:15 +0000",
+                            "period_end": "2026-11-10 03:04:15 +0000",
+                            "value": 1.72720306963026
+                        },
+                        {
+                            "period_start": "2026-11-10 03:04:15 +0000",
+                            "period_end": "2026-11-10 03:19:15 +0000",
+                            "value": 1.58796359314162
+                        },
+                        {
+                            "period_start": "2026-11-10 03:19:15 +0000",
+                            "period_end": "2026-11-10 03:34:15 +0000",
+                            "value": 1.64332367771568
+                        },
+                        {
+                            "period_start": "2026-11-10 03:34:15 +0000",
+                            "period_end": "2026-11-10 03:49:15 +0000",
+                            "value": 1.6517353980982
+                        },
+                        {
+                            "period_start": "2026-11-10 03:49:15 +0000",
+                            "period_end": "2026-11-10 04:04:15 +0000",
+                            "value": 1.57981369538982
+                        },
+                        {
+                            "period_start": "2026-11-10 04:04:15 +0000",
+                            "period_end": "2026-11-10 04:19:15 +0000",
+                            "value": 1.60272582321108
+                        },
+                        {
+                            "period_start": "2026-11-10 04:19:15 +0000",
+                            "period_end": "2026-11-10 04:34:15 +0000",
+                            "value": 1.47288561872199
+                        },
+                        {
+                            "period_start": "2026-11-10 04:34:15 +0000",
+                            "period_end": "2026-11-10 04:49:15 +0000",
+                            "value": 1.78997250205444
+                        },
+                        {
+                            "period_start": "2026-11-10 04:49:15 +0000",
+                            "period_end": "2026-11-10 05:04:15 +0000",
+                            "value": 1.87106378243969
+                        },
+                        {
+                            "period_start": "2026-11-10 05:04:15 +0000",
+                            "period_end": "2026-11-10 05:19:15 +0000",
+                            "value": 1.53393418038344
+                        },
+                        {
+                            "period_start": "2026-11-10 05:19:15 +0000",
+                            "period_end": "2026-11-10 05:34:15 +0000",
+                            "value": 1.43530871397615
+                        },
+                        {
+                            "period_start": "2026-11-10 05:34:15 +0000",
+                            "period_end": "2026-11-10 05:49:15 +0000",
+                            "value": 1.50649232973432
+                        },
+                        {
+                            "period_start": "2026-11-10 05:49:15 +0000",
+                            "period_end": "2026-11-10 06:04:15 +0000",
+                            "value": 1.44348368086906
+                        },
+                        {
+                            "period_start": "2026-11-10 06:04:15 +0000",
+                            "period_end": "2026-11-10 06:19:15 +0000",
+                            "value": 1.24564008981004
+                        },
+                        {
+                            "period_start": "2026-11-10 06:19:15 +0000",
+                            "period_end": "2026-11-10 06:34:15 +0000",
+                            "value": 1.13561877479071
+                        },
+                        {
+                            "period_start": "2026-11-10 06:34:15 +0000",
+                            "period_end": "2026-11-10 06:49:15 +0000",
+                            "value": 0.866324997560835
+                        },
+                        {
+                            "period_start": "2026-11-10 06:49:15 +0000",
+                            "period_end": "2026-11-10 07:04:15 +0000",
+                            "value": 1.07694189710604
+                        },
+                        {
+                            "period_start": "2026-11-10 07:04:15 +0000",
+                            "period_end": "2026-11-10 07:19:15 +0000",
+                            "value": 0.695074209179879
+                        },
+                        {
+                            "period_start": "2026-11-10 07:19:15 +0000",
+                            "period_end": "2026-11-10 07:34:15 +0000",
+                            "value": 0.926567744058624
+                        },
+                        {
+                            "period_start": "2026-11-10 07:34:15 +0000",
+                            "period_end": "2026-11-10 07:49:15 +0000",
+                            "value": 0.78347459344994
+                        },
+                        {
+                            "period_start": "2026-11-10 07:49:15 +0000",
+                            "period_end": "2026-11-10 08:04:15 +0000",
+                            "value": 0.38058462506835
+                        },
+                        {
+                            "period_start": "2026-11-10 08:04:15 +0000",
+                            "period_end": "2026-11-10 08:19:15 +0000",
+                            "value": 0.210030441187586
+                        },
+                        {
+                            "period_start": "2026-11-10 08:19:15 +0000",
+                            "period_end": "2026-11-10 08:34:15 +0000",
+                            "value": 0.0767474948937008
+                        },
+                        {
+                            "period_start": "2026-11-10 08:34:15 +0000",
+                            "period_end": "2026-11-10 08:49:15 +0000",
+                            "value": 0.0138911609569596
+                        },
+                        {
+                            "period_start": "2026-11-10 08:49:15 +0000",
+                            "period_end": "2026-11-10 09:04:15 +0000",
+                            "value": 0.000173493366041516
+                        },
+                        {
+                            "period_start": "2026-11-10 09:04:15 +0000",
+                            "period_end": "2026-11-10 09:19:15 +0000",
+                            "value": 0.000924729301586711
+                        },
+                        {
+                            "period_start": "2026-11-10 09:19:15 +0000",
+                            "period_end": "2026-11-10 09:34:15 +0000",
+                            "value": 0.00178540503849161
+                        },
+                        {
+                            "period_start": "2026-11-10 09:34:15 +0000",
+                            "period_end": "2026-11-10 09:49:15 +0000",
+                            "value": 0.00485127915415087
+                        },
+                        {
+                            "period_start": "2026-11-10 09:49:15 +0000",
+                            "period_end": "2026-11-10 10:04:15 +0000",
+                            "value": 0.00175489794041668
+                        },
+                        {
+                            "period_start": "2026-11-10 10:04:15 +0000",
+                            "period_end": "2026-11-10 10:19:15 +0000",
+                            "value": 0.000118338375171422
+                        },
+                        {
+                            "period_start": "2026-11-10 10:19:15 +0000",
+                            "period_end": "2026-11-10 10:34:15 +0000",
+                            "value": 3.62673187573258e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 10:34:15 +0000",
+                            "period_end": "2026-11-10 10:49:15 +0000",
+                            "value": 5.84262357770335e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 10:49:15 +0000",
+                            "period_end": "2026-11-10 11:04:15 +0000",
+                            "value": 0.000210506176086053
+                        },
+                        {
+                            "period_start": "2026-11-10 11:04:15 +0000",
+                            "period_end": "2026-11-10 11:19:15 +0000",
+                            "value": 1.9191138954782e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 11:19:15 +0000",
+                            "period_end": "2026-11-10 11:34:15 +0000",
+                            "value": 5.68021106735333e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 11:34:15 +0000",
+                            "period_end": "2026-11-10 11:49:15 +0000",
+                            "value": 8.26694142490267e-05
+                        },
+                        {
+                            "period_start": "2026-11-10 11:49:15 +0000",
+                            "period_end": "2026-11-10 12:04:15 +0000",
+                            "value": 0.000330860161962975
+                        },
+                        {
+                            "period_start": "2026-11-10 12:04:15 +0000",
+                            "period_end": "2026-11-10 12:19:15 +0000",
+                            "value": 0.000411818290628072
+                        },
+                        {
+                            "period_start": "2026-11-10 12:19:15 +0000",
+                            "period_end": "2026-11-10 12:34:15 +0000",
+                            "value": 0.00298271407123011
+                        },
+                        {
+                            "period_start": "2026-11-10 12:34:15 +0000",
+                            "period_end": "2026-11-10 12:49:15 +0000",
+                            "value": 0.00142239012805081
+                        },
+                        {
+                            "period_start": "2026-11-10 12:49:15 +0000",
+                            "period_end": "2026-11-10 13:04:15 +0000",
+                            "value": 0.000238183772128453
+                        },
+                        {
+                            "period_start": "2026-11-10 13:04:15 +0000",
+                            "period_end": "2026-11-10 13:19:15 +0000",
+                            "value": 0.00109971997661504
+                        },
+                        {
+                            "period_start": "2026-11-10 13:19:15 +0000",
+                            "period_end": "2026-11-10 13:34:15 +0000",
+                            "value": 0.00780807091404504
+                        },
+                        {
+                            "period_start": "2026-11-10 13:34:15 +0000",
+                            "period_end": "2026-11-10 13:49:15 +0000",
+                            "value": 0.000914398368056604
+                        },
+                        {
+                            "period_start": "2026-11-10 13:49:15 +0000",
+                            "period_end": "2026-11-10 14:04:15 +0000",
+                            "value": 0.00210069221343625
+                        },
+                        {
+                            "period_start": "2026-11-10 14:04:15 +0000",
+                            "period_end": "2026-11-10 14:19:15 +0000",
+                            "value": 0.00601618573806701
+                        },
+                        {
+                            "period_start": "2026-11-10 14:19:15 +0000",
+                            "period_end": "2026-11-10 14:34:15 +0000",
+                            "value": 0.0194672883556164
+                        },
+                        {
+                            "period_start": "2026-11-10 14:34:15 +0000",
+                            "period_end": "2026-11-10 14:49:15 +0000",
+                            "value": 0.1381774981135
+                        },
+                        {
+                            "period_start": "2026-11-10 14:49:15 +0000",
+                            "period_end": "2026-11-10 15:04:15 +0000",
+                            "value": 0.235950916143495
+                        },
+                        {
+                            "period_start": "2026-11-10 15:04:15 +0000",
+                            "period_end": "2026-11-10 15:19:15 +0000",
+                            "value": 0.269986610362309
+                        },
+                        {
+                            "period_start": "2026-11-10 15:19:15 +0000",
+                            "period_end": "2026-11-10 15:34:15 +0000",
+                            "value": 0.145260188446443
+                        },
+                        {
+                            "period_start": "2026-11-10 15:34:15 +0000",
+                            "period_end": "2026-11-10 15:49:15 +0000",
+                            "value": 0.358521855896754
+                        },
+                        {
+                            "period_start": "2026-11-10 15:49:15 +0000",
+                            "period_end": "2026-11-10 16:04:15 +0000",
+                            "value": 0.355579437235917
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": null,
+                    "generated": false
+                },
                 "pr01_solar_energy_prediction": {
                     "parameter_type_id": "solar_energy_prediction",
                     "original_values": [
@@ -3477,6 +4693,969 @@
                     "measurement_unit": "kWh",
                     "aggregation_method": null,
                     "generated": false
+                },
+                "pr01_solar_power_prediction": {
+                    "parameter_type_id": "solar_power_prediction",
+                    "derived_from": [
+                        "pr01_solar_energy_prediction"
+                    ],
+                    "original_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:34:15 +0000",
+                            "value": 0.37402880265521
+                        },
+                        {
+                            "period_start": "2026-11-09 16:34:15 +0000",
+                            "period_end": "2026-11-09 16:49:15 +0000",
+                            "value": 0.200315581845402
+                        },
+                        {
+                            "period_start": "2026-11-09 16:49:15 +0000",
+                            "period_end": "2026-11-09 17:04:15 +0000",
+                            "value": 0.334735583505598
+                        },
+                        {
+                            "period_start": "2026-11-09 17:04:15 +0000",
+                            "period_end": "2026-11-09 17:19:15 +0000",
+                            "value": 0.29835732185968
+                        },
+                        {
+                            "period_start": "2026-11-09 17:19:15 +0000",
+                            "period_end": "2026-11-09 17:34:15 +0000",
+                            "value": 0.835864003537663
+                        },
+                        {
+                            "period_start": "2026-11-09 17:34:15 +0000",
+                            "period_end": "2026-11-09 17:49:15 +0000",
+                            "value": 0.732506448537325
+                        },
+                        {
+                            "period_start": "2026-11-09 17:49:15 +0000",
+                            "period_end": "2026-11-09 18:04:15 +0000",
+                            "value": 0.974359897515849
+                        },
+                        {
+                            "period_start": "2026-11-09 18:04:15 +0000",
+                            "period_end": "2026-11-09 18:19:15 +0000",
+                            "value": 0.62211221309573
+                        },
+                        {
+                            "period_start": "2026-11-09 18:19:15 +0000",
+                            "period_end": "2026-11-09 18:34:15 +0000",
+                            "value": 0.52511657694196
+                        },
+                        {
+                            "period_start": "2026-11-09 18:34:15 +0000",
+                            "period_end": "2026-11-09 18:49:15 +0000",
+                            "value": 0.468315269025575
+                        },
+                        {
+                            "period_start": "2026-11-09 18:49:15 +0000",
+                            "period_end": "2026-11-09 19:04:15 +0000",
+                            "value": 0.749007666082838
+                        },
+                        {
+                            "period_start": "2026-11-09 19:04:15 +0000",
+                            "period_end": "2026-11-09 19:19:15 +0000",
+                            "value": 0.609581148060744
+                        },
+                        {
+                            "period_start": "2026-11-09 19:19:15 +0000",
+                            "period_end": "2026-11-09 19:34:15 +0000",
+                            "value": 0.412546309705861
+                        },
+                        {
+                            "period_start": "2026-11-09 19:34:15 +0000",
+                            "period_end": "2026-11-09 19:49:15 +0000",
+                            "value": 0.448034227270743
+                        },
+                        {
+                            "period_start": "2026-11-09 19:49:15 +0000",
+                            "period_end": "2026-11-09 20:04:15 +0000",
+                            "value": 0.68429541851813
+                        },
+                        {
+                            "period_start": "2026-11-09 20:04:15 +0000",
+                            "period_end": "2026-11-09 20:19:15 +0000",
+                            "value": 0.364884080851411
+                        },
+                        {
+                            "period_start": "2026-11-09 20:19:15 +0000",
+                            "period_end": "2026-11-09 20:34:15 +0000",
+                            "value": 0.322268574882415
+                        },
+                        {
+                            "period_start": "2026-11-09 20:34:15 +0000",
+                            "period_end": "2026-11-09 20:49:15 +0000",
+                            "value": 0.140593595718225
+                        },
+                        {
+                            "period_start": "2026-11-09 20:49:15 +0000",
+                            "period_end": "2026-11-09 21:04:15 +0000",
+                            "value": 0.102541742258997
+                        },
+                        {
+                            "period_start": "2026-11-09 21:04:15 +0000",
+                            "period_end": "2026-11-09 21:19:15 +0000",
+                            "value": 0.0667318640641721
+                        },
+                        {
+                            "period_start": "2026-11-09 21:19:15 +0000",
+                            "period_end": "2026-11-09 21:34:15 +0000",
+                            "value": 0.00352161417275819
+                        },
+                        {
+                            "period_start": "2026-11-09 21:34:15 +0000",
+                            "period_end": "2026-11-09 21:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 21:49:15 +0000",
+                            "period_end": "2026-11-09 22:04:15 +0000",
+                            "value": 0.0116483016071735
+                        },
+                        {
+                            "period_start": "2026-11-09 22:04:15 +0000",
+                            "period_end": "2026-11-09 22:19:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 22:19:15 +0000",
+                            "period_end": "2026-11-09 22:34:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 22:34:15 +0000",
+                            "period_end": "2026-11-09 22:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 22:49:15 +0000",
+                            "period_end": "2026-11-09 23:04:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 23:04:15 +0000",
+                            "period_end": "2026-11-09 23:19:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 23:19:15 +0000",
+                            "period_end": "2026-11-09 23:34:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 23:34:15 +0000",
+                            "period_end": "2026-11-09 23:49:15 +0000",
+                            "value": 0.0268812689236556
+                        },
+                        {
+                            "period_start": "2026-11-09 23:49:15 +0000",
+                            "period_end": "2026-11-10 00:04:15 +0000",
+                            "value": 0.011262041551115
+                        },
+                        {
+                            "period_start": "2026-11-10 00:04:15 +0000",
+                            "period_end": "2026-11-10 00:19:15 +0000",
+                            "value": 0.0323713927297891
+                        },
+                        {
+                            "period_start": "2026-11-10 00:19:15 +0000",
+                            "period_end": "2026-11-10 00:34:15 +0000",
+                            "value": 0.0108831152416799
+                        },
+                        {
+                            "period_start": "2026-11-10 00:34:15 +0000",
+                            "period_end": "2026-11-10 00:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 00:49:15 +0000",
+                            "period_end": "2026-11-10 01:04:15 +0000",
+                            "value": 0.00656719559735419
+                        },
+                        {
+                            "period_start": "2026-11-10 01:04:15 +0000",
+                            "period_end": "2026-11-10 01:19:15 +0000",
+                            "value": 0.0504802625147751
+                        },
+                        {
+                            "period_start": "2026-11-10 01:19:15 +0000",
+                            "period_end": "2026-11-10 01:34:15 +0000",
+                            "value": 0.0488357156068694
+                        },
+                        {
+                            "period_start": "2026-11-10 01:34:15 +0000",
+                            "period_end": "2026-11-10 01:49:15 +0000",
+                            "value": 0.0325758560843525
+                        },
+                        {
+                            "period_start": "2026-11-10 01:49:15 +0000",
+                            "period_end": "2026-11-10 02:04:15 +0000",
+                            "value": 0.0029373187279609
+                        },
+                        {
+                            "period_start": "2026-11-10 02:04:15 +0000",
+                            "period_end": "2026-11-10 02:19:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 02:19:15 +0000",
+                            "period_end": "2026-11-10 02:34:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 02:34:15 +0000",
+                            "period_end": "2026-11-10 02:49:15 +0000",
+                            "value": 0.0163978295332451
+                        },
+                        {
+                            "period_start": "2026-11-10 02:49:15 +0000",
+                            "period_end": "2026-11-10 03:04:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 03:04:15 +0000",
+                            "period_end": "2026-11-10 03:19:15 +0000",
+                            "value": 0.0297929071655671
+                        },
+                        {
+                            "period_start": "2026-11-10 03:19:15 +0000",
+                            "period_end": "2026-11-10 03:34:15 +0000",
+                            "value": 0.0910993783713124
+                        },
+                        {
+                            "period_start": "2026-11-10 03:34:15 +0000",
+                            "period_end": "2026-11-10 03:49:15 +0000",
+                            "value": 0.0398067865373694
+                        },
+                        {
+                            "period_start": "2026-11-10 03:49:15 +0000",
+                            "period_end": "2026-11-10 04:04:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 04:04:15 +0000",
+                            "period_end": "2026-11-10 04:19:15 +0000",
+                            "value": 0.0832388919311042
+                        },
+                        {
+                            "period_start": "2026-11-10 04:19:15 +0000",
+                            "period_end": "2026-11-10 04:34:15 +0000",
+                            "value": 0.00362536782491329
+                        },
+                        {
+                            "period_start": "2026-11-10 04:34:15 +0000",
+                            "period_end": "2026-11-10 04:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 04:49:15 +0000",
+                            "period_end": "2026-11-10 05:04:15 +0000",
+                            "value": 0.0788976580990753
+                        },
+                        {
+                            "period_start": "2026-11-10 05:04:15 +0000",
+                            "period_end": "2026-11-10 05:19:15 +0000",
+                            "value": 0.066208246870052
+                        },
+                        {
+                            "period_start": "2026-11-10 05:19:15 +0000",
+                            "period_end": "2026-11-10 05:34:15 +0000",
+                            "value": 0.0950511557507707
+                        },
+                        {
+                            "period_start": "2026-11-10 05:34:15 +0000",
+                            "period_end": "2026-11-10 05:49:15 +0000",
+                            "value": 0.126226281484858
+                        },
+                        {
+                            "period_start": "2026-11-10 05:49:15 +0000",
+                            "period_end": "2026-11-10 06:04:15 +0000",
+                            "value": 0.612339009011183
+                        },
+                        {
+                            "period_start": "2026-11-10 06:04:15 +0000",
+                            "period_end": "2026-11-10 06:19:15 +0000",
+                            "value": 0.540726174742981
+                        },
+                        {
+                            "period_start": "2026-11-10 06:19:15 +0000",
+                            "period_end": "2026-11-10 06:34:15 +0000",
+                            "value": 0.399412570479729
+                        },
+                        {
+                            "period_start": "2026-11-10 06:34:15 +0000",
+                            "period_end": "2026-11-10 06:49:15 +0000",
+                            "value": 0.549555241535173
+                        },
+                        {
+                            "period_start": "2026-11-10 06:49:15 +0000",
+                            "period_end": "2026-11-10 07:04:15 +0000",
+                            "value": 0.687931096750492
+                        },
+                        {
+                            "period_start": "2026-11-10 07:04:15 +0000",
+                            "period_end": "2026-11-10 07:19:15 +0000",
+                            "value": 1.31542772662785
+                        },
+                        {
+                            "period_start": "2026-11-10 07:19:15 +0000",
+                            "period_end": "2026-11-10 07:34:15 +0000",
+                            "value": 1.09459120871994
+                        },
+                        {
+                            "period_start": "2026-11-10 07:34:15 +0000",
+                            "period_end": "2026-11-10 07:49:15 +0000",
+                            "value": 0.964509871550554
+                        },
+                        {
+                            "period_start": "2026-11-10 07:49:15 +0000",
+                            "period_end": "2026-11-10 08:04:15 +0000",
+                            "value": 0.727002613836834
+                        },
+                        {
+                            "period_start": "2026-11-10 08:04:15 +0000",
+                            "period_end": "2026-11-10 08:19:15 +0000",
+                            "value": 0.756151370477641
+                        },
+                        {
+                            "period_start": "2026-11-10 08:19:15 +0000",
+                            "period_end": "2026-11-10 08:34:15 +0000",
+                            "value": 1.51653056011978
+                        },
+                        {
+                            "period_start": "2026-11-10 08:34:15 +0000",
+                            "period_end": "2026-11-10 08:49:15 +0000",
+                            "value": 0.94313004705784
+                        },
+                        {
+                            "period_start": "2026-11-10 08:49:15 +0000",
+                            "period_end": "2026-11-10 09:04:15 +0000",
+                            "value": 1.18618881990047
+                        },
+                        {
+                            "period_start": "2026-11-10 09:04:15 +0000",
+                            "period_end": "2026-11-10 09:19:15 +0000",
+                            "value": 0.802782204818168
+                        },
+                        {
+                            "period_start": "2026-11-10 09:19:15 +0000",
+                            "period_end": "2026-11-10 09:34:15 +0000",
+                            "value": 1.30768096575363
+                        },
+                        {
+                            "period_start": "2026-11-10 09:34:15 +0000",
+                            "period_end": "2026-11-10 09:49:15 +0000",
+                            "value": 1.29279937149809
+                        },
+                        {
+                            "period_start": "2026-11-10 09:49:15 +0000",
+                            "period_end": "2026-11-10 10:04:15 +0000",
+                            "value": 2.71646784509546
+                        },
+                        {
+                            "period_start": "2026-11-10 10:04:15 +0000",
+                            "period_end": "2026-11-10 10:19:15 +0000",
+                            "value": 2.90372020092735
+                        },
+                        {
+                            "period_start": "2026-11-10 10:19:15 +0000",
+                            "period_end": "2026-11-10 10:34:15 +0000",
+                            "value": 2.73992517376835
+                        },
+                        {
+                            "period_start": "2026-11-10 10:34:15 +0000",
+                            "period_end": "2026-11-10 10:49:15 +0000",
+                            "value": 2.53797683714713
+                        },
+                        {
+                            "period_start": "2026-11-10 10:49:15 +0000",
+                            "period_end": "2026-11-10 11:04:15 +0000",
+                            "value": 2.64256512222909
+                        },
+                        {
+                            "period_start": "2026-11-10 11:04:15 +0000",
+                            "period_end": "2026-11-10 11:19:15 +0000",
+                            "value": 2.77565017725346
+                        },
+                        {
+                            "period_start": "2026-11-10 11:19:15 +0000",
+                            "period_end": "2026-11-10 11:34:15 +0000",
+                            "value": 2.92933173800818
+                        },
+                        {
+                            "period_start": "2026-11-10 11:34:15 +0000",
+                            "period_end": "2026-11-10 11:49:15 +0000",
+                            "value": 3.03556054675677
+                        },
+                        {
+                            "period_start": "2026-11-10 11:49:15 +0000",
+                            "period_end": "2026-11-10 12:04:15 +0000",
+                            "value": 2.80208334236374
+                        },
+                        {
+                            "period_start": "2026-11-10 12:04:15 +0000",
+                            "period_end": "2026-11-10 12:19:15 +0000",
+                            "value": 2.73521738432504
+                        },
+                        {
+                            "period_start": "2026-11-10 12:19:15 +0000",
+                            "period_end": "2026-11-10 12:34:15 +0000",
+                            "value": 2.50598949867728
+                        },
+                        {
+                            "period_start": "2026-11-10 12:34:15 +0000",
+                            "period_end": "2026-11-10 12:49:15 +0000",
+                            "value": 3.43622192344253
+                        },
+                        {
+                            "period_start": "2026-11-10 12:49:15 +0000",
+                            "period_end": "2026-11-10 13:04:15 +0000",
+                            "value": 1.59534134046303
+                        },
+                        {
+                            "period_start": "2026-11-10 13:04:15 +0000",
+                            "period_end": "2026-11-10 13:19:15 +0000",
+                            "value": 1.66316897506843
+                        },
+                        {
+                            "period_start": "2026-11-10 13:19:15 +0000",
+                            "period_end": "2026-11-10 13:34:15 +0000",
+                            "value": 2.55769214793394
+                        },
+                        {
+                            "period_start": "2026-11-10 13:34:15 +0000",
+                            "period_end": "2026-11-10 13:49:15 +0000",
+                            "value": 1.5174307644608
+                        },
+                        {
+                            "period_start": "2026-11-10 13:49:15 +0000",
+                            "period_end": "2026-11-10 14:04:15 +0000",
+                            "value": 1.33865680944074
+                        },
+                        {
+                            "period_start": "2026-11-10 14:04:15 +0000",
+                            "period_end": "2026-11-10 14:19:15 +0000",
+                            "value": 1.43306341654896
+                        },
+                        {
+                            "period_start": "2026-11-10 14:19:15 +0000",
+                            "period_end": "2026-11-10 14:34:15 +0000",
+                            "value": 1.05809425703892
+                        },
+                        {
+                            "period_start": "2026-11-10 14:34:15 +0000",
+                            "period_end": "2026-11-10 14:49:15 +0000",
+                            "value": 1.09852484826374
+                        },
+                        {
+                            "period_start": "2026-11-10 14:49:15 +0000",
+                            "period_end": "2026-11-10 15:04:15 +0000",
+                            "value": 1.09606094418948
+                        },
+                        {
+                            "period_start": "2026-11-10 15:04:15 +0000",
+                            "period_end": "2026-11-10 15:19:15 +0000",
+                            "value": 0.804262193267794
+                        },
+                        {
+                            "period_start": "2026-11-10 15:19:15 +0000",
+                            "period_end": "2026-11-10 15:34:15 +0000",
+                            "value": 0.713079289690534
+                        },
+                        {
+                            "period_start": "2026-11-10 15:34:15 +0000",
+                            "period_end": "2026-11-10 15:49:15 +0000",
+                            "value": 0.404809992123383
+                        },
+                        {
+                            "period_start": "2026-11-10 15:49:15 +0000",
+                            "period_end": "2026-11-10 16:04:15 +0000",
+                            "value": 0.38828800825166
+                        }
+                    ],
+                    "final_values": [
+                        {
+                            "period_start": "2026-11-09 16:19:15 +0000",
+                            "period_end": "2026-11-09 16:34:15 +0000",
+                            "value": 0.37402880265521
+                        },
+                        {
+                            "period_start": "2026-11-09 16:34:15 +0000",
+                            "period_end": "2026-11-09 16:49:15 +0000",
+                            "value": 0.200315581845402
+                        },
+                        {
+                            "period_start": "2026-11-09 16:49:15 +0000",
+                            "period_end": "2026-11-09 17:04:15 +0000",
+                            "value": 0.334735583505598
+                        },
+                        {
+                            "period_start": "2026-11-09 17:04:15 +0000",
+                            "period_end": "2026-11-09 17:19:15 +0000",
+                            "value": 0.29835732185968
+                        },
+                        {
+                            "period_start": "2026-11-09 17:19:15 +0000",
+                            "period_end": "2026-11-09 17:34:15 +0000",
+                            "value": 0.835864003537663
+                        },
+                        {
+                            "period_start": "2026-11-09 17:34:15 +0000",
+                            "period_end": "2026-11-09 17:49:15 +0000",
+                            "value": 0.732506448537325
+                        },
+                        {
+                            "period_start": "2026-11-09 17:49:15 +0000",
+                            "period_end": "2026-11-09 18:04:15 +0000",
+                            "value": 0.974359897515849
+                        },
+                        {
+                            "period_start": "2026-11-09 18:04:15 +0000",
+                            "period_end": "2026-11-09 18:19:15 +0000",
+                            "value": 0.62211221309573
+                        },
+                        {
+                            "period_start": "2026-11-09 18:19:15 +0000",
+                            "period_end": "2026-11-09 18:34:15 +0000",
+                            "value": 0.52511657694196
+                        },
+                        {
+                            "period_start": "2026-11-09 18:34:15 +0000",
+                            "period_end": "2026-11-09 18:49:15 +0000",
+                            "value": 0.468315269025575
+                        },
+                        {
+                            "period_start": "2026-11-09 18:49:15 +0000",
+                            "period_end": "2026-11-09 19:04:15 +0000",
+                            "value": 0.749007666082838
+                        },
+                        {
+                            "period_start": "2026-11-09 19:04:15 +0000",
+                            "period_end": "2026-11-09 19:19:15 +0000",
+                            "value": 0.609581148060744
+                        },
+                        {
+                            "period_start": "2026-11-09 19:19:15 +0000",
+                            "period_end": "2026-11-09 19:34:15 +0000",
+                            "value": 0.412546309705861
+                        },
+                        {
+                            "period_start": "2026-11-09 19:34:15 +0000",
+                            "period_end": "2026-11-09 19:49:15 +0000",
+                            "value": 0.448034227270743
+                        },
+                        {
+                            "period_start": "2026-11-09 19:49:15 +0000",
+                            "period_end": "2026-11-09 20:04:15 +0000",
+                            "value": 0.68429541851813
+                        },
+                        {
+                            "period_start": "2026-11-09 20:04:15 +0000",
+                            "period_end": "2026-11-09 20:19:15 +0000",
+                            "value": 0.364884080851411
+                        },
+                        {
+                            "period_start": "2026-11-09 20:19:15 +0000",
+                            "period_end": "2026-11-09 20:34:15 +0000",
+                            "value": 0.322268574882415
+                        },
+                        {
+                            "period_start": "2026-11-09 20:34:15 +0000",
+                            "period_end": "2026-11-09 20:49:15 +0000",
+                            "value": 0.140593595718225
+                        },
+                        {
+                            "period_start": "2026-11-09 20:49:15 +0000",
+                            "period_end": "2026-11-09 21:04:15 +0000",
+                            "value": 0.102541742258997
+                        },
+                        {
+                            "period_start": "2026-11-09 21:04:15 +0000",
+                            "period_end": "2026-11-09 21:19:15 +0000",
+                            "value": 0.0667318640641721
+                        },
+                        {
+                            "period_start": "2026-11-09 21:19:15 +0000",
+                            "period_end": "2026-11-09 21:34:15 +0000",
+                            "value": 0.00352161417275819
+                        },
+                        {
+                            "period_start": "2026-11-09 21:34:15 +0000",
+                            "period_end": "2026-11-09 21:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 21:49:15 +0000",
+                            "period_end": "2026-11-09 22:04:15 +0000",
+                            "value": 0.0116483016071735
+                        },
+                        {
+                            "period_start": "2026-11-09 22:04:15 +0000",
+                            "period_end": "2026-11-09 22:19:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 22:19:15 +0000",
+                            "period_end": "2026-11-09 22:34:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 22:34:15 +0000",
+                            "period_end": "2026-11-09 22:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 22:49:15 +0000",
+                            "period_end": "2026-11-09 23:04:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 23:04:15 +0000",
+                            "period_end": "2026-11-09 23:19:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 23:19:15 +0000",
+                            "period_end": "2026-11-09 23:34:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-09 23:34:15 +0000",
+                            "period_end": "2026-11-09 23:49:15 +0000",
+                            "value": 0.0268812689236556
+                        },
+                        {
+                            "period_start": "2026-11-09 23:49:15 +0000",
+                            "period_end": "2026-11-10 00:04:15 +0000",
+                            "value": 0.011262041551115
+                        },
+                        {
+                            "period_start": "2026-11-10 00:04:15 +0000",
+                            "period_end": "2026-11-10 00:19:15 +0000",
+                            "value": 0.0323713927297891
+                        },
+                        {
+                            "period_start": "2026-11-10 00:19:15 +0000",
+                            "period_end": "2026-11-10 00:34:15 +0000",
+                            "value": 0.0108831152416799
+                        },
+                        {
+                            "period_start": "2026-11-10 00:34:15 +0000",
+                            "period_end": "2026-11-10 00:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 00:49:15 +0000",
+                            "period_end": "2026-11-10 01:04:15 +0000",
+                            "value": 0.00656719559735419
+                        },
+                        {
+                            "period_start": "2026-11-10 01:04:15 +0000",
+                            "period_end": "2026-11-10 01:19:15 +0000",
+                            "value": 0.0504802625147751
+                        },
+                        {
+                            "period_start": "2026-11-10 01:19:15 +0000",
+                            "period_end": "2026-11-10 01:34:15 +0000",
+                            "value": 0.0488357156068694
+                        },
+                        {
+                            "period_start": "2026-11-10 01:34:15 +0000",
+                            "period_end": "2026-11-10 01:49:15 +0000",
+                            "value": 0.0325758560843525
+                        },
+                        {
+                            "period_start": "2026-11-10 01:49:15 +0000",
+                            "period_end": "2026-11-10 02:04:15 +0000",
+                            "value": 0.0029373187279609
+                        },
+                        {
+                            "period_start": "2026-11-10 02:04:15 +0000",
+                            "period_end": "2026-11-10 02:19:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 02:19:15 +0000",
+                            "period_end": "2026-11-10 02:34:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 02:34:15 +0000",
+                            "period_end": "2026-11-10 02:49:15 +0000",
+                            "value": 0.0163978295332451
+                        },
+                        {
+                            "period_start": "2026-11-10 02:49:15 +0000",
+                            "period_end": "2026-11-10 03:04:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 03:04:15 +0000",
+                            "period_end": "2026-11-10 03:19:15 +0000",
+                            "value": 0.0297929071655671
+                        },
+                        {
+                            "period_start": "2026-11-10 03:19:15 +0000",
+                            "period_end": "2026-11-10 03:34:15 +0000",
+                            "value": 0.0910993783713124
+                        },
+                        {
+                            "period_start": "2026-11-10 03:34:15 +0000",
+                            "period_end": "2026-11-10 03:49:15 +0000",
+                            "value": 0.0398067865373694
+                        },
+                        {
+                            "period_start": "2026-11-10 03:49:15 +0000",
+                            "period_end": "2026-11-10 04:04:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 04:04:15 +0000",
+                            "period_end": "2026-11-10 04:19:15 +0000",
+                            "value": 0.0832388919311042
+                        },
+                        {
+                            "period_start": "2026-11-10 04:19:15 +0000",
+                            "period_end": "2026-11-10 04:34:15 +0000",
+                            "value": 0.00362536782491329
+                        },
+                        {
+                            "period_start": "2026-11-10 04:34:15 +0000",
+                            "period_end": "2026-11-10 04:49:15 +0000",
+                            "value": 0.0
+                        },
+                        {
+                            "period_start": "2026-11-10 04:49:15 +0000",
+                            "period_end": "2026-11-10 05:04:15 +0000",
+                            "value": 0.0788976580990753
+                        },
+                        {
+                            "period_start": "2026-11-10 05:04:15 +0000",
+                            "period_end": "2026-11-10 05:19:15 +0000",
+                            "value": 0.066208246870052
+                        },
+                        {
+                            "period_start": "2026-11-10 05:19:15 +0000",
+                            "period_end": "2026-11-10 05:34:15 +0000",
+                            "value": 0.0950511557507707
+                        },
+                        {
+                            "period_start": "2026-11-10 05:34:15 +0000",
+                            "period_end": "2026-11-10 05:49:15 +0000",
+                            "value": 0.126226281484858
+                        },
+                        {
+                            "period_start": "2026-11-10 05:49:15 +0000",
+                            "period_end": "2026-11-10 06:04:15 +0000",
+                            "value": 0.612339009011183
+                        },
+                        {
+                            "period_start": "2026-11-10 06:04:15 +0000",
+                            "period_end": "2026-11-10 06:19:15 +0000",
+                            "value": 0.540726174742981
+                        },
+                        {
+                            "period_start": "2026-11-10 06:19:15 +0000",
+                            "period_end": "2026-11-10 06:34:15 +0000",
+                            "value": 0.399412570479729
+                        },
+                        {
+                            "period_start": "2026-11-10 06:34:15 +0000",
+                            "period_end": "2026-11-10 06:49:15 +0000",
+                            "value": 0.549555241535173
+                        },
+                        {
+                            "period_start": "2026-11-10 06:49:15 +0000",
+                            "period_end": "2026-11-10 07:04:15 +0000",
+                            "value": 0.687931096750492
+                        },
+                        {
+                            "period_start": "2026-11-10 07:04:15 +0000",
+                            "period_end": "2026-11-10 07:19:15 +0000",
+                            "value": 1.31542772662785
+                        },
+                        {
+                            "period_start": "2026-11-10 07:19:15 +0000",
+                            "period_end": "2026-11-10 07:34:15 +0000",
+                            "value": 1.09459120871994
+                        },
+                        {
+                            "period_start": "2026-11-10 07:34:15 +0000",
+                            "period_end": "2026-11-10 07:49:15 +0000",
+                            "value": 0.964509871550554
+                        },
+                        {
+                            "period_start": "2026-11-10 07:49:15 +0000",
+                            "period_end": "2026-11-10 08:04:15 +0000",
+                            "value": 0.727002613836834
+                        },
+                        {
+                            "period_start": "2026-11-10 08:04:15 +0000",
+                            "period_end": "2026-11-10 08:19:15 +0000",
+                            "value": 0.756151370477641
+                        },
+                        {
+                            "period_start": "2026-11-10 08:19:15 +0000",
+                            "period_end": "2026-11-10 08:34:15 +0000",
+                            "value": 1.51653056011978
+                        },
+                        {
+                            "period_start": "2026-11-10 08:34:15 +0000",
+                            "period_end": "2026-11-10 08:49:15 +0000",
+                            "value": 0.94313004705784
+                        },
+                        {
+                            "period_start": "2026-11-10 08:49:15 +0000",
+                            "period_end": "2026-11-10 09:04:15 +0000",
+                            "value": 1.18618881990047
+                        },
+                        {
+                            "period_start": "2026-11-10 09:04:15 +0000",
+                            "period_end": "2026-11-10 09:19:15 +0000",
+                            "value": 0.802782204818168
+                        },
+                        {
+                            "period_start": "2026-11-10 09:19:15 +0000",
+                            "period_end": "2026-11-10 09:34:15 +0000",
+                            "value": 1.30768096575363
+                        },
+                        {
+                            "period_start": "2026-11-10 09:34:15 +0000",
+                            "period_end": "2026-11-10 09:49:15 +0000",
+                            "value": 1.29279937149809
+                        },
+                        {
+                            "period_start": "2026-11-10 09:49:15 +0000",
+                            "period_end": "2026-11-10 10:04:15 +0000",
+                            "value": 2.71646784509546
+                        },
+                        {
+                            "period_start": "2026-11-10 10:04:15 +0000",
+                            "period_end": "2026-11-10 10:19:15 +0000",
+                            "value": 2.90372020092735
+                        },
+                        {
+                            "period_start": "2026-11-10 10:19:15 +0000",
+                            "period_end": "2026-11-10 10:34:15 +0000",
+                            "value": 2.73992517376835
+                        },
+                        {
+                            "period_start": "2026-11-10 10:34:15 +0000",
+                            "period_end": "2026-11-10 10:49:15 +0000",
+                            "value": 2.53797683714713
+                        },
+                        {
+                            "period_start": "2026-11-10 10:49:15 +0000",
+                            "period_end": "2026-11-10 11:04:15 +0000",
+                            "value": 2.64256512222909
+                        },
+                        {
+                            "period_start": "2026-11-10 11:04:15 +0000",
+                            "period_end": "2026-11-10 11:19:15 +0000",
+                            "value": 2.77565017725346
+                        },
+                        {
+                            "period_start": "2026-11-10 11:19:15 +0000",
+                            "period_end": "2026-11-10 11:34:15 +0000",
+                            "value": 2.92933173800818
+                        },
+                        {
+                            "period_start": "2026-11-10 11:34:15 +0000",
+                            "period_end": "2026-11-10 11:49:15 +0000",
+                            "value": 3.03556054675677
+                        },
+                        {
+                            "period_start": "2026-11-10 11:49:15 +0000",
+                            "period_end": "2026-11-10 12:04:15 +0000",
+                            "value": 2.80208334236374
+                        },
+                        {
+                            "period_start": "2026-11-10 12:04:15 +0000",
+                            "period_end": "2026-11-10 12:19:15 +0000",
+                            "value": 2.73521738432504
+                        },
+                        {
+                            "period_start": "2026-11-10 12:19:15 +0000",
+                            "period_end": "2026-11-10 12:34:15 +0000",
+                            "value": 2.50598949867728
+                        },
+                        {
+                            "period_start": "2026-11-10 12:34:15 +0000",
+                            "period_end": "2026-11-10 12:49:15 +0000",
+                            "value": 3.43622192344253
+                        },
+                        {
+                            "period_start": "2026-11-10 12:49:15 +0000",
+                            "period_end": "2026-11-10 13:04:15 +0000",
+                            "value": 1.59534134046303
+                        },
+                        {
+                            "period_start": "2026-11-10 13:04:15 +0000",
+                            "period_end": "2026-11-10 13:19:15 +0000",
+                            "value": 1.66316897506843
+                        },
+                        {
+                            "period_start": "2026-11-10 13:19:15 +0000",
+                            "period_end": "2026-11-10 13:34:15 +0000",
+                            "value": 2.55769214793394
+                        },
+                        {
+                            "period_start": "2026-11-10 13:34:15 +0000",
+                            "period_end": "2026-11-10 13:49:15 +0000",
+                            "value": 1.5174307644608
+                        },
+                        {
+                            "period_start": "2026-11-10 13:49:15 +0000",
+                            "period_end": "2026-11-10 14:04:15 +0000",
+                            "value": 1.33865680944074
+                        },
+                        {
+                            "period_start": "2026-11-10 14:04:15 +0000",
+                            "period_end": "2026-11-10 14:19:15 +0000",
+                            "value": 1.43306341654896
+                        },
+                        {
+                            "period_start": "2026-11-10 14:19:15 +0000",
+                            "period_end": "2026-11-10 14:34:15 +0000",
+                            "value": 1.05809425703892
+                        },
+                        {
+                            "period_start": "2026-11-10 14:34:15 +0000",
+                            "period_end": "2026-11-10 14:49:15 +0000",
+                            "value": 1.09852484826374
+                        },
+                        {
+                            "period_start": "2026-11-10 14:49:15 +0000",
+                            "period_end": "2026-11-10 15:04:15 +0000",
+                            "value": 1.09606094418948
+                        },
+                        {
+                            "period_start": "2026-11-10 15:04:15 +0000",
+                            "period_end": "2026-11-10 15:19:15 +0000",
+                            "value": 0.804262193267794
+                        },
+                        {
+                            "period_start": "2026-11-10 15:19:15 +0000",
+                            "period_end": "2026-11-10 15:34:15 +0000",
+                            "value": 0.713079289690534
+                        },
+                        {
+                            "period_start": "2026-11-10 15:34:15 +0000",
+                            "period_end": "2026-11-10 15:49:15 +0000",
+                            "value": 0.404809992123383
+                        },
+                        {
+                            "period_start": "2026-11-10 15:49:15 +0000",
+                            "period_end": "2026-11-10 16:04:15 +0000",
+                            "value": 0.38828800825166
+                        }
+                    ],
+                    "measurement_unit": "kW",
+                    "aggregation_method": null,
+                    "generated": false
                 }
             }
         }
@@ -3490,8 +5669,8 @@
                     "value": 0.0
                 }
             ],
-            "measurement_unit": "kWh",
-            "aggregation_method": "sum",
+            "measurement_unit": "kW",
+            "aggregation_method": "average",
             "generated": false
         },
         "non_shiftable_load": {
@@ -3499,11 +5678,11 @@
                 {
                     "period_start": "2026-11-09 16:19:15 +0000",
                     "period_end": "2026-11-09 16:19:30 +0000",
-                    "value": 0.00874000000025
+                    "value": 2.0976
                 }
             ],
-            "measurement_unit": "kWh",
-            "aggregation_method": "sum",
+            "measurement_unit": "kW",
+            "aggregation_method": "average",
             "generated": false
         }
     },
@@ -3516,8 +5695,19 @@
                     "value": 0.01022000000025
                 }
             ],
-            "generated": false,
-            "measurement_unit": "kWh"
+            "measurement_unit": "kWh",
+            "generated": false
+        },
+        "power_in_total": {
+            "values": [
+                {
+                    "period_start": "2026-11-09 16:19:15 +0000",
+                    "period_end": "2026-11-09 16:19:30 +0000",
+                    "value": 2.45280000006
+                }
+            ],
+            "measurement_unit": "kW",
+            "generated": false
         },
         "energy_out_total": {
             "values": [
@@ -3527,8 +5717,19 @@
                     "value": 0.0
                 }
             ],
-            "generated": false,
-            "measurement_unit": "kWh"
+            "measurement_unit": "kWh",
+            "generated": false
+        },
+        "power_out_total": {
+            "values": [
+                {
+                    "period_start": "2026-11-09 16:19:15 +0000",
+                    "period_end": "2026-11-09 16:19:30 +0000",
+                    "value": 0.0
+                }
+            ],
+            "measurement_unit": "kW",
+            "generated": false
         }
     }
 }
