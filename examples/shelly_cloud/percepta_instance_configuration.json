@@ -1,0 +1,40 @@
+{
+  "timezone": "UTC",
+  "frequency": {
+    "value": 60,
+    "unit": "seconds"
+  },
+  "grace_period": {
+    "value": 15,
+    "unit": "seconds"
+  },
+  "data_issue_handling_approaches": ["missing_data", "frequency_harmonisation", "derived_sum"],
+  "integrated_logic": {
+    "combination_logic": "app.extension.integrated_logic.combination_logic.energaize_combination_logic.EnergAIzeCombinationLogic",
+    "data_derivation_logic": "app.extension.integrated_logic.data_derivation_logic.energaize_data_derivation_logic.EnergAIzeDataDerivationLogic"
+  },
+  "schema_storage": {
+    "connection_configuration": {
+      "schema_storage_type_id": "json",
+      "connection_info": {
+        "file_path": "environment_files/environments_shelly_cloud.json"
+      }
+    }
+  },
+  "external_systems": {
+    "telemetry_systems": {
+      "shelly_cloud": {
+        "path": "app.extension.telemetry_systems.shelly_cloud.shelly_cloud_telemetry_launcher.ShellyCloudTelemetryLauncher",
+        "connection_configuration": {
+          "protocol_id": "AsyncHTTP",
+          "connection_info": {
+            "connection": {
+              "url": "https://shelly-example.shelly.cloud"
+            },
+            "offset_seconds": 0
+          }
+        }
+      }
+    }
+  }
+}
