@@ -77,7 +77,8 @@ class ShellyCloudInputHandler(InputHandlerBase):
             try:
                 rows = await self._gate.get_status(self._connector, self._key, batch)
             except aiohttp.ClientResponseError as error:
-                self._logger.warning(f"Shelly Cloud status unavailable (HTTP {error.status})")
+                hint = " Check the server URI and full key including its prefix." if error.status == 401 else ""
+                self._logger.warning(f"Shelly Cloud status unavailable (HTTP {error.status}).{hint}")
                 break
             except (aiohttp.ClientError, TimeoutError, ValueError, OSError):
                 self._logger.warning("Shelly Cloud status request failed")

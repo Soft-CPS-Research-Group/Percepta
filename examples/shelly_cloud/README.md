@@ -20,7 +20,9 @@ docker run --rm -it --read-only --tmpfs /tmp percepta:shelly-cloud-local \
 ```
 
 Introduzir o Server URI da conta, os Device IDs hexadecimais separados por espaços
-(até dez) e a chave no pedido oculto. A [chave da conta](https://shelly-api-docs.shelly.cloud/cloud-control-api/)
+(até dez) e a chave inteira no pedido oculto. Incluir o prefixo, mesmo quando
+só a parte final parece hexadecimal. Se ocorrer HTTP 401, confirmar que o
+servidor e a chave pertencem à mesma residência. A [chave da conta](https://shelly-api-docs.shelly.cloud/cloud-control-api/)
 também permite controlo. Guardá-la fora do Git e dos logs. O ensaio usa a chave
 em memória e faz duas consultas separadas por um minuto. O resultado indica as
 diferenças em Wh por canal, pela ordem dos IDs únicos. Um resultado por dispositivo
@@ -53,9 +55,12 @@ pinças e as unidades antes de integrar. O ensaio não inicia filas ou armazenam
   entre inícios de pedidos, mesmo com threads distintas. Processos ou contentores
   separados precisam de coordenação externa. `offset_seconds` permite desfasar o arranque da consulta
   dentro do minuto. Reservar tempo no `grace_period` para o desfasamento e a resposta.
-- A data indica o fim do minuto de recolha. O adaptador verifica `unixtime`
-  quando disponível. Sem esse campo não consegue distinguir uma resposta em cache
-  de um contador constante. Uma falha, reinício ou descida do contador exige
+- A data indica o fim do minuto de recolha. O adaptador verifica a hora UTC
+  `_updated` do estado na Cloud. Usa `unixtime` quando falta `_updated`, pois
+  o relógio do aparelho pode ficar parado mesmo com o contador a avançar.
+  Sem ambos os campos não distingue uma resposta em cache de um contador
+  constante. O ensaio assinala respostas repetidas. Uma consulta por minuto
+  não garante uma atualização por minuto. Uma falha, reinício ou descida do contador exige
   nova referência. Não se distribui o acumulado da falha pelo minuto seguinte.
 
 ## Testes locais com dados fictícios

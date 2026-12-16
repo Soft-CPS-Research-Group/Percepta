@@ -1,5 +1,6 @@
 """Convert Gen1 EM/3EM cumulative meters into interval energy."""
 import re
+from datetime import datetime, timezone
 from threading import Lock
 
 from app.core.data_ingestion.telemetry_adapter_base import TelemetryAdapterBase
@@ -40,6 +41,18 @@ class ShellyCloudTelemetryAdapter(TelemetryAdapterBase):
         self._prepare_unit_conversion(self._entities, source_mapping_rules)
 
     @staticmethod
+    def status_clock(status):
+        # Gen1 unixtime may stay frozen for hours while the Cloud updates the
+        # counters. A malformed Cloud timestamp must not bypass freshness checks.
+        if "_updated" not in status:
+            return status.get("unixtime")
+        try:
+            updated = datetime.strptime(status["_updated"], "%Y-%m-%d %H:%M:%S")
+        except (ValueError, TypeError):
+            return float("nan")
+        return updated.replace(tzinfo=timezone.utc).timestamp()
+
+    @staticmethod
     def _counter(status, channel, field):
         meters = status.get("emeters")
         if not isinstance(meters, list) or channel >= len(meters):
@@ -67,7 +80,7 @@ class ShellyCloudTelemetryAdapter(TelemetryAdapterBase):
                 status = message["devices"].get(device)
                 if not isinstance(status, dict):
                     continue
-                clock = status.get("unixtime")
+                clock = self.status_clock(status)
                 if clock is not None and (type(clock) not in (float, int)
                                           or not end - self._frequency <= clock <= end + self._frequency):
                     continue

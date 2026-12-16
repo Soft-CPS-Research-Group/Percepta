@@ -23,6 +23,6 @@ class ShellyCloudEndpointBuilder(EndpointBuilderBase):
         devices = list(ids)
         return [
             {"ids": devices[i:i + cls.BATCH_SIZE], "select": ["status"],
-             "pick": {"status": ["emeters", "unixtime"]}}
+             "pick": {"status": ["emeters", "_updated", "unixtime"]}}
             for i in range(0, len(devices), cls.BATCH_SIZE)
         ]

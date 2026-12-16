@@ -64,7 +64,8 @@ def response(payload):
 
 
 def test_native_ingestion(monkeypatch):
-    monkeypatch.setenv("SHELLY_CLOUD_AUTH_KEY", "dummy")
+    key = "test-prefix-" + "0" * 80
+    monkeypatch.setenv("SHELLY_CLOUD_AUTH_KEY", key)
     config = InstanceConfiguration(str(ROOT / "examples/shelly_cloud/percepta_instance_configuration.json"))
     environments = {name: example(name) for name in ("example-em", "example-3em")}
     EnvironmentsConfiguration(environments, config.telemetry_systems, (), ())
@@ -92,8 +93,8 @@ def test_native_ingestion(monkeypatch):
                 assert post.await_count == 2
                 post.assert_awaited_with("POST", "/v2/devices/api/get",
                     json={"ids": ["aabbcc", "ddeeff"], "select": ["status"],
-                          "pick": {"status": ["emeters", "unixtime"]}},
-                    params={"auth_key": "dummy"}, allow_redirects=False, timeout=5)
+                          "pick": {"status": ["emeters", "_updated", "unixtime"]}},
+                    params={"auth_key": key}, allow_redirects=False, timeout=5)
                 send.assert_awaited_once()
                 message = send.await_args.args[0]
                 assert set(message) == {"grid"}
@@ -159,6 +160,29 @@ def test_cached_status_and_missing_device():
     assert energy(adapt(sample(6, 81))) == pytest.approx(0.001)
 
 
+def test_cloud_updated_takes_precedence_over_frozen_gen1_clock():
+    adapt = adapter(example()).adapt
+
+    def reading(i, total, age=12):
+        updated = datetime.fromtimestamp(START + i * 60 - age, timezone.utc)
+        return sample(i, total, _updated=updated.strftime("%Y-%m-%d %H:%M:%S"),
+                      unixtime=START - 6 * 3600)
+
+    assert not adapt(reading(0, 100))
+    assert energy(adapt(reading(1, 101))) == pytest.approx(0.001)
+    assert not adapt(reading(2, 101, age=72))
+    assert not adapt(reading(3, 104))
+    assert energy(adapt(reading(4, 105))) == pytest.approx(0.001)
+
+
+@pytest.mark.parametrize("invalid", [None, 42, "not a timestamp", "2020-01-01 01:00:00"])
+def test_invalid_or_stale_cloud_time_cannot_revive_cached_counters(invalid):
+    adapt = adapter(example()).adapt
+    assert not adapt(sample(0, 100, unixtime=START))
+    assert not adapt(sample(1, 105, unixtime=START + 60, _updated=invalid))
+    assert not adapt(sample(2, 110, unixtime=START + 120))
+
+
 def test_batches():
     env = example()
     rules = {str(i): {"fetch_key": f"{i:06x}"} for i in range(21)}
@@ -192,7 +216,8 @@ def test_reject_unsafe_connection(monkeypatch, url, key):
                                     {"frequency_seconds": 60}, AsyncMock(), Mock()))
 
 
-@pytest.mark.parametrize("error", [aiohttp.ClientResponseError(None, (), status=429, message="secret"),
+@pytest.mark.parametrize("error", [aiohttp.ClientResponseError(None, (), status=401, message="secret"),
+                                   aiohttp.ClientResponseError(None, (), status=429, message="secret"),
                                    TimeoutError("secret"), ValueError("secret")])
 def test_error_no_leaks_or_retries(error):
     callback, logger = AsyncMock(), Mock()
@@ -205,6 +230,8 @@ def test_error_no_leaks_or_retries(error):
     assert callback.await_args.args[0]["devices"] == {}
     logger.warning.assert_called_once()
     assert "secret" not in repr(logger.mock_calls)
+    if getattr(error, "status", None) == 401:
+        assert "prefix" in logger.warning.call_args.args[0]
 
 
 def test_probe(capsys):
@@ -220,6 +247,21 @@ def test_probe(capsys):
         assert "emeters.0.total: 5 Wh" in out
         assert "dummy" not in out
         assert "aabbcc" not in out
+
+
+def test_probe_distinguishes_cached_status_from_authentication_failure(capsys):
+    status = {"_updated": datetime.fromtimestamp(START, timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+              "unixtime": START - 7200, "emeters": [{"total": 123}]}
+    rows = [{"id": "aabbcc", "online": 1, "status": status}]
+    with (patch.object(cloud.AsyncHTTPConnector, "request", side_effect=[response(rows), response(rows)]),
+          patch.object(cloud, "time", wraps=cloud.time) as clock,
+          patch.object(asyncio, "sleep", new_callable=AsyncMock)):
+        clock.time.side_effect = [START] * 3 + [START + 60] * 3
+        assert not asyncio.run(probe("https://x.shelly.cloud", ["aabbcc"], "dummy"))
+    out = capsys.readouterr().out
+    assert "same Cloud snapshot" in out
+    assert "dummy" not in out
+    assert " Wh" not in out
 
 
 def test_shared_gate_limits_concurrent_environments():

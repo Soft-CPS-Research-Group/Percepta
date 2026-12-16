@@ -28,8 +28,25 @@ async def probe(server, ids, key):
                                 "shelly_accumulation": "lifetime"}
     adapter = ShellyCloudTelemetryAdapter("probe", {"entities": entities}, mapping, logger, "UTC", 60)
     received = set()
+    clocks = {}
 
     async def collect(snapshot):
+        for index, device in enumerate(batches[0]["ids"], 1):
+            status = snapshot["devices"].get(device)
+            if not status:
+                continue
+            clock = adapter.status_clock(status)
+            if type(clock) not in (int, float) or not 0 < clock < 1e11:
+                print(f"Meter {index}: no usable Cloud timestamp")
+                continue
+            age = int(snapshot["slot"].timestamp() - clock)
+            previous = clocks.get(device)
+            if previous is not None and clock == previous:
+                print(f"Meter {index}: same Cloud snapshot, no new interval")
+            elif previous is not None and clock > previous:
+                print(f"Meter {index}: Cloud updates {clock - previous:g} s apart")
+            print(f"Meter {index}: Cloud timestamp {age:+d} s before polling slot")
+            clocks[device] = clock
         for meter, message in adapter.adapt(snapshot).items():
             for tag, reading in message["parameters"].items():
                 print(f"{meter}, {mapping[tag]['match_key']}: {reading['values'][0]['value']:.6g} Wh")
@@ -62,7 +79,7 @@ def main():
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", getpass.GetPassWarning)
-            key = getpass.getpass("Authorization key (hidden): ").strip()
+            key = getpass.getpass("Full authorization key, including any prefix (hidden): ").strip()
         if not asyncio.run(probe(server, ids, key)):
             raise SystemExit("Incomplete Cloud response.")
     except (ValueError, getpass.GetPassWarning, EOFError, KeyboardInterrupt):
