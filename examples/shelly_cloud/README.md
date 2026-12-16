@@ -68,3 +68,22 @@ pinças e as unidades antes de integrar. O ensaio não inicia filas ou armazenam
 ```bash
 python -B -m pytest -q -p no:cacheprovider tests/test_shelly_cloud.py
 ```
+
+## Distribuição por minuto para uma instalação privada
+
+Para um único Shelly EM com rede e solar, sem partilha REC, modelos ou atuadores,
+o Runtime pode selecionar `app.extension.telemetry_systems.shelly_cloud.collection.ShellyCollectionLauncher`
+como `application_launcher.path` e definir `distribute_intervals` como `true`
+em `connection_configuration.connection_info` do conector. Usar ambos em conjunto.
+
+O conector consulta o estado uma vez por minuto. Entre duas atualizações distintas
+reparte a variação do contador pelos segundos de cada minuto UTC. Guarda a fração
+final em memória até o minuto fechar e publica os minutos completos pela ordem da
+medição. O primeiro minuto incompleto depois de um arranque é omitido. A energia
+distribuída e as potências que dela dependem têm `generated: true`. Um par exato
+de leituras nas duas fronteiras de um minuto conserva `generated: false`.
+
+Uma resposta repetida não gera um zero. Sem hora válida ou sem nova leitura não
+se fecha o minuto. Atrasos até 24 horas são recuperáveis durante a execução.
+Falhas mais longas, canais inválidos ou contadores que recuam exigem uma nova
+referência. Não se recuperam automaticamente leituras anteriores ao arranque.

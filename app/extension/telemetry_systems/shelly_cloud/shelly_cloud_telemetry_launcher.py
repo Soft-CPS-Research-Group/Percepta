@@ -4,6 +4,7 @@ import os
 from app.core.data_ingestion.telemetry_system_launcher_base import (
     TelemetrySystemComponents, TelemetrySystemLauncherBase,
 )
+from .intervals import MinuteAdapter
 from .shelly_cloud_endpoint_builder import ShellyCloudEndpointBuilder
 from .shelly_cloud_input_handler import RequestGate, ShellyCloudInputHandler
 from .shelly_cloud_telemetry_adapter import ShellyCloudTelemetryAdapter
@@ -32,7 +33,8 @@ class ShellyCloudTelemetryLauncher(TelemetrySystemLauncherBase):
             environment_specs, source_mapping, logger, tz
         )
         batches = await builder.build_endpoints()
-        adapter = ShellyCloudTelemetryAdapter(
+        adapter_type = MinuteAdapter if info.get("distribute_intervals") is True else ShellyCloudTelemetryAdapter
+        adapter = adapter_type(
             environment_name, environment_specs, source_mapping, logger, tz, int(frequency)
         )
         handler = ShellyCloudInputHandler(

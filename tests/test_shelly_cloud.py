@@ -358,3 +358,79 @@ def test_energaize_processing(name, phases, pv_online):
         assert quantity["measurement_unit"] == "kW"
         assert quantity["values"][0]["value"] == pytest.approx(expected)
         assert quantity["generated"] is False
+
+
+def cloud_meter():
+    from app.extension.telemetry_systems.shelly_cloud.intervals import MinuteAdapter
+    env = example()
+    mapping(env)["pv_energy_out_total"].update(fetch_key="aabbcc", match_key="emeters.1.total")
+    return env, MinuteAdapter("office", env, mapping(env), Mock(), "Europe/Lisbon", 60)
+
+
+def tick(seconds, total, age=0):
+    return sample((seconds + age) // 60, total, unixtime=START + seconds, emeters=[
+        {"total": total, "total_returned": 20}, {"total": 42}])
+
+
+def test_partial_minutes_and_cache():
+    _, m = cloud_meter()
+    assert not m.adapt(tick(48, 20))
+    assert not m.adapt(tick(48, 20, age=100))
+    assert not m.adapt({"slot": sample(2, 0)["slot"], "devices": {}})
+    first = m.adapt(tick(367, 26.1))
+    vals = first["grid"]["parameters"]["grid_energy_in_total"]["values"]
+    assert len(vals) == 5 and all(v["generated"] for v in vals)
+    assert sum(v["value"] for v in vals) == pytest.approx(0.0061 * 300 / 319)
+    assert not m.adapt(tick(200, 30))
+    second = m.adapt(tick(480, 27.1))
+    vals2 = second["grid"]["parameters"]["grid_energy_in_total"]["values"]
+    assert len(vals2) == 2 and all(v["generated"] for v in vals2)
+    assert sum(v["value"] for v in vals + vals2) == pytest.approx(0.0071 - 0.0061 * 12 / 319)
+    assert not m.adapt(tick(480, 27.1))
+    assert not m.adapt(tick(540, 2)).get("grid", {}).get("parameters", {}).get("grid_energy_in_total")
+    result = m.adapt(tick(600, 4))
+    assert energy(result) == pytest.approx(0.002)
+    assert not result["grid"]["parameters"]["grid_energy_in_total"]["values"][0]["generated"]
+
+
+def test_reconstructed_minutes_end_to_end():
+    from app.extension.telemetry_systems.shelly_cloud.collection import MinuteProcessing
+    env, m = cloud_meter()
+    config = InstanceConfiguration(str(ROOT / "examples/shelly_cloud/percepta_instance_configuration.json"))
+    settings = {"frequency_seconds": 60, "timezone": "Europe/Lisbon", "grace_period_seconds": 5}
+
+    def logic(key):
+        return load_class(config.integrated_logic[key], key, "test")(env, settings, Mock())
+
+    out = LogOutputHandler(Mock())
+    out.send = AsyncMock()
+    service = MinuteProcessing(
+        DataIssueHandlingApproachesLauncher(Mock()).build_approaches(
+            ["missing_data", "duplicated_data", "out_of_order_data", "frequency_harmonisation", "derived_sum"],
+            env, 60, Mock()),
+        logic("combination_logic"), logic("data_derivation_logic"), out, settings, Mock())
+    assert not m.adapt(tick(0, 5))
+    data = m.adapt(tick(300, 10))
+    async def consume():
+        for rows in [data, data, m.adapt(tick(360, 12))]:
+            await service.receive_message({"payload": json.dumps(rows)})
+    asyncio.run(consume())
+    assert out.send.await_count == 6
+    for i, call in enumerate(out.send.await_args_list):
+        msg = call.args[0]
+        values = msg["entities"]["grid"]["parameters"]
+        assert values["grid_energy_in_total"]["generated"] is (i < 5)
+        assert values["grid_power_in_total"]["generated"] is (i < 5)
+        assert values["grid_power_in_total"]["final_values"][0]["value"] == pytest.approx(0.06 if i<5 else 0.12)
+        for key in ("non_shiftable_load", "solar_generation"):
+            assert msg["derived_data"][key]["generated"] is (i < 5)
+        end = datetime.strptime(msg["period_end"], "%Y-%m-%d %H:%M:%S %z")
+        assert end.timestamp() == START + 60 * (i + 1)
+
+
+def test_missing_clock_and_long_gap():
+    _, m = cloud_meter()
+    assert not m.adapt(tick(0, 0))
+    assert not m.adapt(sample(1, 200))
+    assert not m.adapt(tick(86460, 2000))
+    assert energy(m.adapt(tick(86520, 2005))) == pytest.approx(.005)
