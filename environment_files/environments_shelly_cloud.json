@@ -1,0 +1,234 @@
+{
+  "example-em": {
+    "entities": {
+      "grid": {
+        "entity_type_id": "grid_meter",
+        "parameters": {
+          "grid_energy_in_total": {
+            "parameter_type_id": "energy_in_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_in_total": {
+            "parameter_type_id": "power_in_total",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_in_total"]
+          },
+          "grid_energy_out_total": {
+            "parameter_type_id": "energy_out_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_out_total": {
+            "parameter_type_id": "power_out_total",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_out_total"]
+          }
+        }
+      },
+      "pv": {
+        "entity_type_id": "pv_panel",
+        "parameters": {
+          "pv_energy_out_total": {
+            "parameter_type_id": "energy_out_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "pv_power_out_total": {
+            "parameter_type_id": "power_out_total",
+            "measurement_unit": "kW",
+            "derived_from": ["pv_energy_out_total"]
+          }
+        }
+      }
+    },
+    "telemetry_systems": {
+      "shelly_cloud": {
+        "source_mapping": {
+          "grid_energy_in_total": {
+            "fetch_key": "aabbcc",
+            "match_key": "emeters.0.total",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "grid_energy_out_total": {
+            "fetch_key": "aabbcc",
+            "match_key": "emeters.0.total_returned",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "pv_energy_out_total": {
+            "fetch_key": "ddeeff",
+            "match_key": "emeters.0.total",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          }
+        }
+      }
+    }
+  },
+  "example-3em": {
+    "entities": {
+      "grid": {
+        "entity_type_id": "grid_meter",
+        "parameters": {
+          "grid_energy_in_l1": {
+            "parameter_type_id": "energy_in_l1",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_in_l1": {
+            "parameter_type_id": "power_in_l1",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_in_l1"]
+          },
+          "grid_energy_in_l2": {
+            "parameter_type_id": "energy_in_l2",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_in_l2": {
+            "parameter_type_id": "power_in_l2",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_in_l2"]
+          },
+          "grid_energy_in_l3": {
+            "parameter_type_id": "energy_in_l3",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_in_l3": {
+            "parameter_type_id": "power_in_l3",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_in_l3"]
+          },
+          "grid_energy_in_total": {
+            "parameter_type_id": "energy_in_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "derived_from": ["grid_energy_in_l1","grid_energy_in_l2","grid_energy_in_l3"]
+          },
+          "grid_power_in_total": {
+            "parameter_type_id": "power_in_total",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_in_l1","grid_energy_in_l2","grid_energy_in_l3"]
+          },
+          "grid_energy_out_l1": {
+            "parameter_type_id": "energy_out_l1",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_out_l1": {
+            "parameter_type_id": "power_out_l1",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_out_l1"]
+          },
+          "grid_energy_out_l2": {
+            "parameter_type_id": "energy_out_l2",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_out_l2": {
+            "parameter_type_id": "power_out_l2",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_out_l2"]
+          },
+          "grid_energy_out_l3": {
+            "parameter_type_id": "energy_out_l3",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "grid_power_out_l3": {
+            "parameter_type_id": "power_out_l3",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_out_l3"]
+          },
+          "grid_energy_out_total": {
+            "parameter_type_id": "energy_out_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "derived_from": ["grid_energy_out_l1","grid_energy_out_l2","grid_energy_out_l3"]
+          },
+          "grid_power_out_total": {
+            "parameter_type_id": "power_out_total",
+            "measurement_unit": "kW",
+            "derived_from": ["grid_energy_out_l1","grid_energy_out_l2","grid_energy_out_l3"]
+          }
+        }
+      },
+      "pv": {
+        "entity_type_id": "pv_panel",
+        "parameters": {
+          "pv_energy_out_total": {
+            "parameter_type_id": "energy_out_total",
+            "measurement_unit": "kWh",
+            "temporal_behavior": {"cumulative":true,"periodicity":{"value":1,"unit":"min"},"aggregation_operation":"sum","frequency_harmonisation":{"fill_operation":null}},
+            "necessary": true
+          },
+          "pv_power_out_total": {
+            "parameter_type_id": "power_out_total",
+            "measurement_unit": "kW",
+            "derived_from": ["pv_energy_out_total"]
+          }
+        }
+      }
+    },
+    "telemetry_systems": {
+      "shelly_cloud": {
+        "source_mapping": {
+          "grid_energy_in_l1": {
+            "fetch_key": "aabbccddee01",
+            "match_key": "emeters.0.total",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "grid_energy_in_l2": {
+            "fetch_key": "aabbccddee01",
+            "match_key": "emeters.1.total",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "grid_energy_in_l3": {
+            "fetch_key": "aabbccddee01",
+            "match_key": "emeters.2.total",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "grid_energy_out_l1": {
+            "fetch_key": "aabbccddee01",
+            "match_key": "emeters.0.total_returned",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "grid_energy_out_l2": {
+            "fetch_key": "aabbccddee01",
+            "match_key": "emeters.1.total_returned",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "grid_energy_out_l3": {
+            "fetch_key": "aabbccddee01",
+            "match_key": "emeters.2.total_returned",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          },
+          "pv_energy_out_total": {
+            "fetch_key": "ddee01",
+            "match_key": "emeters.0.total",
+            "source_measurement_unit": "Wh",
+            "shelly_accumulation": "lifetime"
+          }
+        }
+      }
+    }
+  }
+}
