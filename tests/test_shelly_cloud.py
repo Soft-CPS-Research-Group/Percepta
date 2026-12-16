@@ -1,6 +1,9 @@
 """Offline contract tests. No access to Shelly, brokers or physical devices."""
 import asyncio
 import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, Mock, patch
@@ -12,7 +15,12 @@ from app.core.data_ingestion.data_ingestion_launcher import DataIngestionLaunche
 from app.core.data_processing.data_issue_handling.derived_sum_approach import DerivedSumApproach
 from app.core.data_processing.data_issue_handling.frequency_harmonisation_approach import FrequencyHarmonisationApproach
 from app.extension.telemetry_systems.shelly_cloud.probe import probe
+from app.core.data_processing.data_issue_handling.data_issue_handling_approaches_launcher import (
+    DataIssueHandlingApproachesLauncher,
+)
+from app.core.data_processing.data_processing_service import DataProcessingService
 from app.core.output_handlers.log_output_handler import LogOutputHandler
+from app.core.utils.class_loader import load_class
 from app.core.utils.environments_configuration import EnvironmentsConfiguration
 from app.core.utils.instance_configuration import InstanceConfiguration
 from app.extension.telemetry_systems.shelly_cloud import shelly_cloud_input_handler as cloud
@@ -215,19 +223,23 @@ def test_probe(capsys):
 
 
 def test_shared_gate_limits_concurrent_environments():
-    async def run():
-        gate = cloud.RequestGate()
-        first = AsyncMock()
-        second = AsyncMock()
-        first.request.return_value = second.request.return_value = response([])
-        with (patch.object(cloud, "time") as clock,
-              patch.object(asyncio, "sleep", new_callable=AsyncMock) as sleep):
-            clock.monotonic.return_value = 10
-            await asyncio.gather(gate.get_status(first, "dummy", {"ids": ["aabbcc"]}),
-                                 gate.get_status(second, "dummy", {"ids": ["ddeeff"]}))
-            assert sleep.await_args_list[0].args[0] == 0
-            assert sleep.await_args_list[1].args[0] == pytest.approx(1.1)
-    asyncio.run(run())
+    ready = Barrier(2, timeout=5)
+
+    def simulate():
+        launcher = ShellyCloudTelemetryLauncher(Mock(), Mock(), Mock())
+        connector = AsyncMock()
+
+        async def record(*args, **kwargs):
+            return response(time.monotonic())
+
+        connector.request.side_effect = record
+        ready.wait()
+        return asyncio.run(launcher._gate.get_status(connector, "dummy", {"ids": ["aabbcc"]}))
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(simulate) for _ in range(2)]
+        first, second = sorted(future.result(timeout=6) for future in futures)
+    assert second - first >= 1.0
 
 
 def test_independent_channels_and_partial_phase_total():
@@ -243,3 +255,64 @@ def test_independent_channels_and_partial_phase_total():
     assert energy(result) == pytest.approx(0.03)
     assert result["grid"]["parameters"]["grid_energy_in_total"]["generated"] is True
     assert result["pv"]["parameters"]["pv_energy_out_total"]["values"][0]["value"] == pytest.approx(0.005)
+
+
+@pytest.mark.parametrize("name,phases", [("example-em", 1), ("example-3em", 3)])
+@pytest.mark.parametrize("pv_online", [True, False])
+def test_energaize_processing(name, phases, pv_online):
+    config = InstanceConfiguration(str(ROOT / "examples/shelly_cloud/percepta_instance_configuration.json"))
+    env = example(name)
+    convert = adapter(env)
+    rules = mapping(env)
+    device = rules["grid_energy_in_total" if phases == 1 else "grid_energy_in_l1"]["fetch_key"]
+    pv = rules["pv_energy_out_total"]["fetch_key"]
+    for i in range(2):
+        data = sample(i, 0)
+        data["devices"] = {
+            device: {"emeters": [{"total": 100 + i*10, "total_returned": i*2}] * phases},
+            pv: {"emeters": [{"total": 250 + i*5}]},
+        }
+        if not pv_online and i:
+            del data["devices"][pv]
+        result = convert.adapt(data)
+
+    logger = Mock()
+    settings = {"frequency_seconds": config.frequency_seconds, "timezone": config.timezone,
+                "grace_period_seconds": config.grace_period_seconds}
+
+    def logic(key):
+        return load_class(config.integrated_logic[key], key, "test")(env, settings, logger)
+
+    output = LogOutputHandler(logger)
+    output.send = AsyncMock()
+    service = DataProcessingService(
+        DataIssueHandlingApproachesLauncher(logger).build_approaches(
+            config.data_issue_handling_approaches, env, config.frequency_seconds),
+        logic("combination_logic"), logic("data_derivation_logic"), output, settings, logger)
+
+    async def run():
+        async def during_grace(seconds):
+            assert seconds == 15
+            await service.receive_message({"payload": json.dumps(result)})
+
+        with (patch.object(service, "_current_period_end", return_value=data["slot"]),
+              patch("app.core.data_processing.data_processing_service.asyncio.sleep", during_grace)):
+            await service.process_period()
+
+    asyncio.run(run())
+    output.send.assert_awaited_once()
+    message = output.send.await_args.args[0]
+    params = message["entities"]["grid"]["parameters"]
+    assert params["grid_energy_in_total"]["final_values"][0]["value"] == pytest.approx(0.010 * phases)
+    assert params["grid_power_in_total"]["final_values"][0]["value"] == pytest.approx(0.6 * phases)
+    if not pv_online:
+        solar = message["derived_data"]["solar_generation"]
+        assert solar["values"] is None
+        assert solar["generated"] is True
+        assert message["derived_data"]["non_shiftable_load"]["generated"] is True
+        return
+    for key, expected in (("solar_generation", 0.3), ("non_shiftable_load", 0.48 * phases + 0.3)):
+        quantity = message["derived_data"][key]
+        assert quantity["measurement_unit"] == "kW"
+        assert quantity["values"][0]["value"] == pytest.approx(expected)
+        assert quantity["generated"] is False

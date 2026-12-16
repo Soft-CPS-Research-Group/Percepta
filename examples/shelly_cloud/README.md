@@ -4,7 +4,7 @@ Extensão de leitura para Shelly EM e 3EM Gen1. Consulta apenas o estado na
 [API Cloud v2](https://shelly-api-docs.shelly.cloud/cloud-control-api/communication-v2/).
 Não exige alterações no dispositivo, no MQTT ou no Home Assistant.
 
-## Ensaio sem serviços externos ao Percepta, exceto a Shelly Cloud
+## Ensaio direto com a Shelly Cloud
 
 Na raiz do projeto, com as dependências instaladas, correr num terminal interativo.
 
@@ -36,8 +36,12 @@ pinças e as unidades antes de integrar. O ensaio não inicia filas ou armazenam
   no ficheiro local ignorado pelo Git, ou de `SHELLY_CLOUD_AUTH_KEY` se a primeira
   estiver ausente. Restringir o acesso ao ficheiro local.
 - Adaptar os [exemplos com IDs fictícios](../../environment_files/environments_shelly_cloud.json).
-  O exemplo de instância serve para testar a ingestão isolada. A configuração de
-  produção mantém as ligações e os serviços do respetivo ambiente.
+  O exemplo cobre a recolha e o processamento EnergAIze em testes locais. Para
+  arrancar a aplicação completa, integrar os blocos na configuração da instalação
+  e manter as suas ligações entre serviços. O exemplo omite as filas, o modelo e
+  os destinos de atuação. Remover a entidade solar e as respetivas regras se não
+  existir medição de produção. Quando está configurada e falha, `missing_data`
+  permite assinalar o balanço incompleto com `generated` e a produção em falta.
 - Em `source_mapping`, `fetch_key` identifica o aparelho e `match_key` escolhe
   `emeters.0.total` ou `emeters.0.total_returned`, com canais de 0 a 2 conforme
   o modelo. Os [contadores Gen1](https://shelly-api-docs.shelly.cloud/gen1/)
@@ -45,9 +49,9 @@ pinças e as unidades antes de integrar. O ensaio não inicia filas ou armazenam
   minutos consecutivos dá a energia do intervalo. No 3EM, manter `derived_sum`
   no fim do processamento. A potência total deriva das três energias de fase.
 - A recolha é de minuto a minuto por ambiente, em lotes de até dez IDs distintos.
-  Usar o mesmo identificador de sistema e o mesmo processo para a mesma conta.
-  O launcher espera 1,1 s após cada consulta. Processos separados precisam de
-  coordenação externa. `offset_seconds` permite desfasar o arranque da consulta
+  No mesmo processo, os ambientes partilham um intervalo mínimo de 1,1 s
+  entre inícios de pedidos, mesmo com threads distintas. Processos ou contentores
+  separados precisam de coordenação externa. `offset_seconds` permite desfasar o arranque da consulta
   dentro do minuto. Reservar tempo no `grace_period` para o desfasamento e a resposta.
 - A data indica o fim do minuto de recolha. O adaptador verifica `unixtime`
   quando disponível. Sem esse campo não consegue distinguir uma resposta em cache

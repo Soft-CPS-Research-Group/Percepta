@@ -10,9 +10,8 @@ from .shelly_cloud_telemetry_adapter import ShellyCloudTelemetryAdapter
 
 
 class ShellyCloudTelemetryLauncher(TelemetrySystemLauncherBase):
-    def __init__(self, input_launcher, output_launcher, logger):
-        super().__init__(input_launcher, output_launcher, logger)
-        self._gate = RequestGate()
+    # SingleProcessApplicationLauncher creates one launcher per environment.
+    _gate = RequestGate()
 
     async def launch(self, telemetry_system_id, connection_configuration, environment_name,
                      environment_specs, source_mapping, settings, callback, logger):

@@ -8,7 +8,11 @@
     "value": 15,
     "unit": "seconds"
   },
-  "data_issue_handling_approaches": ["frequency_harmonisation", "derived_sum"],
+  "data_issue_handling_approaches": ["missing_data", "frequency_harmonisation", "derived_sum"],
+  "integrated_logic": {
+    "combination_logic": "app.extension.integrated_logic.combination_logic.energaize_combination_logic.EnergAIzeCombinationLogic",
+    "data_derivation_logic": "app.extension.integrated_logic.data_derivation_logic.energaize_data_derivation_logic.EnergAIzeDataDerivationLogic"
+  },
   "schema_storage": {
     "connection_configuration": {
       "schema_storage_type_id": "json",

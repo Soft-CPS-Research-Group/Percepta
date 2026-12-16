@@ -3,6 +3,7 @@ import asyncio
 import re
 import time
 from datetime import datetime, timezone
+from threading import Lock
 
 import aiohttp
 
@@ -13,27 +14,31 @@ from .shelly_cloud_endpoint_builder import ShellyCloudEndpointBuilder
 
 
 class RequestGate:
-    """One per launcher, shared by every environment using this account."""
+    """Space request starts across independent environment threads in one process."""
 
     def __init__(self):
-        self.lock = asyncio.Lock()
-        self.next_request = 0.0
+        self._lock = Lock()
+        self._next_request = 0.0
 
     async def get_status(self, connector, key, batch):
-        async with self.lock:
-            await asyncio.sleep(max(0, self.next_request - time.monotonic()))
-            try:
-                response = await connector.request(
-                    "POST", ShellyCloudEndpointBuilder.PATH,
-                    params={"auth_key": key}, json=batch, timeout=5, allow_redirects=False,
-                )
-                async with response:
-                    if response.status != 200:
-                        return None
-                    return await response.json(content_type=None)
-            finally:
-                # Also space failures, including HTTP 429. Retry on the next scheduled cycle.
-                self.next_request = time.monotonic() + 1.1
+        # Each environment runs its own event loop. Only the time check needs a
+        # shared lock. Never block another loop during sleep or network I/O.
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                delay = self._next_request - now
+                if delay <= 0:
+                    self._next_request = now + 1.1
+                    break
+            await asyncio.sleep(delay)
+        response = await connector.request(
+            "POST", ShellyCloudEndpointBuilder.PATH,
+            params={"auth_key": key}, json=batch, timeout=5, allow_redirects=False,
+        )
+        async with response:
+            if response.status != 200:
+                return None
+            return await response.json(content_type=None)
 
 
 class ShellyCloudInputHandler(InputHandlerBase):
